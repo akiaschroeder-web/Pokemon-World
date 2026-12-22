@@ -63,8 +63,8 @@ Swsh_Text_897709F::
 	.string "Leader {COLOR}ÈBede{COLOR}Á?$"
 
 Swsh_Text_89770E9::
-	.string "{COLOR}ÈPor que eu tive a infelicidade\n"
-	.string "de nascer na mesma época que você?$"
+	.string "{COLOR}ÈWhy did I have the bad luck to be\n"
+	.string "born in the same era as you?$"
 
 Swsh_Text_8A4B3E9::
 	.string "Your pink is still lacking, but\n"

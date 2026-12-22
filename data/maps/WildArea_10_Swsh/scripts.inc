@@ -814,9 +814,8 @@ Swsh_Text_88F3BFF::
 	.string "Take this as a thank you.$"
 
 Swsh_Text_89173D6::
-	.string "para ir para essa parte da\n"
-	.string "wild area voce precisa de\p"
-	.string "pelo menos uma insiguinia$"
+	.string "You need at least one Badge to go\n"
+	.string "into this part of the Wild Area.$"
 
 Swsh_Text_8917425::
 	.string "voce ja pode passar$"

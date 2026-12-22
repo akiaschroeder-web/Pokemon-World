@@ -1054,6 +1054,7 @@ gStdScripts_End::
 	.include "data/scripts/pw_visitor_johto.inc"
 	.include "data/scripts/pw_visitor_hoenn.inc"
 	.include "data/scripts/pw_visitor_sinnoh.inc"
+	.include "data/scripts/pw_visitor_galar.inc"
 	.include "data/scripts/pw_mega_ring.inc"
 	.include "data/scripts/pw_delta_episode.inc"
 	.include "data/scripts/pw_alola.inc"

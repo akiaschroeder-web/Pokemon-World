@@ -13,6 +13,8 @@ Swsh_EventScript_885FA3C::
 Swsh_EventScript_88D4746::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8A75069 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0825
 	call_if 0, Swsh_EventScript_8A75069
 	end

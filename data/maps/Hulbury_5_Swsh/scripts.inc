@@ -7,7 +7,9 @@ Hulbury_5_Swsh_MapScripts::
 
 @ Pokémon World (hand-edited after import_swsh.py): Hop meets a Galar visitor who arrives here
 Hulbury_5_Swsh_OnTransitionPW:
-	call PW_EventScript_ArrivalHopCheck
+	setflag FLAG_PW_HIDE_ARRIVAL_HOP
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8005, 46, PW_EventScript_ArrivalHopCheck @ off the boat, at the pier
 	goto Swsh_EventScript_892A8F0
 
 Hulbury_5_Swsh_OnFramePW:

@@ -27,9 +27,11 @@ Swsh_EventScript_8160A9B::
 	end
 
 Swsh_Text_817326F::
-	.string ", é melhor você \n"
-	.string "saber que ainda vou continuar\p"
-	.string "ganhando, e me tornarei o campeäo!!$"
+	.string "Hop: The first Gym Leader we’ll\n"
+	.string "face is in a town a long way from\l"
+	.string "here! Even so, you’d better know\l"
+	.string "that I’m going to keep on winning,\l"
+	.string "and I’ll become the Champion!$"
 
 Swsh_Text_81732A2::
 	.string "ando, e me tornarei o campeäo!!$"

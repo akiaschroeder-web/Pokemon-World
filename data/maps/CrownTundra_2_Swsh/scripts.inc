@@ -289,9 +289,9 @@ Swsh_Movement_881D629:
 	step_end
 
 Swsh_Text_881D62C::
-	.string "Peônia: Ah! Aqui está! Este será\n"
-	.string "nosso alojamento!\l"
-	.string "Chefe da Expediçäo {PLAYER}.$"
+	.string "Peony: Ah! Here it is! This will be\n"
+	.string "our lodge! Expedition Chief\l"
+	.string "{PLAYER}.$"
 
 Swsh_Text_881D6DC::
 	.string "{PLAYER}: Chefe?$"
@@ -302,29 +302,29 @@ Swsh_Text_881D6E9::
 	.string "the two of us were found to$"
 
 Swsh_Text_881DAD0::
-	.string "Peony: Gaaah! Näo, näo enquanto\n"
-	.string "eu estiver aqui! Eu nunca\l"
-	.string "deixaria isso acontecer! Entäo eu\l"
-	.string "serei o guardiäo-chefe da base!\p"
-	.string "Por que você näo começa investigando,\n"
-	.string "ó, obtenha colheitas abundantes?\p"
-	.string "Há um conto de fadas em Freezington\n"
-	.string "sobre o Pokémon Lendário conhecido\l"
-	.string "como o Rei das Colheitas Abundantes.\p"
-	.string "Nas lendas, diz-se que o rei usa\n"
-	.string "uma enorme coroa na cabeça, mas a\l"
-	.string "estátua de madeira perto dos campos\l"
-	.string "no meio da aldeia näo mostra\l"
-	.string "nenhuma coroa.$"
+	.string "Peony: Gaaah! No, not while I’m\n"
+	.string "around! I’d never let that happen!\l"
+	.string "So I’ll be the head guardian of the\l"
+	.string "base!\p"
+	.string "Why don’t you start by looking\n"
+	.string "into, oh, the bountiful harvests?\p"
+	.string "There’s a tale in Freezington about\n"
+	.string "the Legendary Pokémon known as the\l"
+	.string "King of Bountiful Harvests.\p"
+	.string "In the legends, they say the king\n"
+	.string "wears an enormous crown. But the\l"
+	.string "wooden statue near the fields in\l"
+	.string "the middle of the village has no\l"
+	.string "crown on it.$"
 
 Swsh_Text_881DCE8::
-	.string "Peony: Há outra lenda sobre\n"
-	.string "pedras vivas que estäo aqui há\l"
-	.string "milênios.\p"
-	.string "Peony: E a última vez que ouvi\n"
-	.string "foi que quando o sol chegasse\l"
-	.string "ao seu pico uma árvore rosa\l"
-	.string "atrairia as forças da natureza.$"
+	.string "Peony: There’s another legend about\n"
+	.string "living stones that have been here\l"
+	.string "for thousands of years.\p"
+	.string "Peony: And the last one I heard was\n"
+	.string "that when the sun is at its\l"
+	.string "highest, a pink tree draws in the\l"
+	.string "forces of nature.$"
 
 Swsh_Movement_881DDA8:
 	face_down
@@ -346,13 +346,11 @@ Swsh_Movement_881DFA5:
 	step_end
 
 Swsh_Text_881DFA8::
-	.string "Peônia: Ah! Aqui está! Este será\n"
-	.string "nosso alojamento!e nosso\l"
-	.string "acampamento base. já que viemos\l"
-	.string "aqui para explorar as lendas,\l"
-	.string "pensei em fazer a coisa\l"
-	.string "certa! Chefe da Expediçäo\l"
-	.string "{PLAYER}.$"
+	.string "Peony: Ah! Here it is! This will be\n"
+	.string "our lodge, and our base camp!\p"
+	.string "Since we came here to explore the\n"
+	.string "legends, I thought I’d do it\l"
+	.string "properly! Expedition Chief {PLAYER}.$"
 
 Swsh_Text_881E058::
 	.string "{PLAYER}: Chefe?$"
@@ -369,33 +367,32 @@ Swsh_Text_881E065::
 	.string "in this room, holding her father...$"
 
 Swsh_Text_881E17C::
-	.string "Peony: Gaaah! Näo, näo enquanto\n"
-	.string "eu estiver aqui! Eu nunca\l"
-	.string "deixaria isso acontecer! Entäo eu\l"
-	.string "serei o guardiäo-chefe da base! O\l"
-	.string "que significa que você terá o\l"
-	.string "prazer de ser o chefe da\l"
-	.string "expediçäo! Gahaha! Por que você\l"
-	.string "näo começa investigando, ó,\l"
-	.string "obtenha colheitas abundantes? Há\l"
-	.string "um conto de fadas em Freezington\l"
-	.string "sobre o Pokémon Lendário\l"
-	.string "conhecido como o Rei das\l"
-	.string "Colheitas Abundantes. Nas lendas,\l"
-	.string "diz-se que o rei usa uma enorme\l"
-	.string "coroa na cabeça, mas a estátua de\l"
-	.string "madeira perto dos campos no meio\l"
-	.string "da aldeia näo mostra nenhum sinal\l"
-	.string "de coroa.$"
+	.string "Peony: Gaaah! No, not while I’m\n"
+	.string "around! I’d never let that happen!\l"
+	.string "So I’ll be the head guardian of the\l"
+	.string "base!\p"
+	.string "Which means you’ll have the\n"
+	.string "pleasure of being the expedition\l"
+	.string "chief! Gahaha!\p"
+	.string "Why don’t you start by looking\n"
+	.string "into, oh, the bountiful harvests?\p"
+	.string "There’s a tale in Freezington about\n"
+	.string "the Legendary Pokémon known as the\l"
+	.string "King of Bountiful Harvests.\p"
+	.string "In the legends, they say the king\n"
+	.string "wears an enormous crown. But the\l"
+	.string "wooden statue near the fields in\l"
+	.string "the middle of the village shows no\l"
+	.string "sign of a crown.$"
 
 Swsh_Text_881E394::
-	.string "Peony: Há outra lenda sobre\n"
-	.string "pedras vivas que estäo aqui há\l"
-	.string "milênios. Peony: E a última vez\l"
-	.string "que ouvi foi que quando o sol\l"
-	.string "chegasse ao seu pico uma árvore\l"
-	.string "rosa atrairia as forças da\l"
-	.string "natureza.$"
+	.string "Peony: There’s another legend about\n"
+	.string "living stones that have been here\l"
+	.string "for thousands of years.\p"
+	.string "Peony: And the last one I heard was\n"
+	.string "that when the sun is at its\l"
+	.string "highest, a pink tree draws in the\l"
+	.string "forces of nature.$"
 
 Swsh_Movement_881E454:
 	face_down

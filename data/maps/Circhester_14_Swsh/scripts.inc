@@ -58,6 +58,10 @@ Swsh_EventScript_8A6371C::
 
 Swsh_EventScript_8ADDE98::
 	setvar VAR_SWSH_40E4, 1
+	setvar VAR_SWSH_40C2, 1 @ Pokémon World: the same dinner as Hulbury_1's
+	setvar VAR_SWSH_40C7, 1
+	setflag FLAG_SWSH_05FD
+	setflag FLAG_SWSH_TRAINER_251
 	applymovement 1, Swsh_Movement_8AD23B0
 	waitmovement 0
 	loadword 0, Swsh_Text_8AD23B2
@@ -65,8 +69,6 @@ Swsh_EventScript_8ADDE98::
 	release
 	applymovement 2, Swsh_Movement_8AD23B0
 	waitmovement 0
-	loadword 0, Swsh_Text_826FE80
-	callstd 6
 	release
 	applymovement 2, Swsh_Movement_8AD2483
 	waitmovement 0

@@ -10922,6 +10922,8 @@ Swsh_EventScript_8800320::
 Swsh_EventScript_8801151::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_88015B9 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_88015B9
 	end
@@ -15614,6 +15616,8 @@ Swsh_EventScript_88D1E88::
 Swsh_EventScript_88D24B4::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8A75069 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0825
 	call_if 0, Swsh_EventScript_8A75069
 	end
@@ -17910,37 +17914,7 @@ Swsh_EventScript_89151A6::
 	goto Swsh_EventScript_88F65FF
 
 Swsh_EventScript_891BF41::
-	lock
-	faceplayer
-	setvar VAR_SWSH_4055, 1
-	applymovement 2, Swsh_Movement_890D325
-	loadword 0, Swsh_Text_8760F3C
-	callstd 6
-	release
-	applymovement 3, Swsh_Movement_890D010
-	applymovement 2, Swsh_Movement_890D012
-	loadword 0, Swsh_Text_8929381
-	callstd 6
-	release
-	applymovement 2, Swsh_Movement_890D0F2
-	loadword 0, Swsh_Text_8761297
-	callstd 6
-	release
-	applymovement 3, Swsh_Movement_890D200
-	loadword 0, Swsh_Text_8928C9F
-	callstd 6
-	release
-	warp MAP_POSTWICK_5_SWSH, 255, 60, 25
-	removeobject 0
-	removeobject 1
-	removeobject 2
-	removeobject 3
-	removeobject 4
-	removeobject 5
-	removeobject 6
-	removeobject 7
-	removeobject 8
-	end
+	goto Swsh_EventScript_8837C38 @ Pokémon World: the same scene; this copy's text was overwritten in the hack
 
 Swsh_EventScript_891C2E0::
 	checkitem ITEM_DIVE_GOGGLES, 1

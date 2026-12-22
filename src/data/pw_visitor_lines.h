@@ -36,6 +36,8 @@ extern const u8 LakeOfRage_Hns_Text_LanceIntro1[], PokemonLeague_KogasRoom_Hns_T
 // Hop meets a visitor on arrival (data/scripts/pw_visitor.inc); these lines remember Postwick and the
 // Slumbering Weald together.
 extern const u8 Swsh_Text_8818A9C[], Swsh_Text_8ADA2D9[], Swsh_Text_882D13C[], Swsh_Text_8A77393[];
+extern const u8 Swsh_Text_882B296[], Swsh_Text_82D1340[], Swsh_Text_882BFB3[], Swsh_Text_8A65F5D[], Swsh_Text_8A66F75[], Swsh_Text_82DDE80[], Swsh_Text_882483A[], Swsh_Text_8C03984[], Swsh_Text_8A235AE[], Swsh_Text_8A96492[], Swsh_Text_898EE85[], Swsh_Text_898EED4[];
+extern const u8 Swsh_Text_82D1240[], Swsh_Text_882B221[];
 extern const u8 Swsh_Text_882B55C[], Swsh_Text_882B61E[];   // Route 2: Leon's endorsement
 
 static const u8 sText_HopWealdVisitor[] = _(
@@ -806,6 +808,120 @@ static const struct VisitorLine sVisitorLines[] =
         "your teams are in good shape before\l"
         "the battle starts."), REGION_GALAR, CHAR_NONE, 0},
     // Galar
+    {Swsh_Text_82D1240, COMPOUND_STRING(
+        "Magnolia: Goodness, no. There are\n"
+        "still many mysteries I haven’t\l"
+        "solved. I was hoping my\l"
+        "granddaughter would take over my\l"
+        "research, but…"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_882B221, COMPOUND_STRING(
+        "Magnolia: Oh, there you are, dears!\n"
+        "I didn’t even notice you coming\l"
+        "out.\p"
+        "{PLAYER}, this is Leon, our\n"
+        "Champion. And you’ve met his little\l"
+        "brother, Hop, I hear!"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_882B296, COMPOUND_STRING(
+        "Magnolia: Hop, honey. I see you’ve\n"
+        "found our guest!\p"
+        "{PLAYER} has come to us all the way\n"
+        "from abroad. I trust you’ll make\l"
+        "them feel welcome, both of you."), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_82D1340, COMPOUND_STRING(
+        "Leon: Have you seen Dynamax up\n"
+        "close yet, {PLAYER}? Professor\l"
+        "Magnolia’s been researching it for\l"
+        "years and years.\p"
+        "You’ll want to know about it if\n"
+        "you’re going to battle in Galar!"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_882BFB3, COMPOUND_STRING(
+        "Hop: Ah, right. You’ve done heaps\n"
+        "of research on the Dynamax\l"
+        "phenomenon, haven’t you, Professor?\p"
+        "Then please! Give {PLAYER} and me\n"
+        "the power to Dynamax our Pokémon!\p"
+        "First I meet that mad Pokémon in\n"
+        "the Slumbering Weald, then a rival\l"
+        "from abroad, and now this… It looks\l"
+        "like we’re destined for a Pokémon\l"
+        "adventure!"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_8A65F5D, COMPOUND_STRING(
+        "Leon: Now that was a proper battle!\p"
+        "Charizard and I were feeling the\n"
+        "thrill of it in every cell of our\l"
+        "bodies! Hop, I hope you learned\l"
+        "from it…\p"
+        "You’ve really grown up a bit,\n"
+        "little brother!\p"
+        "And {PLAYER}, so that’s how they\n"
+        "battle where you’re from! I’d like\l"
+        "to see a lot more of that."), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_8A66F75, COMPOUND_STRING(
+        "Hop: Er, well, there was this weird\n"
+        "heavy fog, and this even weirder\l"
+        "Pokémon appeared…\p"
+        "I tried to fight it off! But then I\n"
+        "think I passed out or something.\l"
+        "{PLAYER} hadn’t even got to Galar\l"
+        "yet.\p"
+        "It’s all pretty hazy."), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_82DDE80, COMPOUND_STRING(
+        "Hop: There you are! This is\n"
+        "Motostoke Stadium. It’s where the\l"
+        "Opening Ceremony takes place!\p"
+        "Everyone will be watching. My mum,\n"
+        "the whole of Galar… I bet they’ll\l"
+        "even show it back where you’re\l"
+        "from!\p"
+        "This makes me nervous, seriously!\n"
+        "But I’m really excited, too! Come\l"
+        "on, {PLAYER}! It’s time for all of\l"
+        "Galar to know our names."), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_882483A, COMPOUND_STRING(
+        "Hop: What’s with this fog?! It’s\n"
+        "even worse than the last time I\l"
+        "came here…"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_8C03984, COMPOUND_STRING(
+        "Sonia: Hop met a mysterious Pokémon\n"
+        "back in the Slumbering Weald…\l"
+        "Perhaps… you two can become new\l"
+        "heroes.\p"
+        "Hop: What, like some hero waving\n"
+        "around a sword and shield? Pull the\l"
+        "other one.\p"
+        "Though… I guess I’d fancy a sword,\n"
+        "if I had to take my pick.\p"
+        "Sonia: What kind of battle do you\n"
+        "think the heroes had back then?"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_8A235AE, COMPOUND_STRING(
+        "Hop’s mum: Haven’t you been\n"
+        "watching the news at all? The\l"
+        "tournament is off, Sonia! The\l"
+        "chairman saw to that, and to\l"
+        "sending the entire region into a\l"
+        "state of havoc!"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_8A96492, COMPOUND_STRING(
+        "Hop’s mum: There’s a great black\n"
+        "storm or something raging over\l"
+        "Hammerlocke Stadium.\p"
+        "What’re they calling it? The\n"
+        "Darkest Day? It’s thrown everything\l"
+        "into disarray!\p"
+        "I’m sure we don’t need to worry too\n"
+        "much… Leon will take care of\l"
+        "everything, right?"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_898EE85, COMPOUND_STRING(
+        "Oh, hello! You’re {PLAYER}, aren’t\n"
+        "you? Hop next door hasn’t stopped\l"
+        "talking about you.\p"
+        "You must be tired, coming all this\n"
+        "way. Why don’t you rest a bit?"), REGION_GALAR, CHAR_NONE, 0},
+    {Swsh_Text_898EED4, COMPOUND_STRING(
+        "It’s lovely to have a guest. My own\n"
+        "child is off travelling, so the\l"
+        "house is awfully quiet.\p"
+        "Here, I’d like you to have this.\n"
+        "Enjoy your time in Galar!"), REGION_GALAR, CHAR_NONE, 0},
     {Swsh_Text_8818A9C, sText_HopWealdVisitor, REGION_GALAR, CHAR_NONE, 0},
     {Swsh_Text_8ADA2D9, sText_HopWealdVisitor, REGION_GALAR, CHAR_NONE, 0},
     {Swsh_Text_882D13C, COMPOUND_STRING(

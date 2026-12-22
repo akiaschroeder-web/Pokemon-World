@@ -745,7 +745,7 @@
       "x": 61,
       "y": 58,
       "elevation": 3,
-      "var": "VAR_SWSH_40F3",
+      "var": "FLAG_SWSH_0A00",
       "var_value": "0",
       "script": "Swsh_EventScript_828C380"
     },
@@ -754,7 +754,7 @@
       "x": 61,
       "y": 59,
       "elevation": 3,
-      "var": "VAR_SWSH_40F3",
+      "var": "FLAG_SWSH_0A00",
       "var_value": "0",
       "script": "Swsh_EventScript_88FB84C"
     },
@@ -763,7 +763,7 @@
       "x": 61,
       "y": 57,
       "elevation": 3,
-      "var": "VAR_SWSH_40F3",
+      "var": "FLAG_SWSH_0A00",
       "var_value": "0",
       "script": "Swsh_EventScript_88FB698"
     }

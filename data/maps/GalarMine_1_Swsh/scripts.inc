@@ -20,7 +20,7 @@ Swsh_EventScript_81606DD::
 	waitbuttonpress
 	setvar VAR_LAST_TALKED, 3
 	trainerbattle_no_intro TRAINER_SWSH_170, Swsh_Text_8172B99
-	setvar VAR_SWSH_408B, 1
+	setflag FLAG_PW_GALAR_MINE_FOSSIL @ Pokémon World: not the Weald's var
 	loadword 0, Swsh_Text_8172BAB
 	callstd 4
 	return

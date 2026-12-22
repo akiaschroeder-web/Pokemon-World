@@ -28,12 +28,7 @@ Route2_1_Swsh_EventScript_VisitorScene::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox Route2_1_Swsh_Text_VisitorGreeting, MSGBOX_DEFAULT
-	closemessage
-	call PW_EventScript_VisitorStarter
-	msgbox Route2_1_Swsh_Text_VisitorFarewell, MSGBOX_DEFAULT
-	releaseall
-	end
+	goto PW_EventScript_GalarVisitorHouse @ data/scripts/pw_visitor_galar.inc
 
 Route2_1_Swsh_Movement_MagnoliaWalkToDoor:
 	walk_right

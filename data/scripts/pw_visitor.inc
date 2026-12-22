@@ -123,8 +123,9 @@ PW_Text_ArrivalHopIntro:
 	.string "you're my rival! Let's both get\l"
 	.string "stronger, yeah?\p"
 	.string "If you want to take on the Gym\n"
-	.string "Challenge, too, talk to Lee. I bet\l"
-	.string "he'll endorse you!\p"
+	.string "Challenge, too, talk to Lee. He's\l"
+	.string "often at Professor Magnolia's house,\l"
+	.string "on Route 2!\p"
 	.string "See you around, mate!$"
 
 @ The welcome (src/pw_visitor.c PW_TryVisitorWelcome): a visitor's first steps in a region whose professor
@@ -147,6 +148,7 @@ PW_EventScript_VisitorWelcomeTalk:
 	goto_if_eq VAR_RESULT, 0, PW_EventScript_VisitorWelcomeOther
 	goto_if_eq VAR_RESULT, 4, PW_EventScript_VisitorWelcomeHoenn
 	goto_if_eq VAR_RESULT, 5, PW_EventScript_VisitorWelcomeSinnoh
+	goto_if_eq VAR_RESULT, 6, PW_EventScript_VisitorWelcomeGalar
 	call PW_EventScript_JohtoWelcomeText
 	goto PW_EventScript_VisitorWelcomeAnswer
 PW_EventScript_VisitorWelcomeHoenn:
@@ -155,6 +157,9 @@ PW_EventScript_VisitorWelcomeHoenn:
 PW_EventScript_VisitorWelcomeSinnoh:
 	msgbox PW_Text_SinnohWelcome, MSGBOX_YESNO
 	goto PW_EventScript_VisitorWelcomeAnswer
+PW_EventScript_VisitorWelcomeGalar:
+	msgbox PW_Text_GalarWelcome, MSGBOX_YESNO
+	goto PW_EventScript_VisitorWelcomeAnswer
 PW_EventScript_VisitorWelcomeOther:
 	msgbox PW_Text_VisitorWelcome, MSGBOX_YESNO
 PW_EventScript_VisitorWelcomeAnswer:
@@ -162,11 +167,13 @@ PW_EventScript_VisitorWelcomeAnswer:
 	goto_if_eq VAR_RESULT, YES, PW_EventScript_VisitorWelcomeYes
 	specialvar VAR_RESULT, PW_VisitorWelcomeKind
 	call_if_eq VAR_RESULT, 5, PW_EventScript_SinnohWelcomeNo
-	call_if_ne VAR_RESULT, 5, PW_EventScript_VisitorWelcomeNoText
+	call_if_eq VAR_RESULT, 6, PW_EventScript_GalarWelcomeNo
+	call_if_lt VAR_RESULT, 5, PW_EventScript_VisitorWelcomeNoText
 	call PW_EventScript_VisitorXtransceiver
 	call PW_EventScript_JohtoPokegear
 	call PW_EventScript_HoennPokenav
 	call PW_EventScript_SinnohPoketch
+	call PW_EventScript_GalarRotomPhone
 	closemessage
 	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeEnd
 	special PW_VisitorWelcomeProfSpot
@@ -194,7 +201,8 @@ PW_EventScript_VisitorWelcomeYesText:
 PW_EventScript_VisitorWelcomeYes:
 	specialvar VAR_RESULT, PW_VisitorWelcomeKind
 	call_if_eq VAR_RESULT, 5, PW_EventScript_SinnohWelcomeYes
-	call_if_ne VAR_RESULT, 5, PW_EventScript_VisitorWelcomeYesText
+	call_if_eq VAR_RESULT, 6, PW_EventScript_GalarWelcomeYes
+	call_if_lt VAR_RESULT, 5, PW_EventScript_VisitorWelcomeYesText
 	closemessage
 	special DoWarp
 	waitstate

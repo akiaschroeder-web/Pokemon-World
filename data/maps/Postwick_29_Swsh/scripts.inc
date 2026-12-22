@@ -6,6 +6,7 @@ Postwick_29_Swsh_MapScripts::
 Swsh_EventScript_8837C38::
 	lock
 	faceplayer
+	goto_if_ge VAR_SWSH_4055, 1, PW_EventScript_GalarSceneEnd @ Pokémon World: once only, and not for a visitor
 	setvar VAR_SWSH_4055, 1
 	applymovement 2, Swsh_Movement_8838398
 	loadword 0, Swsh_Text_8837CAB
@@ -85,16 +86,75 @@ Swsh_EventScript_8A5FCA3::
 	goto Swsh_EventScript_8A179A5
 
 Swsh_Text_8837CAB::
-	.string "Leon:Ola,Postiwick! Seu campeäo,Leon,esta de volta! Prometo que continuarei fazendo o meu melhor para proporcionar as maiores batalhas para todos vocês assistirem! plateia: é o nosso campeäo imbativel! Leon,você e Charizard säo os melhores! Leon:Bem,obrigado por isso!Espero que todos continuem treinando seus pokémons,e nunca fujam da batalha. Entäo venham me desafiar pelo titulo plateia:Todos nós estamos trabalhamos em nossas habilidades de batalha, como você nos ensinou, Lee! Mas esse seu Charizard é forte demais para gente como nós! Leon:de campeäo!é verdade que meu Charizard é incrivelmente forte. Mas outros Pokémon também podem ser fortes! é por isso que quero que o mais forte dos treinadores completem o Desafio do Ginásio e venha lutar comigo! Meu desejo é que os treinadores de Galar trabalhem juntos para se tornarem os mais fortes do mundo!$"
+	.string "Leon: Hello, Postwick! Your\n"
+	.string "Champion, Leon, is back!\p"
+	.string "I promise I’ll keep doing my very\n"
+	.string "best to bring all of you the\l"
+	.string "greatest battles you’ve ever seen!\p"
+	.string "Crowd: It’s our unbeatable\n"
+	.string "Champion!\p"
+	.string "Leon, you and Charizard are the\n"
+	.string "best!\p"
+	.string "Leon: Well, thanks for that! I hope\n"
+	.string "you’re all still training your\l"
+	.string "Pokémon, and never running from a\l"
+	.string "battle.\p"
+	.string "So come and challenge me for the\n"
+	.string "title!\p"
+	.string "Crowd: We’ve all been working on\n"
+	.string "our battle skills, just as you\l"
+	.string "taught us, Lee!\p"
+	.string "But that Charizard of yours is too\n"
+	.string "strong for the likes of us!\p"
+	.string "Leon: It’s true that my Charizard\n"
+	.string "is incredibly strong. But other\l"
+	.string "Pokémon can be strong, too!\p"
+	.string "That’s why I want the strongest\n"
+	.string "Trainers to complete the Gym\l"
+	.string "Challenge and come and battle me!\p"
+	.string "My wish is for the Trainers of\n"
+	.string "Galar to work together to become\l"
+	.string "the strongest in the world!$"
 
 Swsh_Text_8838008::
-	.string " Hop:Lee!!  Leon: Hop Entäo,meu fä numero um em todo o mundo,comecou sua jornada! Olha você,Hop! Eu acho que você cresceu ... uma polegada e um quarto desde a ultima vez que te vi! Hop:Lee Bingo!Esse é o tipo de olho afiado que mantém você invicto há tanto tempo,hein$"
+	.string "Hop: Lee!!\p"
+	.string "Leon: Hop! So my number one fan in\n"
+	.string "all the world has set out on his\l"
+	.string "journey!\p"
+	.string "Look at you, Hop! I reckon you’ve\n"
+	.string "grown… an inch and a quarter since\l"
+	.string "the last time I saw you!\p"
+	.string "Hop: Bingo, Lee! That’s the kind of\n"
+	.string "sharp eye that’s kept you unbeaten\l"
+	.string "for so long, eh?$"
 
 Swsh_Text_8838116::
-	.string "Leon:E esses olhos brilhantes aqui... Eu entendi!Você deve ser {PLAYER} estou certo? Eu ouvi muito sobre você do meu irmäozinho. Prazer,sou o maior campeäo de todos os tempos da regiäo de Galar e também sou um grande fä  de Charizards. As pessoas me chamam  de Leon o imbativel! Hop:Vamos lá,Lee!E você,{PLAYER} Vamos batalhar lá em casa.$"
+	.string "Leon: And these bright eyes over\n"
+	.string "here… I’ve got it! You must be\l"
+	.string "{PLAYER}, am I right?\p"
+	.string "I’ve heard a lot about you from my\n"
+	.string "little brother.\p"
+	.string "Pleased to meet you! I’m the\n"
+	.string "greatest Champion the Galar region\l"
+	.string "has ever had, and a huge fan of\l"
+	.string "Charizard, too.\p"
+	.string "People call me the unbeatable Leon!\p"
+	.string "Hop: Come on, Lee! And you,\n"
+	.string "{PLAYER}! Let’s have a battle back\l"
+	.string "at ours.$"
 
 Swsh_Text_883825F::
-	.string "Áeon: Esse Hop...Sempre querendo ser o melhor,näo é? Com um rival próprio,aposto que ele se esforçaria para se tornar alguém verdadeiramente forte...    Bem,pessoal! Eu digo adeus por hoje! Mas näo se preocupe... Eu sempre estarei por perto para garantir que todos em Galar possam ter um tempo com o campeäo!  $"
+	.string "Leon: That Hop… Always wanting to\n"
+	.string "be the best, isn’t he?\p"
+	.string "With a rival of his own, I bet he’d\n"
+	.string "push himself to become someone\l"
+	.string "truly strong…\p"
+	.string "Well, everyone! That’s goodbye for\n"
+	.string "today!\p"
+	.string "But don’t worry… I’ll always be\n"
+	.string "around to make sure everyone in\l"
+	.string "Galar gets some time with the\l"
+	.string "Champion!$"
 
 Swsh_Movement_8838398:
 	face_up

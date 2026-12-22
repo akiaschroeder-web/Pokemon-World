@@ -8,6 +8,8 @@ Hammerlocke_7_Swsh_MapScripts::
 Swsh_EventScript_8801131::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_880113D @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_880113D
 	end
@@ -71,6 +73,8 @@ Swsh_EventScript_88019CA::
 Swsh_EventScript_884E230::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8902BDA @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8902BDA
 	end
@@ -78,6 +82,8 @@ Swsh_EventScript_884E230::
 Swsh_EventScript_884E4A0::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8902BF1 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8902BF1
 	end
@@ -85,6 +91,8 @@ Swsh_EventScript_884E4A0::
 Swsh_EventScript_884E710::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8902BF1 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8902BF1
 	end
@@ -92,6 +100,8 @@ Swsh_EventScript_884E710::
 Swsh_EventScript_884E980::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8902BDA @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8902BDA
 	end
@@ -99,6 +109,8 @@ Swsh_EventScript_884E980::
 Swsh_EventScript_884EE40::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8CFFE5D @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8CFFE5D
 	end
@@ -106,6 +118,8 @@ Swsh_EventScript_884EE40::
 Swsh_EventScript_884F270::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_89227BD @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_89227BD
 	end
@@ -113,6 +127,8 @@ Swsh_EventScript_884F270::
 Swsh_EventScript_884F698::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8CFFE5D @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_8CFFE5D
 	end
@@ -120,6 +136,8 @@ Swsh_EventScript_884F698::
 Swsh_EventScript_884FAC0::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_89227BD @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_89227BD
 	end
@@ -251,6 +269,8 @@ Swsh_EventScript_8877934::
 Swsh_EventScript_88BC048::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_88019CA @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_88019CA
 	end
@@ -276,6 +296,8 @@ Swsh_EventScript_88F50B0::
 Swsh_EventScript_8924495::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_89244A1 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0823
 	call_if 0, Swsh_EventScript_89244A1
 	end
@@ -311,6 +333,8 @@ Swsh_EventScript_8955E78::
 Swsh_EventScript_8977929::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8C30C64 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0827
 	call_if 0, Swsh_EventScript_8C30C64
 	end
@@ -318,6 +342,8 @@ Swsh_EventScript_8977929::
 Swsh_EventScript_8977936::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8C30C2A @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0827
 	call_if 0, Swsh_EventScript_8C30C2A
 	end
@@ -325,6 +351,8 @@ Swsh_EventScript_8977936::
 Swsh_EventScript_8977943::
 	lock
 	faceplayer
+	call_if_set FLAG_PW_VISITOR_GALAR, Swsh_EventScript_8C30C82 @ Pokémon World: Gyms in any order
+	goto_if_set FLAG_PW_VISITOR_GALAR, PW_EventScript_GalarSceneEnd
 	checkflag FLAG_SWSH_0827
 	call_if 0, Swsh_EventScript_8C30C82
 	end

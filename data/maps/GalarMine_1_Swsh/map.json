@@ -361,7 +361,7 @@
       "x": 5,
       "y": 23,
       "elevation": 3,
-      "var": "VAR_SWSH_408B",
+      "var": "FLAG_PW_GALAR_MINE_FOSSIL",
       "var_value": "0",
       "script": "Swsh_EventScript_81606B0"
     }

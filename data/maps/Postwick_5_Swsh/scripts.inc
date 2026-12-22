@@ -191,10 +191,9 @@ Swsh_EventScript_898F620::
 	end
 
 Swsh_Text_88212AF::
-	.string "Hop: {PLAYER}, aquele Wooloo se foi.\n"
-	.string "Acho que ela quebrou a cerca!!\l"
-	.string "Acho que… devemos ir atrás dela\l"
-	.string "…$"
+	.string "Hop: {PLAYER}, that Wooloo’s gone. I\n"
+	.string "think it broke through the fence!!\l"
+	.string "I think… we should go after it…$"
 
 Swsh_Text_8821311::
 	.string "Atrás dela …$"
@@ -239,10 +238,9 @@ Swsh_Movement_882463F:
 	step_end
 
 Swsh_Text_88E3409::
-	.string "Hop: {PLAYER}, aquela Wooloo sumiu.\n"
-	.string "Acho que ela quebrou a cerca!!\p"
-	.string "Acho…\n"
-	.string "que devemos ir atrás dela …$"
+	.string "Hop: {PLAYER}, that Wooloo’s gone. I\n"
+	.string "think it broke through the fence!!\l"
+	.string "I think… we should go after it…$"
 
 Swsh_Movement_898F63C:
 	set_visible

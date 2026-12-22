@@ -37,6 +37,7 @@ Swsh_EventScript_881867C::
 
 Swsh_EventScript_88186C8::
 	setvar VAR_SWSH_40C7, 1
+	setvar VAR_SWSH_40E4, 1 @ Pokémon World: the same dinner as Circhester_14's; the Hero's Bath waits for it
 	applymovement 1, Swsh_Movement_8818DE9
 	waitmovement 0
 	loadword 0, Swsh_Text_88187A1
@@ -108,8 +109,8 @@ Swsh_Text_8818629::
 	.string "five generations.$"
 
 Swsh_Text_8818689::
-	.string "Oi {PLAYER}, você veio tambem?!\p"
-	.string "que tal batalhamos depois de comer$"
+	.string "Hi, {PLAYER}! You came too? How\n"
+	.string "about a battle after we’ve eaten?$"
 
 Swsh_Text_88187A1::
 	.string "Hop: Got that Gym Badge, {PLAYER}?\n"

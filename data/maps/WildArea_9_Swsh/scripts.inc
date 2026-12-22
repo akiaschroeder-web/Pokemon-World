@@ -696,9 +696,9 @@ Swsh_EventScript_8827B1B::
 	end
 
 Swsh_Text_8826FE9::
-	.string "Você por acaso é o {PLAYER}?Ouvir\n"
-	.string "dizer que você foi endoçado pelo\l"
-	.string "campeao$"
+	.string "Are you {PLAYER}, by any chance? I\n"
+	.string "heard you were endorsed by the\l"
+	.string "Champion.$"
 
 Swsh_Text_882703D::
 	.string "Você já parou pra pensar no\n"
@@ -707,17 +707,16 @@ Swsh_Text_882703D::
 	.string "morrendo$"
 
 Swsh_Text_88270AD::
-	.string "Gostei muito desse local,acho que\n"
-	.string "vou até morar aqui$"
+	.string "I like this place so much, I think\n"
+	.string "I’ll move here.$"
 
 Swsh_Text_88270F1::
 	.string "Eu queria poder conhecer o Leon\n"
 	.string "pessoalmente ele é muito forte$"
 
 Swsh_Text_8827141::
-	.string " “Mas você nunca estará\n"
-	.string "sozinho,eu estarei com você do\l"
-	.string "anoitecer ao amanhecer”...$"
+	.string "“But you will never be alone. I’ll\n"
+	.string "be with you from dusk till dawn”…$"
 
 Swsh_Text_882745A::
 	.string "You activated a Dynamax Battle!$"

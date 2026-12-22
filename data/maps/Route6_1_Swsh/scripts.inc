@@ -6,7 +6,6 @@ Route6_1_Swsh_MapScripts::
 Swsh_EventScript_828C380::
 	lock
 	faceplayer
-	setvar VAR_SWSH_40F3, 1
 	applymovement 1, Swsh_Movement_828C516
 	applymovement 2, Swsh_Movement_828C580
 	waitmovement 0

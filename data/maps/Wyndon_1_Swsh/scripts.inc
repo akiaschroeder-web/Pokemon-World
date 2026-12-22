@@ -270,6 +270,7 @@ Swsh_EventScript_8A46C7B::
 	end
 
 Swsh_EventScript_8A46F22::
+	call PW_EventScript_GalarCupDesk @ Pokémon World: closed to a visitor until the story is there
 	checkflag FLAG_SWSH_0C00
 	call_if 0, Swsh_EventScript_8A46C7B
 	call_if 1, Swsh_EventScript_8A46F32

@@ -21,10 +21,10 @@ Swsh_EventScript_88D0EB8::
 	end
 
 Swsh_Text_88D0EEC::
-	.string "Martha Santos:Talvez eu seja a\n"
-	.string "ultima aqui,mas enfim é bom ter\l"
-	.string "recuperado seus pokemons por que\l"
-	.string "enu näo vou pegar leve com você!$"
+	.string "Martha Santos: I may be the last\n"
+	.string "one here, but it’s good that you’ve\l"
+	.string "healed your Pokémon, because I’m\l"
+	.string "not going easy on you!$"
 
 Swsh_Text_88D0F6D::
 	.string "Martha Santos:poxa...\n"

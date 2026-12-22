@@ -206,10 +206,9 @@ Swsh_Text_8853573::
 	.string "Route 7.$"
 
 Swsh_Text_8A180C8::
-	.string "Opal:Hammelock sempre uma cidade\n"
-	.string "empoeirada.\p"
-	.string "embora eu suponha que alguns pokemons\n"
-	.string "prefiram assim.$"
+	.string "Opal: Hammerlocke. Always such a\n"
+	.string "dusty city. Though I suppose some\l"
+	.string "Pokémon prefer it that way.$"
 
 Swsh_Movement_8A18139:
 	emote_exclamation_mark
@@ -246,37 +245,33 @@ Swsh_Text_8A183A7::
 	.string "Opal:Parabéns,criança!$"
 
 Swsh_Text_8A1841C::
-	.string "Bede:S-Sra,Opal?\n"
-	.string "O que deu em você?!\p"
-	.string "Opal:Você foi usado pela\n"
-	.string "Oleana-estou certa?\l"
-	.string "Você trabalhou duro para reunir\l"
-	.string "Wishing Stars\l"
-	.string "para ela,apenas para que ela te\l"
-	.string "descartar-se fora como\l"
-	.string "lixo,quando terminou de usar\l"
-	.string "você...Venha comigo,criança.\l"
-	.string "Talvez eu possa ajuda-lo.\l"
-	.string "Obviamente,tudo depende\l"
-	.string "de quanto trabalho duro você\l"
-	.string "estara disposto a fazer.\p"
-	.string "Bede:Você esta...Você\n"
-	.string "esta me testando?\l"
-	.string "Muito bem,eu aceito!\l"
-	.string "Na verdade,pretendo garantir que\l"
-	.string "você veja meus talentos completos\l"
-	.string "e me diga tudo o que você sabe\l"
-	.string "sobre as Wishing Stars!$"
+	.string "Bede: M-Ms. Opal? What’s got into\n"
+	.string "you?!\p"
+	.string "Opal: You were used by Oleana. Am I\n"
+	.string "right?\p"
+	.string "You worked hard gathering Wishing\n"
+	.string "Stars for her, only for her to\l"
+	.string "throw you out like rubbish when\l"
+	.string "she’d finished with you…\p"
+	.string "Come with me, child. I may be able\n"
+	.string "to help you. Of course, it all\l"
+	.string "depends on how much hard work\l"
+	.string "you’re willing to do.\p"
+	.string "Bede: Are you… Are you testing me?\n"
+	.string "Very well, I accept!\p"
+	.string "In fact, I’ll make sure you see the\n"
+	.string "full extent of my talents, and tell\l"
+	.string "me everything you know about\l"
+	.string "Wishing Stars!$"
 
 Swsh_Movement_8A1862C:
 	face_down
 	step_end
 
 Swsh_Text_8A1862E::
-	.string "Opal:Adeus por enquanto,criança.\n"
-	.string "Você deveria ir para Circhester.\l"
-	.string "Presumo que você saiba como chegar\l"
-	.string "  Rota 7.$"
+	.string "Opal: Goodbye for now, child. You\n"
+	.string "should head for Circhester. I trust\l"
+	.string "you know the way. Route 7.$"
 
 Swsh_Movement_8A1869D:
 	face_up
@@ -346,30 +341,29 @@ Swsh_Movement_8A1884C:
 	step_end
 
 Swsh_Text_8A1FC77::
-	.string "Bede:Você vai me enfrentar agora\n"
-	.string "que eu perdi meu bracelete e meus\l"
-	.string "status de desafiante de ginasio\l"
-	.string "foram revogado?\l"
-	.string "Você realmente perder tempo\l"
-	.string "assim?\p"
-	.string "{PLAYER}:Claro!\p"
-	.string "Bede:Bem,realmente suponho que\n"
-	.string "sim.Você näo precisa mais se\l"
-	.string "preocupar em me alcançar\l"
-	.string ",afinal.Você sabe,porém,que eu\l"
-	.string "näo desisti!\l"
-	.string "Preciso me tornar o campeäo para\l"
-	.string "ajudar o presidente!Vou pedir que\l"
-	.string "ele me deixe participar do Desafio\l"
-	.string "do Ginasio novamente!$"
+	.string "Bede: You’d face me now, when I’ve\n"
+	.string "lost my Dynamax Band and my place\l"
+	.string "in the Gym Challenge has been\l"
+	.string "revoked?\p"
+	.string "You’d really waste your time like\n"
+	.string "that?\p"
+	.string "{PLAYER}: Of course!\p"
+	.string "Bede: Well, I suppose you would.\n"
+	.string "You no longer need to worry about\l"
+	.string "catching up with me, after all.\p"
+	.string "But you should know that I haven’t\n"
+	.string "given up! I must become Champion to\l"
+	.string "help the chairman!\p"
+	.string "I’ll ask him to let me take part in\n"
+	.string "the Gym Challenge again!$"
 
 Swsh_Text_8A1FE14::
-	.string "Opal:Hum?Aquele garoto...\p"
-	.string "Opal:Ele é o que eu chamaria de\n"
-	.string "rosa!Täo sincero e direto,mas täo\l"
-	.string "distorcido e confuso...Eu gosto\l"
-	.string "disso!Esse é o tipo de coisa que\l"
-	.string "da profundidade das pessoas!$"
+	.string "Opal: Hm? That boy…\p"
+	.string "Opal: He’s what I would call pink!\p"
+	.string "So sincere and direct, but so\n"
+	.string "twisted and muddled… I like it!\l"
+	.string "That’s the kind of thing that gives\l"
+	.string "people depth!$"
 
 Swsh_Text_8A1FECE::
 	.string "Hop: First the forest, then that\n"

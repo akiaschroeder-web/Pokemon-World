@@ -9,9 +9,8 @@ Swsh_EventScript_8160A5E::
 	end
 
 Swsh_Text_817320C::
-	.string "Embora o primeiro lider de\p"
-	.string "ginasio que enfrentaremos seja\n"
-	.string "em uma cidade distante daqui!\p"
-	.string "Ainda assim, é melhor você \n"
-	.string "saber que ainda vou continuar\p"
-	.string "ganhando, e me tornarei o campeäo!!$"
+	.string "Hop: The first Gym Leader we’ll\n"
+	.string "face is in a town a long way from\l"
+	.string "here! Even so, you’d better know\l"
+	.string "that I’m going to keep on winning,\l"
+	.string "and I’ll become the Champion!$"

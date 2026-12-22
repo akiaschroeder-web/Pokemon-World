@@ -108,6 +108,6 @@ Swsh_Text_81A3F30::
 	.string "Smell ya later!$"
 
 Swsh_Text_88EB09D::
-	.string "Tive que juntar munito dinheiro\n"
-	.string "pra isso, mas finalmente estou\l"
-	.string "aqui na Crown Tundra!$"
+	.string "I had to save up a lot of money for\n"
+	.string "this, but I’m finally here in the\l"
+	.string "Crown Tundra!$"

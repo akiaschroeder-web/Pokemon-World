@@ -33,6 +33,7 @@
 #include "data/pw_visitor_johto.h"
 #include "data/pw_visitor_hoenn.h"
 #include "data/pw_visitor_sinnoh.h"
+#include "data/pw_visitor_galar.h"
 #include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
@@ -475,6 +476,75 @@ bool8 PW_HasAllSinnohBadges(void)
     return PW_CountBadges(REGION_SINNOH) >= 8;
 }
 
+// ---- Galar, likewise (src/data/pw_visitor_galar.h)
+static bool32 GalarChapterDone(u32 c)
+{
+    u16 id = sGalarChapters[c].done;
+    return GetVarPointer(id) != NULL ? VarGet(id) != 0 : FlagGet(id);
+}
+
+// specialvar: the chapter a visitor is playing, or GALAR_CHAPTERS when nothing is held back
+u16 PW_VisitorGalarChapter(void)
+{
+    u32 c;
+
+    if (!PW_IsVisitor(REGION_GALAR) || FlagGet(FLAG_SWSH_082C))
+        return GALAR_CHAPTERS;
+    for (c = 0; c < GALAR_CHAPTERS; c++)
+        if (!GalarChapterDone(c))
+            break;
+    return c;
+}
+
+static bool32 GalarChapterWaits(u32 chapter)
+{
+    u32 cur = PW_VisitorGalarChapter();
+
+    if (chapter == GALAR_NEVER || chapter > cur)
+        return TRUE;
+    return cur < GALAR_CHAPTERS && sGalarChapters[chapter].badge != 0 && !FlagGet(sGalarChapters[chapter].badge);
+}
+
+static bool32 GalarScriptWaits(const u8 *script)
+{
+    u32 i;
+
+    if (script == NULL || !PW_IsVisitor(REGION_GALAR))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sGalarScripts); i++)
+        if (sGalarScripts[i].script == script)
+            return GalarChapterWaits(sGalarScripts[i].chapter);
+    return FALSE;
+}
+
+static bool32 GalarHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i, map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (!PW_IsVisitor(REGION_GALAR) || GetCurrentRegion() != REGION_GALAR)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sGalarFlags); i++)
+        if (sGalarFlags[i].flag == template->flagId && (sGalarFlags[i].map == 0 || sGalarFlags[i].map == map))
+            return GalarChapterWaits(sGalarFlags[i].chapter);
+    return FALSE;
+}
+
+// specialvar (Wyndon Stadium's desk): 0 the Champion Cup is open to them, 1 the story isn't there yet, 2 Badges missing
+u16 PW_VisitorGalarCup(void)
+{
+    if (!PW_IsVisitor(REGION_GALAR))
+        return 0;
+    if (PW_VisitorGalarChapter() < GALAR_CUP)
+        return 1;
+    return PW_CountBadges(REGION_GALAR) >= 8 ? 0 : 2;
+}
+
+// specialvar: Magnolia's gift, the Rotom Phone
+bool8 PW_VisitorNeedsRotomPhone(void)
+{
+    return GetCurrentRegion() == REGION_GALAR && PW_IsVisitor(REGION_GALAR) && !PW_OwnsDevice(DEVICE_ROTOM_PHONE);
+}
+
 // specialvar: Rowan's gift, the Pokétch
 bool8 PW_VisitorNeedsPoketch(void)
 {
@@ -487,7 +557,7 @@ bool8 PW_VisitorNeedsPokenav(void)
     return GetCurrentRegion() == REGION_HOENN && PW_IsVisitor(REGION_HOENN) && !FlagGet(FLAG_RECEIVED_POKENAV);
 }
 
-// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 5 Sinnoh's, 0 the common one
+// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 5 Sinnoh's, 6 Galar's, 0 the common one
 u16 PW_VisitorWelcomeKind(void)
 {
     switch (GetCurrentRegion())
@@ -495,6 +565,7 @@ u16 PW_VisitorWelcomeKind(void)
     case REGION_JOHTO: return PW_VisitorJohtoKind();
     case REGION_HOENN: return 4;
     case REGION_SINNOH: return 5;
+    case REGION_GALAR: return 6;
     default:           return 0;
     }
 }
@@ -506,7 +577,7 @@ bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
     s32 cur;
     u16 flag = template->flagId;
 
-    if (JohtoHidesObject(template) || HoennHidesObject(template) || SinnohHidesObject(template))
+    if (JohtoHidesObject(template) || HoennHidesObject(template) || SinnohHidesObject(template) || GalarHidesObject(template))
         return TRUE;
     if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
         return FALSE;
@@ -528,7 +599,7 @@ bool32 PW_VisitorScriptDormant(const u8 *script)
     u32 i, key;
     s32 cur;
 
-    if (JohtoScriptWaits(script) || HoennScriptWaits(script) || SinnohScriptWaits(script))
+    if (JohtoScriptWaits(script) || HoennScriptWaits(script) || SinnohScriptWaits(script) || GalarScriptWaits(script))
         return TRUE;
     if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
         return FALSE;
@@ -720,6 +791,8 @@ static const struct VisitorWelcome sWelcomes[] =
      FLAG_VISITED_LITTLEROOT_TOWN, COMPOUND_STRING("PROF. BIRCH"), COMPOUND_STRING("LITTLEROOT TOWN")},
     {REGION_SINNOH, FLAG_PW_VISITOR_WELCOME_SINNOH, OBJ_EVENT_GFX_SINNOH_ROWAN, MAP_SANDGEM_TOWN_POKEMON_LAB, 6, 11,
      FLAG_SINNOH_VISITED_SANDGEM_TOWN, COMPOUND_STRING("PROF. ROWAN"), COMPOUND_STRING("SANDGEM TOWN")},
+    {REGION_GALAR, FLAG_PW_VISITOR_WELCOME_GALAR, OBJ_EVENT_GFX_SWSH_BILL, MAP_ROUTE_2_1_SWSH, 10, 17,
+     0, COMPOUND_STRING("PROF. MAGNOLIA"), COMPOUND_STRING("WEDGEHURST")},
 };
 
 static EWRAM_DATA s16 sProfFromX = 0;
@@ -745,10 +818,13 @@ static bool32 WelcomePending(const struct VisitorWelcome *w)
     return TRUE;
 }
 
+static bool32 FindVisitorWalkerSpot(s16 *bestX, s16 *bestY);
+
 // on a step (src/field_control_avatar.c)
 bool8 PW_TryVisitorWelcome(void)
 {
     const struct VisitorWelcome *w = WelcomeHere();
+    s16 x, y;
 
     if (!WelcomePending(w))
         return FALSE;
@@ -759,6 +835,8 @@ bool8 PW_TryVisitorWelcome(void)
     }
     if (gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;       // outdoors only: they come walking up
+    if (!FindVisitorWalkerSpot(&x, &y))
+        return FALSE;       // no room for them to walk up here: on a later step
     StringCopy(gStringVar1, w->town);
     PW_VisitorBufferTitle();        // {STR_VAR_2} becomes "CHAMPION from KANTO"
     StringCopy(gStringVar4, gStringVar2);
@@ -786,12 +864,11 @@ static bool32 ProfCanStand(s16 x, s16 y, u8 elevation)
     return GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
 }
 
-// Someone appears at the farthest clear tile (up to 8) in a straight line from the player,
-// to walk up to them; FALSE if there's none (they only talk)
-static bool32 SpawnVisitorWalker(u16 gfx)
+// The farthest clear tile (up to 8) in a straight line from the player; FALSE if there's none
+static bool32 FindVisitorWalkerSpot(s16 *bestX, s16 *bestY)
 {
     static const s8 dirs[4][2] = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
-    s16 px, py, bestX = 0, bestY = 0;
+    s16 px, py;
     u32 d, i, best = 0;
     u8 elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
 
@@ -805,15 +882,23 @@ static bool32 SpawnVisitorWalker(u16 gfx)
         if (d >= 2 && d > best)
         {
             best = d;
-            bestX = px + dirs[i][0] * d;
-            bestY = py + dirs[i][1] * d;
+            *bestX = px + dirs[i][0] * d;
+            *bestY = py + dirs[i][1] * d;
         }
     }
-    if (best == 0)
+    return best != 0;
+}
+
+// Someone appears there, to walk up to the player; FALSE if there's no room (they only talk)
+static bool32 SpawnVisitorWalker(u16 gfx)
+{
+    s16 x, y;
+
+    if (!FindVisitorWalkerSpot(&x, &y))
         return FALSE;
-    sProfFromX = bestX - MAP_OFFSET;
-    sProfFromY = bestY - MAP_OFFSET;
-    SpawnSpecialObjectEventParameterized(gfx, MOVEMENT_TYPE_FACE_DOWN, LOCALID_PW_VISITOR_PROF, bestX, bestY, elevation);
+    sProfFromX = x - MAP_OFFSET;
+    sProfFromY = y - MAP_OFFSET;
+    SpawnSpecialObjectEventParameterized(gfx, MOVEMENT_TYPE_FACE_DOWN, LOCALID_PW_VISITOR_PROF, x, y, gObjectEvents[gPlayerAvatar.objectEventId].currentElevation);
     return TRUE;
 }
 
@@ -875,7 +960,8 @@ void PW_VisitorWelcomeDone(void)
     if (w == NULL)
         return;
     FlagSet(w->welcomeFlag);
-    FlagSet(w->townFlag);
+    if (w->townFlag != 0)       // (Galar has Flying Taxis; Wedgehurst's always runs)
+        FlagSet(w->townFlag);
     if (gSpecialVar_Result == 1)   // YES
         SetWarpDestination(w->labMap >> 8, w->labMap & 0xFF, WARP_ID_NONE, w->labX, w->labY);
 }
@@ -982,6 +1068,53 @@ static bool32 TrySinnohCall(void)
     return TRUE;
 }
 
+static bool32 TryGalarCall(void)
+{
+    static const u8 *const sCalls[] =
+    {
+        PW_EventScript_GalarCall2,
+        PW_EventScript_GalarCall3,
+        PW_EventScript_GalarCall4,
+        PW_EventScript_GalarCall5,
+        PW_EventScript_GalarCall6,
+        PW_EventScript_GalarCall7,
+        PW_EventScript_GalarCall8,
+        PW_EventScript_GalarCall9,
+        PW_EventScript_GalarCall10,
+        PW_EventScript_GalarCall11,
+        PW_EventScript_GalarCall12,
+        PW_EventScript_GalarCall13,
+        PW_EventScript_GalarCall14,
+        PW_EventScript_GalarCall15,
+        PW_EventScript_GalarCall16,
+        PW_EventScript_GalarCall17,
+        PW_EventScript_GalarCall18,
+        PW_EventScript_GalarCall19,
+        PW_EventScript_GalarCall20,
+        PW_EventScript_GalarCall21,
+    };
+    u32 i, chapter, told = 0;
+
+    if (!PW_IsVisitor(REGION_GALAR) || !FlagGet(FLAG_PW_VISITOR_STARTER_GALAR) || !PW_OwnsDevice(DEVICE_ROTOM_PHONE)
+     || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return FALSE;
+    chapter = PW_VisitorGalarChapter();
+    for (i = 0; i < 5; i++)
+        told |= FlagGet(FLAG_PW_GALAR_HINT_START + i) << i;
+    if (chapter < GALAR_REGISTER || chapter >= GALAR_CHAPTERS || told >= chapter)
+        return FALSE;
+    for (i = 0; i < 5; i++)
+    {
+        if (chapter & (1 << i))
+            FlagSet(FLAG_PW_GALAR_HINT_START + i);
+        else
+            FlagClear(FLAG_PW_GALAR_HINT_START + i);
+    }
+    PW_CallOnDevice(DEVICE_ROTOM_PHONE);
+    ScriptContext_SetupScript(sCalls[chapter - GALAR_REGISTER]);
+    return TRUE;
+}
+
 bool8 PW_TryVisitorCall(void)
 {
     static const u8 *const sCalls[] =
@@ -996,6 +1129,8 @@ bool8 PW_TryVisitorCall(void)
         return TryHoennCall();
     if (GetCurrentRegion() == REGION_SINNOH)
         return TrySinnohCall();
+    if (GetCurrentRegion() == REGION_GALAR)
+        return TryGalarCall();
     if (GetCurrentRegion() != REGION_JOHTO || !PW_IsVisitor(REGION_JOHTO) || !FlagGet(FLAG_PW_VISITOR_STARTER_JOHTO)
      || !FlagGet(FLAG_HNS_RECEIVED_POKENAV) || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;
