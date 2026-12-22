@@ -296,6 +296,17 @@ PW_Debug_EventScript_GlamorContest::
 	end
 
 @ The harness (src/platform/web.c Web_DebugMultiPick): a Shadow mission's multi battle with the picks already made
+@ the harness: Vesper's battle in Oak's Lab (K10), set up as the scene does (data/scripts/pw_shadow.inc)
+PW_Debug_EventScript_VesperTest::
+	lockall
+	special SavePlayerParty
+	callnative PW_ShadowSetVesperBattle
+	.4byte PW_Text_ShadowK10_Vesper_Defeat
+	multi_do MULTI_BATTLE_2_VS_1
+	special LoadPlayerParty
+	releaseall
+	end
+
 PW_Debug_EventScript_MultiTest::
 	lockall
 	special SavePlayerParty

@@ -1074,6 +1074,16 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugMultiPick(int a, int b, int c)
     ScriptContext_SetupScript(PW_Debug_EventScript_MultiTest);
 }
 
+// The harness: Vesper's lab battle (K10) with the player's picks a, b, c (party slots from 1)
+EMSCRIPTEN_KEEPALIVE void Web_DebugVesperPick(int a, int b, int c)
+{
+    extern const u8 PW_Debug_EventScript_VesperTest[];
+    gSelectedOrderFromParty[0] = a;
+    gSelectedOrderFromParty[1] = b;
+    gSelectedOrderFromParty[2] = c;
+    ScriptContext_SetupScript(PW_Debug_EventScript_VesperTest);
+}
+
 // the save's flags and vars, as sums (for checking a save conversion): mode 1 saves and loads back first
 EMSCRIPTEN_KEEPALIVE void Web_DebugSaveCheck(int mode)
 {
