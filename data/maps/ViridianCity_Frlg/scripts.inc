@@ -27,6 +27,7 @@ ViridianCity_EventScript_SetOldManBlockingRoad::
 	return
 
 ViridianCity_EventScript_TryUnlockGym::
+	goto_if_set FLAG_PW_VISITOR_KANTO, PW_EventScript_KantoViridianGym @ Pokémon World: a visitor waits for the story, not for seven Badges
 	goto_if_unset FLAG_KANTO_BADGE02_GET, Common_EventScript_NopReturn
 	goto_if_unset FLAG_KANTO_BADGE03_GET, Common_EventScript_NopReturn
 	goto_if_unset FLAG_KANTO_BADGE04_GET, Common_EventScript_NopReturn

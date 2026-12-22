@@ -6,6 +6,7 @@
 // Decisions: the "Region Entry Story Map" doc (Q1 visitors, Q3 early gates).
 
 #include "global.h"
+#include "kanto_time_skip.h"
 #include "battle_setup.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -34,6 +35,7 @@
 #include "data/pw_visitor_hoenn.h"
 #include "data/pw_visitor_sinnoh.h"
 #include "data/pw_visitor_galar.h"
+#include "data/pw_visitor_kanto.h"
 #include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
@@ -476,6 +478,69 @@ bool8 PW_HasAllSinnohBadges(void)
     return PW_CountBadges(REGION_SINNOH) >= 8;
 }
 
+// ---- FireRed's Kanto, likewise (src/data/pw_visitor_kanto.h)
+static bool32 IsKantoVisitor(void)
+{
+    return PW_IsVisitor(REGION_KANTO) && !KantoTimeSkip_IsActive();
+}
+
+// specialvar: the chapter a visitor is playing, or KANTO_CHAPTERS when nothing is held back
+u16 PW_VisitorKantoChapter(void)
+{
+    u32 c;
+
+    if (!IsKantoVisitor() || FlagGet(FLAG_KT_SYS_GAME_CLEAR))
+        return KANTO_CHAPTERS;
+    for (c = 0; c < KANTO_CHAPTERS; c++)
+    {
+        u16 id = sKantoChapters[c].done;
+        if (sKantoChapters[c].min ? VarGet(id) < sKantoChapters[c].min : !FlagGet(id))
+            break;
+    }
+    return c;
+}
+
+static bool32 KantoScriptWaits(const u8 *script)
+{
+    u32 i;
+
+    if (script == NULL || !IsKantoVisitor())
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sKantoScripts); i++)
+        if (sKantoScripts[i].script == script)
+            return sKantoScripts[i].chapter > PW_VisitorKantoChapter();
+    return FALSE;
+}
+
+static bool32 KantoHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i;
+
+    if (GetCurrentRegion() != REGION_KANTO || !IsKantoVisitor())
+        return FALSE;
+    if (template->script == SaffronCity_EventScript_RocketGrunt3)
+        return TRUE;        // he stands in Saffron Gym's doorway: Gyms are open in any order
+    for (i = 0; i < ARRAY_COUNT(sKantoFlags); i++)
+        if (sKantoFlags[i].flag == template->flagId)
+            return sKantoFlags[i].chapter > PW_VisitorKantoChapter();
+    return FALSE;
+}
+
+// on every map load
+static void UpdateKantoVisitor(void)
+{
+    RaiseVar(VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2);       // no lesson in catching Pokémon
+    RaiseVar(VAR_MAP_SCENE_PEWTER_CITY, 2);                 // nor a walk to the Gym, nor Running Shoes
+    RaiseVar(VAR_MAP_SCENE_PALLET_TOWN_PLAYERS_HOUSE_2F, 1);
+    if (FlagGet(FLAG_GOT_SS_TICKET))
+        RaiseVar(VAR_MAP_SCENE_ROUTE24, 1);                 // (Bill's visit sends the bridge's Rocket away)
+    if (FlagGet(FLAG_PW_VISITOR_STARTER_KANTO))
+    {
+        RaiseVar(VAR_MAP_SCENE_ROUTE22, 1);                 // Blue waits there
+        RaiseVar(VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1); // and Daisy has a Town Map for them
+    }
+}
+
 // ---- Galar, likewise (src/data/pw_visitor_galar.h)
 static bool32 GalarChapterDone(u32 c)
 {
@@ -557,7 +622,7 @@ bool8 PW_VisitorNeedsPokenav(void)
     return GetCurrentRegion() == REGION_HOENN && PW_IsVisitor(REGION_HOENN) && !FlagGet(FLAG_RECEIVED_POKENAV);
 }
 
-// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 5 Sinnoh's, 6 Galar's, 0 the common one
+// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 5 Sinnoh's, 6 Galar's, 7 Kanto's, 0 the common one
 u16 PW_VisitorWelcomeKind(void)
 {
     switch (GetCurrentRegion())
@@ -566,6 +631,7 @@ u16 PW_VisitorWelcomeKind(void)
     case REGION_HOENN: return 4;
     case REGION_SINNOH: return 5;
     case REGION_GALAR: return 6;
+    case REGION_KANTO: return 7;
     default:           return 0;
     }
 }
@@ -577,7 +643,7 @@ bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
     s32 cur;
     u16 flag = template->flagId;
 
-    if (JohtoHidesObject(template) || HoennHidesObject(template) || SinnohHidesObject(template) || GalarHidesObject(template))
+    if (JohtoHidesObject(template) || HoennHidesObject(template) || SinnohHidesObject(template) || GalarHidesObject(template) || KantoHidesObject(template))
         return TRUE;
     if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
         return FALSE;
@@ -599,7 +665,7 @@ bool32 PW_VisitorScriptDormant(const u8 *script)
     u32 i, key;
     s32 cur;
 
-    if (JohtoScriptWaits(script) || HoennScriptWaits(script) || SinnohScriptWaits(script) || GalarScriptWaits(script))
+    if (JohtoScriptWaits(script) || HoennScriptWaits(script) || SinnohScriptWaits(script) || GalarScriptWaits(script) || KantoScriptWaits(script))
         return TRUE;
     if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
         return FALSE;
@@ -624,10 +690,8 @@ static void CountEarlyGatesAsDone(enum Region region)
     switch (region)
     {
     case REGION_KANTO:
-        // Viridian's old man lies across Route 2 until Oak's Pokédex: he's up, by the road, offering
-        // his catching lesson. Cerulean's exits (the Slowbro south, the policeman) are opened by its
+        // Viridian's old man lies across Route 2 until Oak's Pokédex: he's up (UpdateKantoVisitor). Cerulean's exits (the Slowbro south, the policeman) are opened by its
         // own map script (CeruleanCity_OnTransition).
-        RaiseVar(VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1);
         // Oak's Route 1 stop is past; he's in his lab for the visitor scene (Blue isn't: his scenes are
         // the rival battles, designed apart); Viridian's Mart has no parcel waiting
         RaiseVar(VAR_MAP_SCENE_PALLET_TOWN_OAK, 1);
@@ -677,6 +741,8 @@ void PW_UpdateVisitor(void)
 
     if (region == REGION_UNOVA && FlagGet(FLAG_PW_VISITOR_UNOVA) && !UnovaTimeSkip_IsActive())
         BwScript_VisitorOpeningDone();   // (saves from before these were skipped, too)
+    if (region == REGION_KANTO && FlagGet(FLAG_PW_VISITOR_KANTO))
+        UpdateKantoVisitor();
     if (region == REGION_JOHTO && FlagGet(FLAG_PW_VISITOR_JOHTO))
         UpdateJohtoVisitor();
     if (region == REGION_HOENN && FlagGet(FLAG_PW_VISITOR_HOENN))
@@ -691,6 +757,8 @@ void PW_UpdateVisitor(void)
         return;
     FlagSet(flag);
     CountEarlyGatesAsDone(region);
+    if (region == REGION_KANTO)
+        UpdateKantoVisitor();
     if (region == REGION_JOHTO)
         UpdateJohtoVisitor();
     if (region == REGION_HOENN)
@@ -793,6 +861,8 @@ static const struct VisitorWelcome sWelcomes[] =
      FLAG_SINNOH_VISITED_SANDGEM_TOWN, COMPOUND_STRING("PROF. ROWAN"), COMPOUND_STRING("SANDGEM TOWN")},
     {REGION_GALAR, FLAG_PW_VISITOR_WELCOME_GALAR, OBJ_EVENT_GFX_SWSH_BILL, MAP_ROUTE_2_1_SWSH, 10, 17,
      0, COMPOUND_STRING("PROF. MAGNOLIA"), COMPOUND_STRING("WEDGEHURST")},
+    {REGION_KANTO, FLAG_PW_VISITOR_WELCOME_KANTO, OBJ_EVENT_GFX_PROF_OAK, MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, 11,
+     FLAG_WORLD_MAP_PALLET_TOWN, COMPOUND_STRING("PROF. OAK"), COMPOUND_STRING("PALLET TOWN")},
 };
 
 static EWRAM_DATA s16 sProfFromX = 0;
@@ -815,6 +885,9 @@ static bool32 WelcomePending(const struct VisitorWelcome *w)
         return FALSE;
     if (w->region == REGION_UNOVA && UnovaTimeSkip_IsActive())
         return FALSE;       // later Unova has its own arrival (Black 2's)
+    if (w->region == REGION_KANTO && (KantoTimeSkip_IsActive() || FlagGet(FLAG_PW_OAK_KIDNAPPED)
+     || GetKantoSubregion(gMapHeader.regionMapSectionId) != KANTO_SUBREGION_KANTO))
+        return FALSE;       // not in the later Kanto, while Vesper has Oak, or on the Sevii Islands
     return TRUE;
 }
 
@@ -1115,6 +1188,42 @@ static bool32 TryGalarCall(void)
     return TRUE;
 }
 
+// Kanto has no device of its own: Oak rings whichever one they carry
+static bool32 TryKantoCall(void)
+{
+    static const u8 *const sCalls[] =
+    {
+        PW_EventScript_KantoCall2,
+        PW_EventScript_KantoCall3,
+        PW_EventScript_KantoCall4,
+        PW_EventScript_KantoCall5,
+        PW_EventScript_KantoCall6,
+        PW_EventScript_KantoCall7,
+        PW_EventScript_KantoCall8,
+        PW_EventScript_KantoCall9,
+        PW_EventScript_KantoCall10,
+        PW_EventScript_KantoCall11,
+        PW_EventScript_KantoCall12,
+    };
+    u32 chapter, device;
+
+    if (!IsKantoVisitor() || !FlagGet(FLAG_PW_VISITOR_STARTER_KANTO) || FlagGet(FLAG_PW_OAK_KIDNAPPED)
+     || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return FALSE;
+    chapter = PW_VisitorKantoChapter();
+    if (chapter < KANTO_CERULEAN || chapter >= KANTO_CHAPTERS || GetHint(FLAG_PW_KANTO_HINT_START) >= chapter)
+        return FALSE;
+    for (device = 0; device < DEVICE_COUNT; device++)
+        if (PW_OwnsDevice(device))
+            break;
+    if (device == DEVICE_COUNT)
+        return FALSE;
+    SetHint(FLAG_PW_KANTO_HINT_START, chapter);
+    PW_CallOnDevice(device);
+    ScriptContext_SetupScript(sCalls[chapter - KANTO_CERULEAN]);
+    return TRUE;
+}
+
 bool8 PW_TryVisitorCall(void)
 {
     static const u8 *const sCalls[] =
@@ -1131,6 +1240,8 @@ bool8 PW_TryVisitorCall(void)
         return TrySinnohCall();
     if (GetCurrentRegion() == REGION_GALAR)
         return TryGalarCall();
+    if (GetCurrentRegion() == REGION_KANTO)
+        return TryKantoCall();
     if (GetCurrentRegion() != REGION_JOHTO || !PW_IsVisitor(REGION_JOHTO) || !FlagGet(FLAG_PW_VISITOR_STARTER_JOHTO)
      || !FlagGet(FLAG_HNS_RECEIVED_POKENAV) || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;

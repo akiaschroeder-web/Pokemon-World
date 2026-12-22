@@ -409,6 +409,8 @@ CeladonCity_GameCorner_EventScript_OpenRocketHideout::
 	return
 
 CeladonCity_GameCorner_EventScript_RocketGrunt::
+	specialvar VAR_RESULT, PW_VisitorKantoChapter @ Pokémon World: a visitor isn't there yet
+	goto_if_lt VAR_RESULT, 6, PW_EventScript_KantoPosterGrunt
 	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_7, CeladonCity_GameCorner_Text_GruntIntro, CeladonCity_GameCorner_Text_GruntDefeat, CeladonCity_GameCorner_Text_DefeatedGrunt
 	msgbox CeladonCity_GameCorner_Text_GruntPostBattle, MSGBOX_AUTOCLOSE
 	end

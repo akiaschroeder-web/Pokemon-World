@@ -87,9 +87,7 @@ PalletTown_ProfessorOaksLab_EventScript_VisitorScene::
 	waitmovement 0
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, PW_Movement_ProfWalkDown5
 	waitmovement 0
-	checkmet CHAR_OAK
-	call_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingMet
-	call_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_VisitorGreetingNew
+	call PW_EventScript_KantoLabGreeting @ Pokémon World
 	closemessage
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	call PW_EventScript_VisitorStarter
@@ -1817,13 +1815,22 @@ PalletTown_ProfessorOaksLab_Text_VisitorDaisyFarewell:
 	.string "DAISY: A fine choice! That's what\n"
 	.string "Grandpa would say, anyway.\p"
 	.string "Take good care of it. When he's back,\n"
-	.string "I want him to see you two together.$"
+	.string "I want him to see you two together.\p"
+	.string "If you see my brother, {RIVAL}, say\n"
+	.string "hi for me. He’s on ROUTE 22, just\l"
+	.string "west of VIRIDIAN CITY.$"
 
 PalletTown_ProfessorOaksLab_Text_VisitorFarewell:
 	.string "OAK: Ah, a fine choice!\p"
 	.string "A TRAINER from far away with a\n"
 	.string "POKéMON from KANTO… I can't wait to\l"
-	.string "see what you two will do together!$"
+	.string "see what you two will do together!\p"
+	.string "You should meet my grandson,\n"
+	.string "{RIVAL}. He was off to ROUTE 22,\l"
+	.string "just west of VIRIDIAN CITY.\p"
+	.string "He’s a good TRAINER, but he could\n"
+	.string "use someone to keep him on his\l"
+	.string "toes!$"
 
 PalletTown_ProfessorOaksLab_Text_VisitorGreetingMet:
 	.string "OAK: Oh! Why, it's {PLAYER}!\p"

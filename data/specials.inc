@@ -847,6 +847,7 @@ gSpecials::
 	def_special PW_VisitorNeedsPoketch
 	def_special PW_VisitorNeedsRotomPhone
 	def_special PW_VisitorGalarCup
+	def_special PW_VisitorKantoChapter
 	def_special PW_HasAllSinnohBadges
 	def_special PW_VisitorJuniperCallReady
 	def_special PW_VisitorWelcomeProfSpot

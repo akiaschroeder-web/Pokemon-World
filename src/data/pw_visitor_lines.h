@@ -38,6 +38,7 @@ extern const u8 LakeOfRage_Hns_Text_LanceIntro1[], PokemonLeague_KogasRoom_Hns_T
 extern const u8 Swsh_Text_8818A9C[], Swsh_Text_8ADA2D9[], Swsh_Text_882D13C[], Swsh_Text_8A77393[];
 extern const u8 Swsh_Text_882B296[], Swsh_Text_82D1340[], Swsh_Text_882BFB3[], Swsh_Text_8A65F5D[], Swsh_Text_8A66F75[], Swsh_Text_82DDE80[], Swsh_Text_882483A[], Swsh_Text_8C03984[], Swsh_Text_8A235AE[], Swsh_Text_8A96492[], Swsh_Text_898EE85[], Swsh_Text_898EED4[];
 extern const u8 Swsh_Text_82D1240[], Swsh_Text_882B221[];
+extern const u8 Route22_Text_EarlyRivalIntro[], Route22_Text_EarlyRivalPostBattle[], CeruleanCity_Text_RivalIntro[], PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest[], PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare[], PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp[], PokemonLeague_ChampionsRoom_Text_OakCongratulations[], Route25_SeaCottage_Text_SSAnnePartyYouGoInstead[], OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod[], OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt[], CinnabarIsland_Text_HeyIfItIsntPlayer[], CinnabarIsland_Text_ComeWithMeToOneIsland[], Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40[], Route2_EastBuilding_Text_GiveHM05IfSeen10Mons[], Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30[], Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough[];
 extern const u8 Swsh_Text_882B55C[], Swsh_Text_882B61E[];   // Route 2: Leon's endorsement
 
 static const u8 sText_HopWealdVisitor[] = _(
@@ -807,6 +808,139 @@ static const struct VisitorLine sVisitorLines[] =
         "And don't worry. I'll make sure both\n"
         "your teams are in good shape before\l"
         "the battle starts."), REGION_GALAR, CHAR_NONE, 0},
+    // Kanto
+    {Route22_Text_EarlyRivalIntro, COMPOUND_STRING(
+        "{RIVAL}: Hey, you! Are you {PLAYER}?\p"
+        "I’m {RIVAL}. PROF. OAK is my\n"
+        "gramps. He won’t stop talking about\l"
+        "some hotshot TRAINER from abroad.\p"
+        "I don’t see what the fuss is about.\n"
+        "You don’t even have a KANTO LEAGUE\l"
+        "title!\p"
+        "I’m the one who’s going to be the\n"
+        "best TRAINER in KANTO. Come on,\l"
+        "show me what you’ve got!"), REGION_KANTO, CHAR_NONE, 0},
+    {Route22_Text_EarlyRivalPostBattle, COMPOUND_STRING(
+        "So that’s how they battle where\n"
+        "you’re from… Not bad.\p"
+        "All right, {PLAYER}. From now on,\n"
+        "you’re my rival! The LEAGUE is\l"
+        "crawling with tough TRAINERS, and\l"
+        "I’ll be the first to get past them.\p"
+        "Try to keep up! Smell ya later!"), REGION_KANTO, CHAR_NONE, 0},
+    {CeruleanCity_Text_RivalIntro, COMPOUND_STRING(
+        "{RIVAL}: Yo! {PLAYER}! Still seeing\n"
+        "the sights?\p"
+        "I’m doing great! I caught a bunch\n"
+        "of strong and smart POKéMON!\p"
+        "Here, let me see what you caught,\n"
+        "{PLAYER}!"), REGION_KANTO, CHAR_NONE, 0},
+    {PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest, COMPOUND_STRING(
+        "Oh, hello! You must be the TRAINER\n"
+        "PROF. OAK told us about.\p"
+        "You’ve come such a long way. My own\n"
+        "child is off traveling, too.\l"
+        "Please, rest here a while."), REGION_KANTO, CHAR_NONE, 0},
+    {PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare, COMPOUND_STRING(
+        "There! You and your POKéMON are\n"
+        "looking great.\p"
+        "Stop by whenever you’re in PALLET\n"
+        "TOWN!"), REGION_KANTO, CHAR_NONE, 0},
+    {PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp, COMPOUND_STRING(
+        "DAISY: Hi! You’re {PLAYER}, aren’t\n"
+        "you? Grandpa told me all about you.\l"
+        "I’m DAISY. You may have met my\l"
+        "brother, {RIVAL}.\p"
+        "You’ll want to find your way around\n"
+        "KANTO. Here, this will help you."), REGION_KANTO, CHAR_NONE, 0},
+    {PokemonLeague_ChampionsRoom_Text_OakCongratulations, COMPOUND_STRING(
+        "OAK: So, you’ve won! Sincerely,\n"
+        "congratulations! You’re the new\l"
+        "POKéMON LEAGUE CHAMPION!\p"
+        "You came to KANTO from so far away,\n"
+        "and now you stand at its very top.\l"
+        "{PLAYER}, it has been a joy to watch\l"
+        "you!"), REGION_KANTO, CHAR_NONE, 0},
+    {Route25_SeaCottage_Text_SSAnnePartyYouGoInstead, COMPOUND_STRING(
+        "That’s for the cruise ship S.S.\n"
+        "ANNE. They invited me to their\l"
+        "party, but I can’t stand fancy\l"
+        "do’s.\p"
+        "Trouble is, she’s already set sail\n"
+        "from VERMILION CITY. She’ll be back\l"
+        "in a year.\p"
+        "So it’s a souvenir, I guess. A rare\n"
+        "one, though!"), REGION_KANTO, CHAR_NONE, 0},
+    {OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod, COMPOUND_STRING(
+        "By the way, {PLAYER}, you came here\n"
+        "from another region, didn’t you?\l"
+        "You must have seen so many places.\p"
+        "BILL’s hometown is GOLDENROD CITY,\n"
+        "where his folks still live. I’ve\l"
+        "heard that it’s quite the festive,\l"
+        "bustling city. I’d like to go there\l"
+        "one day."), REGION_KANTO, CHAR_NONE, 0},
+    {OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt, COMPOUND_STRING(
+        "Oh, you’re a stranger here! Hi!\n"
+        "Where did you come from?\p"
+        "…That far away? I don’t know it!"), REGION_KANTO, CHAR_NONE, 0},
+    {CinnabarIsland_Text_HeyIfItIsntPlayer, COMPOUND_STRING(
+        "Huh? Hey, are you {PLAYER}?"), REGION_KANTO, CHAR_NONE, FLAG_GOT_SS_TICKET},
+    {CinnabarIsland_Text_ComeWithMeToOneIsland, COMPOUND_STRING(
+        "PROF. OAK told me about you! I’m\n"
+        "BILL. I made the POKéMON Storage\l"
+        "System you use on your PC.\p"
+        "Well, listen, since we met up here,\n"
+        "how about spending time with me?\l"
+        "There’s this little island in the\l"
+        "far south called ONE ISLAND.\p"
+        "A friend invited me, so I’m on my\n"
+        "way out there. How about it? Do you\l"
+        "feel like coming with me?"), REGION_KANTO, CHAR_NONE, FLAG_GOT_SS_TICKET},
+    {Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40, COMPOUND_STRING(
+        "Hi! You’re {PLAYER}, right? I’m one\n"
+        "of PROF. OAK’s AIDES.\p"
+        "If your POKéDEX has complete data\n"
+        "on 40 species, I’m supposed to give\l"
+        "you a reward.\p"
+        "PROF. OAK entrusted me with an\n"
+        "AMULET COIN for you.\p"
+        "So, {PLAYER}, let me ask you.\p"
+        "Have you gathered data on at least\n"
+        "40 kinds of POKéMON?"), REGION_KANTO, CHAR_NONE, 0},
+    {Route2_EastBuilding_Text_GiveHM05IfSeen10Mons, COMPOUND_STRING(
+        "Hi! You’re {PLAYER}, right? I’m one\n"
+        "of PROF. OAK’s AIDES.\p"
+        "If your POKéDEX has complete data\n"
+        "on ten species, I’m supposed to\l"
+        "give you a reward.\p"
+        "PROF. OAK entrusted me with HM05\n"
+        "for you.\p"
+        "So, {PLAYER}, let me ask you.\p"
+        "Have you gathered data on at least\n"
+        "ten kinds of POKéMON?"), REGION_KANTO, CHAR_NONE, 0},
+    {Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, COMPOUND_STRING(
+        "Hi! You’re {PLAYER}, right? I’m one\n"
+        "of PROF. OAK’s AIDES.\p"
+        "If your POKéDEX has complete data\n"
+        "on {STR_VAR_1} species, I’m supposed to\l"
+        "give you a reward.\p"
+        "PROF. OAK entrusted me with the\n"
+        "{STR_VAR_2} for you.\p"
+        "So, {PLAYER}, let me ask you.\p"
+        "Have you gathered data on at least\n"
+        "{STR_VAR_1} kinds of POKéMON?"), REGION_KANTO, CHAR_NONE, 0},
+    {Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough, COMPOUND_STRING(
+        "Hi! You’re {PLAYER}, right? I’m one\n"
+        "of PROF. OAK’s AIDES.\p"
+        "If your POKéDEX has complete data\n"
+        "on {STR_VAR_1} species, I’m supposed to\l"
+        "give you a reward.\p"
+        "PROF. OAK entrusted me with the\n"
+        "{STR_VAR_2} for you.\p"
+        "So, {PLAYER}, let me ask you.\p"
+        "Have you gathered data on at least\n"
+        "{STR_VAR_1} kinds of POKéMON?"), REGION_KANTO, CHAR_NONE, 0},
     // Galar
     {Swsh_Text_82D1240, COMPOUND_STRING(
         "Magnolia: Goodness, no. There are\n"

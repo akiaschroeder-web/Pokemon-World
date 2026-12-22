@@ -1927,6 +1927,7 @@
 #define FLAG_PW_JOHTO_HINT_START                (FLAG_PWFR_START + 0x70)   // + 0-3: the last chapter Elm called a visitor about, as bits (src/pw_visitor.c)
 #define FLAG_PW_HOENN_HINT_START                (FLAG_PWFR_START + 0x74)   // + 0-3: likewise, Birch
 #define FLAG_PW_SINNOH_HINT_START               (FLAG_PWFR_START + 0x78)   // + 0-3: likewise, Rowan (the chapter - 1)
+#define FLAG_PW_KANTO_HINT_START                (FLAG_PWFR_START + 0x64)   // + 0-3: likewise, Oak
 #define FLAG_PW_GALAR_MINE_FOSSIL               (FLAG_PWFR_START + 0x7C)   // Galar Mine's fossil fight (it shared a var with the Slumbering Weald)
 #define FLAG_PW_GALAR_HINT_START                (FLAG_PWFR_START + 0x6B)   // + 0-4: likewise, Magnolia
 #define FLAG_PW_MIROR_B_NUMBER                  (FLAG_PWFR_START + 0x7F)   // Miror B.'s number is in the PokéNav (src/pw_miror_b.c)

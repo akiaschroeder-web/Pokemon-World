@@ -149,6 +149,7 @@ PW_EventScript_VisitorWelcomeTalk:
 	goto_if_eq VAR_RESULT, 4, PW_EventScript_VisitorWelcomeHoenn
 	goto_if_eq VAR_RESULT, 5, PW_EventScript_VisitorWelcomeSinnoh
 	goto_if_eq VAR_RESULT, 6, PW_EventScript_VisitorWelcomeGalar
+	goto_if_eq VAR_RESULT, 7, PW_EventScript_VisitorWelcomeKanto
 	call PW_EventScript_JohtoWelcomeText
 	goto PW_EventScript_VisitorWelcomeAnswer
 PW_EventScript_VisitorWelcomeHoenn:
@@ -160,6 +161,9 @@ PW_EventScript_VisitorWelcomeSinnoh:
 PW_EventScript_VisitorWelcomeGalar:
 	msgbox PW_Text_GalarWelcome, MSGBOX_YESNO
 	goto PW_EventScript_VisitorWelcomeAnswer
+PW_EventScript_VisitorWelcomeKanto:
+	call PW_EventScript_KantoWelcomeText
+	goto PW_EventScript_VisitorWelcomeAnswer
 PW_EventScript_VisitorWelcomeOther:
 	msgbox PW_Text_VisitorWelcome, MSGBOX_YESNO
 PW_EventScript_VisitorWelcomeAnswer:
@@ -168,6 +172,7 @@ PW_EventScript_VisitorWelcomeAnswer:
 	specialvar VAR_RESULT, PW_VisitorWelcomeKind
 	call_if_eq VAR_RESULT, 5, PW_EventScript_SinnohWelcomeNo
 	call_if_eq VAR_RESULT, 6, PW_EventScript_GalarWelcomeNo
+	call_if_eq VAR_RESULT, 7, PW_EventScript_KantoWelcomeNo
 	call_if_lt VAR_RESULT, 5, PW_EventScript_VisitorWelcomeNoText
 	call PW_EventScript_VisitorXtransceiver
 	call PW_EventScript_JohtoPokegear
@@ -202,6 +207,7 @@ PW_EventScript_VisitorWelcomeYes:
 	specialvar VAR_RESULT, PW_VisitorWelcomeKind
 	call_if_eq VAR_RESULT, 5, PW_EventScript_SinnohWelcomeYes
 	call_if_eq VAR_RESULT, 6, PW_EventScript_GalarWelcomeYes
+	call_if_eq VAR_RESULT, 7, PW_EventScript_KantoWelcomeYes
 	call_if_lt VAR_RESULT, 5, PW_EventScript_VisitorWelcomeYesText
 	closemessage
 	special DoWarp
