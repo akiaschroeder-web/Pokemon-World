@@ -744,7 +744,7 @@ PW_Delta_Movement_RunDown3:
 @ =============================================================================================
 @ Text
 
-PW_Delta_Text_DadTickets:
+PW_Delta_Text_DadTickets::
 	.string "DAD: {PLAYER}! Congratulations,\n"
 	.string "CHAMPION of HOENN!\p"
 	.string "I came home to celebrate, and look\n"

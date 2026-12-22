@@ -348,7 +348,7 @@ RivalsHouse_1F_Text_WentOutToRoute103:
 	.string "Like father, like child.\n"
 	.string "{RIVAL} can't stay quietly at home.$"
 
-RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
+RivalsHouse_1F_Text_ShouldGoHomeEverySoOften::
 	.string "I think it's wonderful for people to\n"
 	.string "travel with POKéMON.\p"
 	.string "But you should go home every so often\n"

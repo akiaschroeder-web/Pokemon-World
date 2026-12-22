@@ -8,6 +8,7 @@
 #include "match_call.h"
 #include "pokenav.h"
 #include "pw_miror_b.h"
+#include "pokemon_world.h"
 #include "strings.h"
 #include "constants/region_map_sections.h"
 #include "constants/trainers.h"
@@ -1013,7 +1014,7 @@ static void MatchCall_BufferCallMessageText(const match_call_text_data_t *textDa
     }
     if (textData[i].flagToSetOnCompletion != NO_FLAG_TO_SET)
         FlagSet(textData[i].flagToSetOnCompletion);
-    StringExpandPlaceholders(dest, textData[i].text);
+    StringExpandPlaceholders(dest, PW_FieldTextOverride(textData[i].text));
 }
 
 static void MatchCall_BufferCallMessageTextByRematchTeam(const match_call_text_data_t *textData, u16 idx, u8 *dest)
@@ -1033,7 +1034,7 @@ static void MatchCall_BufferCallMessageTextByRematchTeam(const match_call_text_d
             i--;
         if (textData[i].flagToSetOnCompletion != NO_FLAG_TO_SET)
             FlagSet(textData[i].flagToSetOnCompletion);
-        StringExpandPlaceholders(dest, textData[i].text);
+        StringExpandPlaceholders(dest, PW_FieldTextOverride(textData[i].text));
     }
     else
     {
@@ -1052,7 +1053,7 @@ static void MatchCall_BufferCallMessageTextByRematchTeam(const match_call_text_d
             } while (0);
         }
         // If the game hasn't been cleared yet, the index remains on the basic "preparing for rematch" call.
-        StringExpandPlaceholders(dest, textData[i].text);
+        StringExpandPlaceholders(dest, PW_FieldTextOverride(textData[i].text));
     }
 #endif //FREE_MATCH_CALL
 }

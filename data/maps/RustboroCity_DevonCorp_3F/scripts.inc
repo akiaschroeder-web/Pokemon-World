@@ -48,6 +48,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	waitmovement 0
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor, MSGBOX_DEFAULT
 	giveitem ITEM_LETTER
+	goto_if_set FLAG_RECEIVED_POKENAV, PW_EventScript_HoennDevonNav   @ Pokémon World
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
@@ -56,6 +57,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	setflag FLAG_RECEIVED_POKENAV
 	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
+RustboroCity_DevonCorp_3F_EventScript_PwMap::
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneTakeHoennMap, MSGBOX_DEFAULT
 	giveitem ITEM_HOENN_TOWN_MAP
 	closemessage

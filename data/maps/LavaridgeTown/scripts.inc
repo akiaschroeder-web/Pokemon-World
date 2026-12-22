@@ -283,7 +283,7 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "I guess it would be okay for you to\n"
 	.string "have this.$"
 
-LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
+LavaridgeTown_Text_MayExplainGoGogglesChallengeDad::
 	.string "MAY: With those GO-GOGGLES, you'll\n"
 	.string "have no trouble getting through the\l"
 	.string "desert near ROUTE 111.\p"
@@ -303,7 +303,7 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	.string "All right, then.\n"
 	.string "You may as well have this.$"
 
-LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
+LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad::
 	.string "BRENDAN: Keep those with you if you're\n"
 	.string "planning on going into that desert near\l"
 	.string "ROUTE 111.\p"

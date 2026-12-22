@@ -12,7 +12,7 @@ LilycoveCity_OnTransition:
 	end
 
 LilycoveCity_OnLoad:
-	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_SetWailmerMetatiles
+	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, PW_EventScript_HoennWailmer   @ Pokémon World
 	end
 
 LilycoveCity_EventScript_SetWailmerMetatiles::
@@ -248,6 +248,7 @@ LilycoveCity_EventScript_May::
 
 LilycoveCity_EventScript_MayAskToBattleAgain::
 	goto_if_unset FLAG_PW_VISITOR_HOENN, LilycoveCity_EventScript_MayAskToBattleAgainMet
+	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, LilycoveCity_EventScript_MayAskToBattleAgainMet   @ (they met on Route 103)
 	setflag FLAG_TEMP_1   @ Pokémon World: a visitor who declined the first time: the first-meeting last words
 LilycoveCity_EventScript_MayAskToBattleAgainMet::
 	msgbox LilycoveCity_Text_MayBattleMe, MSGBOX_YESNO
@@ -311,6 +312,7 @@ LilycoveCity_EventScript_Brendan::
 
 LilycoveCity_EventScript_BrendanAskToBattleAgain::
 	goto_if_unset FLAG_PW_VISITOR_HOENN, LilycoveCity_EventScript_BrendanAskToBattleAgainMet
+	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, LilycoveCity_EventScript_BrendanAskToBattleAgainMet   @ (they met on Route 103)
 	setflag FLAG_TEMP_1   @ Pokémon World: a visitor who declined the first time: the first-meeting last words
 LilycoveCity_EventScript_BrendanAskToBattleAgainMet::
 	msgbox LilycoveCity_Text_BrendanBattleMe, MSGBOX_YESNO
@@ -567,7 +569,7 @@ LilycoveCity_Text_BrendanWontBeBeaten:
 	.string "BRENDAN: Aww, but you know I'm not\n"
 	.string "going to lose to no {PLAYER}.$"
 
-LilycoveCity_Text_BrendanDefeat:
+LilycoveCity_Text_BrendanDefeat::
 	.string "Humph…\n"
 	.string "You've done a lot of raising.\p"
 	.string "That stings a bit--I had a head start\n"

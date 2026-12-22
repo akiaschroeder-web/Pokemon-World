@@ -747,7 +747,7 @@ PetalburgCity_Text_AreYouATrainer:
 	.string "Let me guess, from the way you're\n"
 	.string "dressed, are you a POKéMON TRAINER?$"
 
-PetalburgCity_Text_WellMaybeNot:
+PetalburgCity_Text_WellMaybeNot::
 	.string "… … … … … …\p"
 	.string "Well, maybe not.\n"
 	.string "Your clothes aren't all that dirty.\p"

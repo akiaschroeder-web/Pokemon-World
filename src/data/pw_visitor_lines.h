@@ -76,6 +76,48 @@ extern const u8 CherrygroveCity_Hns_Text_GuideGentIntro[],
     VioletGym_Text_BirdKeeperAbe_After_Hns[],
     Route27_Hns_Text_FisherMessage[];
 
+extern const u8 Route103_Text_MayLetsBattle[],
+    Route103_Text_MayDefeated[],
+    Route103_Text_MayTimeToHeadBack[],
+    Route103_Text_BrendanLetsBattle[],
+    Route103_Text_BrendanDefeated[],
+    Route103_Text_BrendanTimeToHeadBack[],
+    OldaleTown_Text_MayLetsGoBack[],
+    LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex[],
+    LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex[],
+    LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex[],
+    LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese[],
+    LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese[],
+    RustboroCity_Text_MayImNotGoingToLose[],
+    RustboroCity_Text_MayMrBrineyHint[],
+    RustboroCity_Text_BrendanIWontGoEasy[],
+    RustboroCity_Text_BrendanMrBrineyHint[],
+    LavaridgeTown_Text_MayExplainGoGogglesChallengeDad[],
+    LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad[],
+    Route119_Text_MayExplainFly[],
+    LilycoveCity_Text_BrendanDefeat[],
+    MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne[],
+    LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather[],
+    LilycoveCity_PokemonTrainerFanClub_Text_LongWayToGoComparedToNorman[],
+    PetalburgCity_Text_WellMaybeNot[],
+    PetalburgCity_Gym_Text_GymGuidePostVictory[],
+    PetalburgCity_Gym_Text_BerkePostBattle[],
+    PetalburgCity_Gym_Text_BerkePostBadge[],
+    PetalburgCity_Gym_Text_JodyPostBattle[],
+    PetalburgCity_Gym_Text_LetMeBorrowPlayer[],
+    PetalburgCity_Gym_Text_GiveEnigmaBerry[],
+    RivalsHouse_1F_Text_ShouldGoHomeEverySoOften[],
+    PW_Delta_Text_DadTickets[],
+    PlayersHouse_1F_Text_TicketFromBrineyCameForYou[],
+    PlayersHouse_1F_Text_PortsInSlateportLilycove[],
+    PlayersHouse_1F_Text_BetterGetBackToGym[],
+    PlayersHouse_1F_Text_DadShouldStayLonger[],
+    PlayersHouse_1F_Text_IsThatABreakingStory[],
+    PlayersHouse_1F_Text_WhatColorDidTheySay[],
+    PlayersHouse_1F_Text_StillUnknownPokemon[],
+    MatchCall_Text_MrStone6[];
+
+extern const u8 PW_Megas_Text_Gift21[], RustboroCity_Text_DevelopedNewPokenavFeature[];
 static const struct VisitorLine sVisitorLines[] =
 {
     // Petalburg Gym: Norman
@@ -106,22 +148,20 @@ static const struct VisitorLine sVisitorLines[] =
     {PetalburgCity_Gym_Text_DadSoDidItWorkOut, COMPOUND_STRING("NORMAN: So, did it work out?"), REGION_HOENN, CHAR_NONE, 0},
     {PetalburgCity_Gym_Text_DadGoCollectBadges, COMPOUND_STRING(
         "NORMAN: Thank you, {PLAYER}.\p"
-        "If you mean to take on HOENN's GYMS,\n"
-        "here's my advice.\p"
-        "Head for RUSTBORO CITY beyond this\n"
-        "town, and challenge ROXANNE.\p"
-        "After her, go on to the other GYMS\n"
-        "and collect their BADGES.\p"
-        "I'm a GYM LEADER, too. We'll battle\n"
-        "one day, {PLAYER}, once you have\l"
-        "four HOENN BADGES."), REGION_HOENN, CHAR_NONE, 0},
+        "You handled that calmly. I can tell\n"
+        "you've been a TRAINER for a while.\p"
+        "I'm the GYM LEADER here, and I\n"
+        "don't often get challengers from\l"
+        "abroad.\p"
+        "Step out for a breath of air. When\n"
+        "you're ready, come back in, and\l"
+        "I'll be waiting at the back of the\l"
+        "GYM."), REGION_HOENN, CHAR_NONE, 0},
     {PetalburgCity_Gym_Text_NormanGoToRustboro, COMPOUND_STRING(
-        "NORMAN: Hm? Aren't you going to the\n"
-        "POKéMON GYM in RUSTBORO CITY?\p"
-        "However strong you were back home,\n"
-        "in HOENN you start like everyone else.\p"
-        "I'll battle you, {PLAYER}, when you\n"
-        "can show me four GYM BADGES, okay?"), REGION_HOENN, CHAR_NONE, 0},
+        "NORMAN: Step out for a breath of\n"
+        "air first.\p"
+        "When you come back in, I'll be\n"
+        "waiting at the back of the GYM."), REGION_HOENN, CHAR_NONE, 0},
     {PetalburgCity_Gym_Text_NormanGoToDewford, COMPOUND_STRING(
         "NORMAN: I see… So, you've beaten\n"
         "the GYM LEADER in RUSTBORO CITY.\p"
@@ -129,10 +169,10 @@ static const struct VisitorLine sVisitorLines[] =
         "GYM LEADER named BRAWLY.\p"
         "You should go challenge him."), REGION_HOENN, CHAR_NONE, 0},
     {PetalburgCity_Gym_Text_NormanIntro, COMPOUND_STRING(
-        "NORMAN: Hm…\n"
-        "So, you did get four GYM BADGES.\p"
-        "Fine, as I promised, we will have\n"
-        "a POKéMON battle.\p"
+        "NORMAN: Hm… So, you made it through\n"
+        "all of my TRAINERS.\p"
+        "As I promised, we will have a\n"
+        "POKéMON battle.\p"
         "You've come a long way to stand in\n"
         "this GYM, {PLAYER}.\p"
         "I will do everything in my power as\n"
@@ -181,6 +221,300 @@ static const struct VisitorLine sVisitorLines[] =
         "capable of battle?\p"
         "Sorry, but you'll have to come back\n"
         "with at least two POKéMON."), REGION_HOENN, CHAR_NONE, 0},
+
+
+    // Hoenn: the lines that took the player for Littleroot's own (whole scenes are in data/scripts/pw_visitor_hoenn.inc)
+    {Route103_Text_MayLetsBattle, COMPOUND_STRING(
+        "Oh, hi! Wait, is that one of my\n"
+        "dad's POKéMON?\p"
+        "Then you're {PLAYER}{KUN}! Dad said he\n"
+        "was running off to meet you.\p"
+        "I'm MAY. PROF. BIRCH is my dad, and\n"
+        "I help him with his fieldwork.\p"
+        "I've never battled a TRAINER from\n"
+        "another region before.\p"
+        "How about it? I want to see how\n"
+        "strong you are!"), REGION_HOENN, CHAR_NONE, 0},
+    {Route103_Text_MayDefeated, COMPOUND_STRING(
+        "Wow! So that's how they battle\n"
+        "where you come from!"), REGION_HOENN, CHAR_NONE, 0},
+    {Route103_Text_MayTimeToHeadBack, COMPOUND_STRING(
+        "MAY: That was fun! I can see why\n"
+        "Dad was so excited.\p"
+        "I'll have to train a lot harder to\n"
+        "keep up with you!\p"
+        "Let's go back to the LAB. Dad has\n"
+        "something for you, too."), REGION_HOENN, CHAR_NONE, 0},
+    {Route103_Text_BrendanLetsBattle, COMPOUND_STRING(
+        "Hm? I don't know you… But I know\n"
+        "that POKéMON. My dad gave it to\l"
+        "you, right?\p"
+        "So you're {PLAYER}, the TRAINER from\n"
+        "far away.\p"
+        "I'm BRENDAN. PROF. BIRCH is my dad.\n"
+        "I do half of his fieldwork.\p"
+        "I don't get to battle anyone from\n"
+        "other regions. Show me what you can\l"
+        "do!"), REGION_HOENN, CHAR_NONE, 0},
+    {Route103_Text_BrendanDefeated, COMPOUND_STRING(
+        "Huh. So they do know how to raise\n"
+        "TRAINERS where you're from."), REGION_HOENN, CHAR_NONE, 0},
+    {Route103_Text_BrendanTimeToHeadBack, COMPOUND_STRING(
+        "BRENDAN: Okay, I get why my dad ran\n"
+        "off to meet you.\p"
+        "Don't get too comfortable. I'm\n"
+        "going to catch up fast.\p"
+        "Come on, back to the LAB. Dad has\n"
+        "something for you."), REGION_HOENN, CHAR_NONE, 0},
+    {OldaleTown_Text_MayLetsGoBack, COMPOUND_STRING(
+        "MAY: {PLAYER}{KUN}! Over here! Dad's\n"
+        "waiting for us at the LAB!"), REGION_HOENN, CHAR_NONE, 0},
+    {LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, COMPOUND_STRING(
+        "PROF. BIRCH: Oh, hi, {PLAYER}{KUN}! I\n"
+        "heard you beat {RIVAL}. That's\l"
+        "excellent!\p"
+        "{RIVAL} has been helping with my\n"
+        "research for years, so that's no\l"
+        "small thing!\p"
+        "You don't have a POKéDEX yet? Then\n"
+        "please, take this one."), REGION_HOENN, CHAR_NONE, FLAG_SYS_POKEDEX_GET},
+    {LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, COMPOUND_STRING(
+        "PROF. BIRCH: Oh, hi, {PLAYER}{KUN}! I\n"
+        "heard you beat {RIVAL}. That's\l"
+        "excellent!\p"
+        "{RIVAL} has been helping with my\n"
+        "research for years, so that's no\l"
+        "small thing!\p"
+        "Let me see your POKéDEX for a\n"
+        "moment. I'll add HOENN's POKéMON to\l"
+        "it."), REGION_HOENN, CHAR_NONE, 0},
+    {LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex, COMPOUND_STRING(
+        "{PLAYER} received the POKéDEX!"), REGION_HOENN, CHAR_NONE, FLAG_SYS_POKEDEX_GET},
+    {LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex, COMPOUND_STRING(
+        "{PLAYER}'s POKéDEX was updated for\n"
+        "HOENN!"), REGION_HOENN, CHAR_NONE, 0},
+    {LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, COMPOUND_STRING(
+        "PROF. BIRCH: There! I don't need to\n"
+        "tell you how a POKéDEX works.\p"
+        "My kid, {RIVAL}, goes everywhere\n"
+        "with one, and shows me every rare\l"
+        "POKéMON.\p"
+        "If you find something new out\n"
+        "there, I'd love to see it, too!"), REGION_HOENN, CHAR_NONE, 0},
+    {LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, COMPOUND_STRING(
+        "MAY: Now we're both filling in the\n"
+        "same POKéDEX!\p"
+        "Here, these are from me. You can\n"
+        "never have too many!"), REGION_HOENN, CHAR_NONE, 0},
+    {LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese, COMPOUND_STRING(
+        "BRENDAN: So you're filling in\n"
+        "HOENN's POKéDEX, too.\p"
+        "Then here. I have more than I need."), REGION_HOENN, CHAR_NONE, 0},
+    {RustboroCity_Text_MayImNotGoingToLose, COMPOUND_STRING(
+        "MAY: I've been training ever since\n"
+        "ROUTE 103, {PLAYER}{KUN}. I'm not going\l"
+        "to lose!"), REGION_HOENN, CHAR_NONE, 0},
+    {RustboroCity_Text_MayMrBrineyHint, COMPOUND_STRING(
+        "MAY: Oh, by the way, MR. BRINEY,\n"
+        "who I just passed…\p"
+        "{PLAYER}{KUN}, you're not from HOENN, so\n"
+        "you might not know this, but MR.\l"
+        "BRINEY was once a revered seafarer."), REGION_HOENN, CHAR_NONE, 0},
+    {RustboroCity_Text_BrendanIWontGoEasy, COMPOUND_STRING(
+        "BRENDAN: You may be a big deal back\n"
+        "home, but I won't go easy!"), REGION_HOENN, CHAR_NONE, 0},
+    {RustboroCity_Text_BrendanMrBrineyHint, COMPOUND_STRING(
+        "BRENDAN: By the way, you know MR.\n"
+        "BRINEY? The guy I just passed?\p"
+        "I bet you didn't know this, since\n"
+        "you're not from HOENN, but MR.\l"
+        "BRINEY was once a great sailor."), REGION_HOENN, CHAR_NONE, 0},
+    {LavaridgeTown_Text_MayExplainGoGogglesChallengeDad, COMPOUND_STRING(
+        "MAY: With those GO-GOGGLES, you'll\n"
+        "have no trouble getting through the\l"
+        "desert near ROUTE 111.\p"
+        "But, wow, {PLAYER}{KUN}… You've come to a\n"
+        "new region, and you're taking on\l"
+        "all the GYMS again!\p"
+        "I think I should challenge NORMAN\n"
+        "in PETALBURG GYM myself.\p"
+        "See you again!"), REGION_HOENN, CHAR_NONE, 0},
+    {LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad, COMPOUND_STRING(
+        "BRENDAN: Keep those with you if\n"
+        "you're planning on going into that\l"
+        "desert near ROUTE 111.\p"
+        "Some POKéMON live only in the\n"
+        "desert. You might look around for\l"
+        "those.\p"
+        "As for me, I'm considering\n"
+        "challenging NORMAN, the GYM LEADER\l"
+        "of PETALBURG. They say he's tough.\p"
+        "See you around!"), REGION_HOENN, CHAR_NONE, 0},
+    {Route119_Text_MayExplainFly, COMPOUND_STRING(
+        "MAY: Use FLY, and your POKéMON will\n"
+        "instantly carry you to any town\l"
+        "you've already visited.\p"
+        "But, to use FLY here, you need the\n"
+        "GYM BADGE from FORTREE CITY.\p"
+        "You should FLY back to LITTLEROOT\n"
+        "for a change. My dad loves hearing\l"
+        "how you're doing!\p"
+        "Well, let's meet again somewhere,\n"
+        "{PLAYER}{KUN}!"), REGION_HOENN, CHAR_NONE, 0},
+    {LilycoveCity_Text_BrendanDefeat, COMPOUND_STRING(
+        "Humph… You've done a lot of\n"
+        "raising.\p"
+        "That stings a bit. HOENN is\n"
+        "supposed to be my home ground…"), REGION_HOENN, CHAR_NONE, 0},
+    {MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne, COMPOUND_STRING(
+        "RYDEL: Hm, hm… … … … …\p"
+        "You're saying that you came here\n"
+        "all the way from another region?\p"
+        "My goodness! That's ridiculously\n"
+        "far!\p"
+        "If you had one of my BIKES, you\n"
+        "could go anywhere easily while\l"
+        "feeling the gentle caress of the\l"
+        "wind!\p"
+        "I'll tell you what! I'll give you a\n"
+        "BIKE!\p"
+        "Oh, wait a second!\p"
+        "I forgot to tell you that there are\n"
+        "two kinds of BIKES!\p"
+        "They are the MACH BIKE and the ACRO\n"
+        "BIKE!\p"
+        "The MACH BIKE is for cyclists who\n"
+        "want to feel the wind with their\l"
+        "bodies!\p"
+        "And an ACRO BIKE is for those who\n"
+        "prefer technical rides!\p"
+        "I'm a real sweetheart, so you can\n"
+        "have whichever one you like!\p"
+        "Which one will you choose?"), REGION_HOENN, CHAR_NONE, 0},
+    {LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather, COMPOUND_STRING(
+        "You've surpassed even NORMAN in\n"
+        "every regard!\p"
+        "I'm telling you, so there's no\n"
+        "question about it at all!"), REGION_HOENN, CHAR_NONE, 0},
+    {LilycoveCity_PokemonTrainerFanClub_Text_LongWayToGoComparedToNorman, COMPOUND_STRING(
+        "NORMAN battled with more power,\n"
+        "charisma, and showmanship than you.\p"
+        "Even though people may say that\n"
+        "you're strong…\p"
+        "You've still got a long way to go\n"
+        "compared to him."), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Text_WellMaybeNot, COMPOUND_STRING(
+        "… … … … … …\p"
+        "Well, maybe not. Your clothes look\n"
+        "like they've come a long way.\p"
+        "You could be a TRAINER from abroad,\n"
+        "or maybe you're just a tourist."), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_GymGuidePostVictory, COMPOUND_STRING(
+        "{PLAYER}! Whoa! You've overcome even\n"
+        "NORMAN!\p"
+        "Like, whoa! What a stunning turn of\n"
+        "events!"), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_BerkePostBattle, COMPOUND_STRING(
+        "NORMAN really is strong. He's a\n"
+        "TRAINER worth my respect.\p"
+        "And, I sense the same glow coming\n"
+        "from you.\p"
+        "I hope that you'll stage a terrific\n"
+        "battle with him!"), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_BerkePostBadge, COMPOUND_STRING(
+        "Since NORMAN became the LEADER, the\n"
+        "TRAINERS of PETALBURG CITY have\l"
+        "become a lot tougher."), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_JodyPostBattle, COMPOUND_STRING(
+        "The way you use your POKéMON… It's\n"
+        "like our LEADER's style.\p"
+        "Go on through! NORMAN is waiting!"), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_LetMeBorrowPlayer, COMPOUND_STRING(
+        "NORMAN, you don't mind, do you?\p"
+        "Let me borrow {PLAYER}{KUN} for a minute\n"
+        "or two."), REGION_HOENN, CHAR_NONE, 0},
+    {PetalburgCity_Gym_Text_GiveEnigmaBerry, COMPOUND_STRING(
+        "NORMAN: Hi, {PLAYER}!\p"
+        "I just received a very rare BERRY.\n"
+        "I'd like you to have it."), REGION_HOENN, CHAR_NONE, 0},
+    {RivalsHouse_1F_Text_ShouldGoHomeEverySoOften, COMPOUND_STRING(
+        "I think it's wonderful for people\n"
+        "to travel with POKéMON.\p"
+        "But you're such a long way from\n"
+        "home! Do call your mother every so\l"
+        "often.\p"
+        "She might not say it, but I'm sure\n"
+        "she worries about you, {PLAYER}{KUN}."), REGION_HOENN, CHAR_NONE, 0},
+    {PW_Delta_Text_DadTickets, COMPOUND_STRING(
+        "NORMAN: {PLAYER}! Congratulations,\n"
+        "CHAMPION of HOENN!\p"
+        "I heard you were staying here, so I\n"
+        "came over from PETALBURG to tell\l"
+        "you in person.\p"
+        "I was sent these tickets to the\n"
+        "star show at the MOSSDEEP SPACE\l"
+        "CENTER.\p"
+        "Someone who saved HOENN should have\n"
+        "them. There's one for you and one\l"
+        "for a friend.\p"
+        "Why don't you invite PROF. BIRCH's\n"
+        "kid next door?\p"
+        "Well, I'd better get back to the\n"
+        "GYM. Have fun, {PLAYER}!"), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_TicketFromBrineyCameForYou, COMPOUND_STRING(
+        "NORMAN: Hm? Ah, {PLAYER}! I was\n"
+        "hoping to find you here.\p"
+        "You look stronger than when we\n"
+        "battled. But I haven't given up\l"
+        "yet!\p"
+        "Oh, yes, I have something for you.\n"
+        "This came to my GYM from someone\l"
+        "named MR. BRINEY."), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_PortsInSlateportLilycove, COMPOUND_STRING(
+        "NORMAN: Hm, a TICKET for a ferry?\p"
+        "If I recall, there are ferry ports\n"
+        "in SLATEPORT and LILYCOVE."), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_BetterGetBackToGym, COMPOUND_STRING(
+        "I'd better get back to PETALBURG\n"
+        "GYM.\p"
+        "Thank you for having me. I'm sorry\n"
+        "to drop in like this."), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_DadShouldStayLonger, COMPOUND_STRING(
+        "That NORMAN… He comes all this way,\n"
+        "but all he talks about is POKéMON.\p"
+        "He should have stayed for some tea."), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_IsThatABreakingStory, COMPOUND_STRING(
+        "Oh? Is that a breaking news story?"), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_WhatColorDidTheySay, COMPOUND_STRING(
+        "{PLAYER}, did you catch that?\p"
+        "What color did the announcer say\n"
+        "that POKéMON was?"), REGION_HOENN, CHAR_NONE, 0},
+    {PlayersHouse_1F_Text_StillUnknownPokemon, COMPOUND_STRING(
+        "Well, isn't that something! There\n"
+        "are still unknown POKéMON."), REGION_HOENN, CHAR_NONE, 0},
+    {MatchCall_Text_MrStone6, COMPOUND_STRING(
+        "MR. STONE: What's that?\p"
+        "You battled NORMAN of PETALBURG and\n"
+        "defeated him?\p"
+        "That's astounding!\p"
+        "I had no idea that I befriended\n"
+        "someone so special! Wahaha!"), REGION_HOENN, CHAR_NONE, 0},
+
+    {PW_Megas_Text_Gift21, COMPOUND_STRING(
+        "Oh, {PLAYER}! While you were out\n"
+        "saving the world…\p"
+        "Two beautiful stones landed right\n"
+        "in our garden! One red, one blue.\p"
+        "They sparkled like the eyes of\n"
+        "those POKéMON from the TV. I think\l"
+        "they're meant for you!"), REGION_HOENN, CHAR_NONE, 0},
+    {RustboroCity_Text_DevelopedNewPokenavFeature, COMPOUND_STRING(
+        "Oh! {PLAYER}{KUN}! The PRESIDENT said I'd\n"
+        "find you around here.\p"
+        "I've developed a new feature for\n"
+        "the POKéNAV, and it turned out\l"
+        "great!\p"
+        "{PLAYER}, may I see yours?"), REGION_HOENN, CHAR_NONE, 0},
 
     // Route 120: Steven, if he wasn't met in Granite Cave (Dewford)
     {Route120_Text_StevenGreeting, COMPOUND_STRING(

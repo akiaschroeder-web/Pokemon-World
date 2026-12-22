@@ -1157,7 +1157,7 @@ RustboroCity_Text_MayWantToBattle:
 	.string "MAY: So, what do you think?\n"
 	.string "How about a little battle here?$"
 
-RustboroCity_Text_MayImNotGoingToLose:
+RustboroCity_Text_MayImNotGoingToLose::
 	.string "MAY: You just became a TRAINER,\n"
 	.string "{PLAYER}{KUN}. I'm not going to lose!$"
 
@@ -1165,7 +1165,7 @@ RustboroCity_Text_MayDefeat:
 	.string "Yikes!\n"
 	.string "You're better than I expected!$"
 
-RustboroCity_Text_MayMrBrineyHint:
+RustboroCity_Text_MayMrBrineyHint::
 	.string "MAY: Oh, by the way, MR. BRINEY, who\n"
 	.string "I just passed…\p"
 	.string "{PLAYER}{KUN}, you just moved here so you\n"
@@ -1203,7 +1203,7 @@ RustboroCity_Text_BrendanWantToBattle:
 	.string "BRENDAN: What's up?\n"
 	.string "Want to have a battle with me?$"
 
-RustboroCity_Text_BrendanIWontGoEasy:
+RustboroCity_Text_BrendanIWontGoEasy::
 	.string "BRENDAN: I know you just became\n"
 	.string "a TRAINER, but I won't go easy!$"
 
@@ -1211,7 +1211,7 @@ RustboroCity_Text_BrendanDefeat:
 	.string "Hmm…\n"
 	.string "You're pretty good.$"
 
-RustboroCity_Text_BrendanMrBrineyHint:
+RustboroCity_Text_BrendanMrBrineyHint::
 	.string "BRENDAN: By the way, you know\n"
 	.string "MR. BRINEY? The guy I just passed?\p"
 	.string "I bet you didn't know this, since you\n"
@@ -1253,7 +1253,7 @@ RustboroCity_Text_TrainersSchoolSign:
 RustboroCity_Text_CuttersHouse:
 	.string "CUTTER'S HOUSE$"
 
-RustboroCity_Text_DevelopedNewPokenavFeature:
+RustboroCity_Text_DevelopedNewPokenavFeature::
 	.string "I've been developing an added feature\n"
 	.string "for the POKéNAV…\p"
 	.string "And it turned out great!\p"

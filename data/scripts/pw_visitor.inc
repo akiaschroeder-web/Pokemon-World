@@ -143,9 +143,13 @@ PW_EventScript_VisitorWelcome::
 	sn_playerface LOCALID_PW_VISITOR_PROF
 	waitmovement 0
 PW_EventScript_VisitorWelcomeTalk:
-	specialvar VAR_RESULT, PW_VisitorJohtoKind
+	specialvar VAR_RESULT, PW_VisitorWelcomeKind
 	goto_if_eq VAR_RESULT, 0, PW_EventScript_VisitorWelcomeOther
+	goto_if_eq VAR_RESULT, 4, PW_EventScript_VisitorWelcomeHoenn
 	call PW_EventScript_JohtoWelcomeText
+	goto PW_EventScript_VisitorWelcomeAnswer
+PW_EventScript_VisitorWelcomeHoenn:
+	call PW_EventScript_HoennWelcomeText
 	goto PW_EventScript_VisitorWelcomeAnswer
 PW_EventScript_VisitorWelcomeOther:
 	msgbox PW_Text_VisitorWelcome, MSGBOX_YESNO
@@ -155,6 +159,7 @@ PW_EventScript_VisitorWelcomeAnswer:
 	msgbox PW_Text_VisitorWelcomeNo, MSGBOX_DEFAULT
 	call PW_EventScript_VisitorXtransceiver
 	call PW_EventScript_JohtoPokegear
+	call PW_EventScript_HoennPokenav
 	closemessage
 	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeEnd
 	special PW_VisitorWelcomeProfSpot

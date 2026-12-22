@@ -120,14 +120,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_VisitorScene::
 	waitmovement 0
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, PW_Movement_ProfWalkDown6
 	waitmovement 0
-	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_VisitorGreeting, MSGBOX_DEFAULT
-	closemessage
-	call PW_EventScript_VisitorStarter
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_VisitorFarewell, MSGBOX_DEFAULT
-	setvar VAR_BIRCH_LAB_STATE, 5
-	releaseall
-	end
+	goto PW_EventScript_HoennVisitorLab   @ (data/scripts/pw_visitor_hoenn.inc)
 
 @ The starter is technically given prior to this on Route 101 by special ChooseStarter
 @ This is just where the game tells you its yours and lets you nickname it
@@ -488,6 +481,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+	goto_if_set FLAG_PW_VISITOR_STARTER_HOENN, PW_EventScript_HoennBirchTalk   @ Pokémon World: a visitor
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchPw::
 	lock
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
@@ -547,6 +542,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	setvar VAR_OLDALE_TOWN_STATE, 1
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
 	setvar VAR_LITTLEROOT_TOWN_STATE, 3
+	call PW_EventScript_HoennAfterPokedex   @ Pokémon World
 	releaseall
 	end
 
@@ -754,7 +750,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "If you or your POKéMON get tired,\n"
 	.string "you should get some rest at home.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
+LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex::
 	.string "PROF. BIRCH: Oh, hi, {PLAYER}{KUN}!\p"
 	.string "I heard you beat {RIVAL} on\n"
 	.string "your first try. That's excellent!\p"
@@ -766,10 +762,10 @@ LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
 	.string "research, but I think you should have\l"
 	.string "this POKéDEX.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
+LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex::
 	.string "{PLAYER} received the POKéDEX!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
+LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex::
 	.string "PROF. BIRCH: The POKéDEX is a high-tech\n"
 	.string "tool that automatically makes a record\l"
 	.string "of any POKéMON you meet or catch.\p"
@@ -786,7 +782,7 @@ LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "Argh, I'm getting the itch to get out\n"
 	.string "and do fieldwork again!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
+LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese::
 	.string "MAY: Oh, wow, {PLAYER}{KUN}!\n"
 	.string "You got a POKéDEX, too!\p"
 	.string "That's great! Just like me!\n"
@@ -807,7 +803,7 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "MAY: I wonder where I should go look\n"
 	.string "for POKéMON next?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
+LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese::
 	.string "BRENDAN: Huh…\n"
 	.string "So you got a POKéDEX, too.\p"
 	.string "Well then, here.\n"
@@ -1020,25 +1016,3 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_VisitorGreeting:
-	.string "PROF. BIRCH: Oh! Hello there!\n"
-	.string "You must be the TRAINER from {STR_VAR_1}!\p"
-	.string "I'm BIRCH. People around here call me\n"
-	.string "the POKéMON PROFESSOR.\p"
-	.string "I spend most of my time out in the\n"
-	.string "field, so you're lucky to catch me in!\p"
-	.string "Every TRAINER who sets out from\n"
-	.string "LITTLEROOT gets a POKéMON from me.\p"
-	.string "You didn't start your journey here,\n"
-	.string "but I don't see why that should stop\l"
-	.string "you from having one too!\p"
-	.string "Go on, pick any one you like from\n"
-	.string "my bag!$"
-
-LittlerootTown_ProfessorBirchsLab_Text_VisitorFarewell:
-	.string "PROF. BIRCH: Ha ha! That POKéMON's\n"
-	.string "in good hands, I can tell.\p"
-	.string "HOENN is full of POKéMON you won't\n"
-	.string "have seen back home.\p"
-	.string "Get out there and meet as many of\n"
-	.string "them as you can!$"

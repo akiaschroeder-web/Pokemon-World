@@ -297,6 +297,7 @@ PlayersHouse_1F_Movement_MomReturnToSeatFemale:
 	step_end
 
 PlayersHouse_1F_EventScript_Mom::
+	goto_if_set FLAG_PW_VISITOR_HOENN, PW_EventScript_HoennHost   @ Pokémon World: not their mom
 	call PW_Megas_EventScript_Gift21   @ pw_megas
 	goto_if_eq VAR_RESULT, 1, PW_Megas_EventScript_ReleaseEnd   @ pw_megas
 	lock
@@ -541,11 +542,15 @@ PlayersHouse_1F_EventScript_DadExitsFemale::
 	return
 
 PlayersHouse_1F_EventScript_PlayerEnterRoomMale::
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1   @ Pokémon World: in by the front door, not down from the bedroom
+	goto_if_ge VAR_TEMP_1, 7, PlayersHouse_1F_EventScript_PlayerEnterFrontDoorMale
 	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomMale
 	waitmovement 0
 	return
 
 PlayersHouse_1F_EventScript_PlayerEnterRoomFemale::
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1   @ Pokémon World: in by the front door, not down from the bedroom
+	goto_if_ge VAR_TEMP_1, 7, PlayersHouse_1F_EventScript_PlayerEnterFrontDoorFemale
 	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomFemale
 	waitmovement 0
 	return
@@ -678,3 +683,49 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale:
 EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
+
+@ Pokémon World: the same scene for a player who came in by the front door
+PlayersHouse_1F_EventScript_PlayerEnterFrontDoorMale::
+	call_if_ge VAR_TEMP_0, 9, PlayersHouse_1F_EventScript_FrontDoorStepMale
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterFrontDoorMale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_FrontDoorStepMale::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_FrontDoorStepMale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_Movement_FrontDoorStepMale:
+	walk_left
+	step_end
+
+PlayersHouse_1F_Movement_PlayerEnterFrontDoorMale:
+	delay_16
+	walk_up
+	walk_up
+	walk_in_place_faster_left
+	step_end
+
+@ Pokémon World: the same scene for a player who came in by the front door
+PlayersHouse_1F_EventScript_PlayerEnterFrontDoorFemale::
+	call_if_le VAR_TEMP_0, 1, PlayersHouse_1F_EventScript_FrontDoorStepFemale
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterFrontDoorFemale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_FrontDoorStepFemale::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_FrontDoorStepFemale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_Movement_FrontDoorStepFemale:
+	walk_right
+	step_end
+
+PlayersHouse_1F_Movement_PlayerEnterFrontDoorFemale:
+	delay_16
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end

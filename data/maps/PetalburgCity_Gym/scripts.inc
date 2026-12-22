@@ -1306,7 +1306,7 @@ PetalburgCity_Gym_Text_PleaseComeWithMe:
 	.string "Please come with me.\n"
 	.string "I have something I want you to have.$"
 
-PetalburgCity_Gym_Text_LetMeBorrowPlayer:
+PetalburgCity_Gym_Text_LetMeBorrowPlayer::
 	.string "NORMAN, you don't mind, do you?\p"
 	.string "Let me borrow your {PLAYER}{KUN} for\n"
 	.string "a minute or two.$"
@@ -1343,7 +1343,7 @@ PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Once you've chosen the door…\n"
 	.string "Well, hey, go for it!$"
 
-PetalburgCity_Gym_Text_GymGuidePostVictory:
+PetalburgCity_Gym_Text_GymGuidePostVictory::
 	.string "{PLAYER}! Whoa! You've overcome even\n"
 	.string "your own father!\p"
 	.string "Like, whoa!\n"
@@ -1424,7 +1424,7 @@ PetalburgCity_Gym_Text_BerkeDefeat:
 	.string "Your power…\n"
 	.string "You're the real deal.$"
 
-PetalburgCity_Gym_Text_BerkePostBattle:
+PetalburgCity_Gym_Text_BerkePostBattle::
 	.string "Your father really is strong.\n"
 	.string "He's a TRAINER worth my respect.\p"
 	.string "And, I sense the same glow coming\n"
@@ -1432,7 +1432,7 @@ PetalburgCity_Gym_Text_BerkePostBattle:
 	.string "I hope that you'll stage a terrific\n"
 	.string "battle with your father!$"
 
-PetalburgCity_Gym_Text_BerkePostBadge:
+PetalburgCity_Gym_Text_BerkePostBadge::
 	.string "Since your dad became the LEADER,\n"
 	.string "the TRAINERS of PETALBURG CITY have\l"
 	.string "become a lot tougher.$"
@@ -1489,7 +1489,7 @@ PetalburgCity_Gym_Text_JodyIntro:
 PetalburgCity_Gym_Text_JodyDefeat:
 	.string "But… I went all out!$"
 
-PetalburgCity_Gym_Text_JodyPostBattle:
+PetalburgCity_Gym_Text_JodyPostBattle::
 	.string "The way you use your POKéMON…\n"
 	.string "It's like your father's style.\p"
 	.string "Go on through! The GYM LEADER, your\n"

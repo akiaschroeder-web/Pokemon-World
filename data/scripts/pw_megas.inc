@@ -94,7 +94,7 @@ PW_Megas_EventScript_Gift21::
 	return
 PW_Megas_EventScript_Gift21_No:
 	return
-PW_Megas_Text_Gift21:
+PW_Megas_Text_Gift21::
 	.string "MOM: Oh, {PLAYER}! While you were out\nsaving the world again…\pTwo beautiful stones landed right in\nour garden! One red, one blue.\pThey sparkled like the eyes of those\nPOKéMON from the TV. Here, take them!$"
 
 PW_Megas_EventScript_Gift22::

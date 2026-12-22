@@ -838,6 +838,10 @@ gSpecials::
 	def_special PW_VisitorJohtoKind
 	def_special PW_VisitorNeedsPokegear
 	def_special PW_HasAllJohtoBadges
+	def_special PW_VisitorWelcomeKind
+	def_special PW_VisitorHoennChapter
+	def_special PW_VisitorNeedsPokenav
+	def_special PW_HasAllHoennBadges
 	def_special PW_VisitorJuniperCallReady
 	def_special PW_VisitorWelcomeProfSpot
 	def_special PW_VisitorWelcomeDone

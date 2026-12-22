@@ -353,6 +353,7 @@ Route104_EventScript_SailToDewford::
 	hideobjectat LOCALID_PLAYER, MAP_ROUTE104
 	call Common_EventScript_PlayBrineysBoatMusic
 	goto_if_set FLAG_ENABLE_NORMAN_MATCH_CALL, Route104_EventScript_SailToDewfordNoCall
+	goto_if_set FLAG_PW_VISITOR_HOENN, Route104_EventScript_SailToDewfordNoCall   @ Pokémon World: he isn't their dad
 	goto_if_unset FLAG_ENABLE_NORMAN_MATCH_CALL, Route104_EventScript_SailToDewfordDadCalls
 	end
 

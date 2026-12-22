@@ -35,6 +35,7 @@ Route120_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route120_EventScript_CloseAncientTomb
 	call_if_set FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeClearMetatiles
 	call_if_unset FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeKecleonMovement
+	call_if_set FLAG_PW_VISITOR_HOENN, PW_EventScript_HoennRoute120   @ Pokémon World
 	end
 
 Route120_EventScript_CloseAncientTomb::

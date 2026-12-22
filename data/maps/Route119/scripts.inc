@@ -494,7 +494,7 @@ Route119_Text_MayPresentForYou:
 	.string "worry about! Keep it up!\p"
 	.string "And, here! I have a present for you.$"
 
-Route119_Text_MayExplainFly:
+Route119_Text_MayExplainFly::
 	.string "MAY: Use FLY, and your POKéMON will\n"
 	.string "instantly carry you to any town you've\l"
 	.string "already visited.\p"

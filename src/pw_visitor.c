@@ -29,6 +29,7 @@
 #include "constants/vars.h"
 #include "unova_time_skip.h"
 #include "data/pw_visitor_johto.h"
+#include "data/pw_visitor_hoenn.h"
 #include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
@@ -230,6 +231,164 @@ bool8 PW_VisitorNeedsPokegear(void)
     return GetCurrentRegion() == REGION_JOHTO && PW_IsVisitor(REGION_JOHTO) && !FlagGet(FLAG_HNS_RECEIVED_POKENAV);
 }
 
+// ---- Hoenn, likewise (src/data/pw_visitor_hoenn.h)
+static s32 HoennChapter(void)
+{
+    u32 c;
+
+    if (!PW_IsVisitor(REGION_HOENN))
+        return -1;
+    for (c = 0; c < HOENN_CHAPTERS; c++)
+        if (sHoennChapters[c].done == 0 ? !FlagGet(sHoennChapters[c].id) : VarGet(sHoennChapters[c].id) < sHoennChapters[c].done)
+            return c;
+    return -1;
+}
+
+// specialvar: the chapter a visitor is playing, or HOENN_CHAPTERS when nothing is held back
+u16 PW_VisitorHoennChapter(void)
+{
+    s32 c = HoennChapter();
+    return c < 0 ? HOENN_CHAPTERS : c;
+}
+
+static bool32 HoennScriptWaits(const u8 *script)
+{
+    u32 i;
+
+    if (script == NULL || !PW_IsVisitor(REGION_HOENN))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sHoennScripts); i++)
+        if (sHoennScripts[i].script == script)
+            return sHoennScripts[i].chapter > PW_VisitorHoennChapter();
+    return FALSE;
+}
+
+static bool32 HoennHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i;
+    u16 flag = template->flagId;
+
+    if (!PW_IsVisitor(REGION_HOENN))
+        return FALSE;
+    if (flag == FLAG_HIDE_ROUTE_103_RIVAL)              // once Birch has sent them
+        return VarGet(VAR_BIRCH_LAB_STATE) != 3;
+    if (flag == FLAG_HIDE_MAUVILLE_CITY_WALLY || flag == FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE)
+        return VarGet(VAR_PETALBURG_CITY_STATE) < 3 || PW_VisitorHoennChapter() < HOENN_METEOR; // once they've met him
+    for (i = 0; i < ARRAY_COUNT(sHoennFlags); i++)
+        if (sHoennFlags[i].flag == flag)
+            return sHoennFlags[i].chapter > PW_VisitorHoennChapter();
+    return HoennScriptWaits(template->script);
+}
+
+// On every map load in Hoenn: Littleroot's opening is a new Trainer's, not theirs, and the story catches up
+// with Gyms beaten ahead of it
+static void UpdateHoennVisitor(void)
+{
+    u32 chapter, state;
+
+    // the two houses: one is the host's (the player's in a game started here), the other the rival's
+    RaiseVar(VAR_LITTLEROOT_INTRO_STATE, 7);
+    RaiseVar(VAR_LITTLEROOT_RIVAL_STATE, 4);
+    FlagSet(FLAG_RESCUED_BIRCH);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL);
+    }
+    else
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL);
+    }
+
+    // a visitor from before Birch sent them to Route 103, whose story hasn't begun
+    if (VarGet(VAR_BIRCH_LAB_STATE) == 5 && !FlagGet(FLAG_DEFEATED_RIVAL_ROUTE103) && !VarGet(VAR_PETALBURG_WOODS_STATE))
+        VarSet(VAR_BIRCH_LAB_STATE, 3);
+    if (VarGet(VAR_BIRCH_LAB_STATE) == 3)
+        FlagClear(FLAG_HIDE_ROUTE_103_RIVAL);
+    if (VarGet(VAR_BIRCH_LAB_STATE) == 4)
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL);
+    if (VarGet(VAR_BIRCH_LAB_STATE) < 5)
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH);
+    if (FlagGet(FLAG_RECEIVED_POKENAV))
+        RaiseVar(VAR_REGISTER_BIRCH_STATE, 2);          // his number came with it
+
+    // Norman: they help him with Wally the first time, then his Gym is open. (Badges don't count towards him)
+    state = VarGet(VAR_PETALBURG_GYM_STATE);
+    if (VarGet(VAR_PETALBURG_CITY_STATE) < 2 && state >= 1 && state <= 5)
+        VarSet(VAR_PETALBURG_GYM_STATE, 0);
+    else if (VarGet(VAR_PETALBURG_CITY_STATE) >= 3 && state >= 2 && state <= 5)
+    {
+        VarSet(VAR_PETALBURG_GYM_STATE, 6);
+        FlagClear(FLAG_HIDE_PETALBURG_GYM_GREETER);
+        FlagSet(FLAG_PETALBURG_MART_EXPANDED_ITEMS);
+    }
+    // Wattson goes out for New Mauville once Norman is beaten: not before his own Gym is
+    if (FlagGet(FLAG_BADGE05_GET) && !FlagGet(FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON))
+    {
+        if (FlagGet(FLAG_BADGE03_GET))
+        {
+            FlagSet(FLAG_HIDE_MAUVILLE_GYM_WATTSON);
+            FlagClear(FLAG_HIDE_MAUVILLE_CITY_WATTSON);
+        }
+        else
+        {
+            FlagClear(FLAG_HIDE_MAUVILLE_GYM_WATTSON);
+            FlagSet(FLAG_HIDE_MAUVILLE_CITY_WATTSON);
+        }
+    }
+
+    chapter = PW_VisitorHoennChapter();
+    // the rival's Go-Goggles in Lavaridge wait until they've met
+    if (chapter == HOENN_RIVAL && VarGet(VAR_LAVARIDGE_TOWN_STATE) == 1)
+        VarSet(VAR_LAVARIDGE_TOWN_STATE, 0);
+    else if (chapter > HOENN_RIVAL && FlagGet(FLAG_BADGE04_GET) && !FlagGet(FLAG_RECEIVED_GO_GOGGLES) && !VarGet(VAR_LAVARIDGE_TOWN_STATE))
+        VarSet(VAR_LAVARIDGE_TOWN_STATE, 1);
+    // Team Magma comes to Mossdeep, once Tate and Liza are beaten and the story is there
+    if (chapter == HOENN_SPACE && FlagGet(FLAG_BADGE07_GET) && !VarGet(VAR_MOSSDEEP_CITY_STATE))
+        RunScriptImmediately(PW_EventScript_HoennSpaceStoryRun);
+    // Juan beaten before the crisis: Sootopolis is itself again once Wallace has said his piece
+    if (chapter == HOENN_CHAPTERS && FlagGet(FLAG_BADGE08_GET) && FlagGet(FLAG_RECEIVED_HM_WATERFALL) && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 5)
+    {
+        FlagSet(FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS);
+        FlagSet(FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN);
+        FlagSet(FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE);
+        FlagClear(FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1);
+        VarSet(VAR_SOOTOPOLIS_CITY_STATE, 6);
+    }
+}
+
+bool8 PW_HasAllHoennBadges(void)
+{
+    return PW_CountBadges(REGION_HOENN) >= 8;
+}
+
+// specialvar: Birch's gift, the PokéNav
+bool8 PW_VisitorNeedsPokenav(void)
+{
+    return GetCurrentRegion() == REGION_HOENN && PW_IsVisitor(REGION_HOENN) && !FlagGet(FLAG_RECEIVED_POKENAV);
+}
+
+// specialvar: whose welcome it is: Johto's by PW_VisitorJohtoKind (1-3), 4 Hoenn's, 0 the common one
+u16 PW_VisitorWelcomeKind(void)
+{
+    switch (GetCurrentRegion())
+    {
+    case REGION_JOHTO: return PW_VisitorJohtoKind();
+    case REGION_HOENN: return 4;
+    default:           return 0;
+    }
+}
+
 // Spawning an object: a dormant chapter's person stays away (src/event_object_movement.c)
 bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
 {
@@ -237,7 +396,7 @@ bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
     s32 cur;
     u16 flag = template->flagId;
 
-    if (JohtoHidesObject(template))
+    if (JohtoHidesObject(template) || HoennHidesObject(template))
         return TRUE;
     if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
         return FALSE;
@@ -259,7 +418,7 @@ bool32 PW_VisitorScriptDormant(const u8 *script)
     u32 i, key;
     s32 cur;
 
-    if (JohtoScriptWaits(script))
+    if (JohtoScriptWaits(script) || HoennScriptWaits(script))
         return TRUE;
     if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
         return FALSE;
@@ -339,6 +498,8 @@ void PW_UpdateVisitor(void)
         BwScript_VisitorOpeningDone();   // (saves from before these were skipped, too)
     if (region == REGION_JOHTO && FlagGet(FLAG_PW_VISITOR_JOHTO))
         UpdateJohtoVisitor();
+    if (region == REGION_HOENN && FlagGet(FLAG_PW_VISITOR_HOENN))
+        UpdateHoennVisitor();
     if (flag == 0 || FlagGet(flag) || region == PW_GetStartRegion())
         return;
     // Not during a new game's intro, before the first Pokémon. (Or a Pokémon in the party: a save that
@@ -349,6 +510,8 @@ void PW_UpdateVisitor(void)
     CountEarlyGatesAsDone(region);
     if (region == REGION_JOHTO)
         UpdateJohtoVisitor();
+    if (region == REGION_HOENN)
+        UpdateHoennVisitor();
 }
 
 // The starter bag (ChooseStarter, CB2_GiveStarter) offers grass, fire, water: 0, 1, 2. Each region keeps
@@ -439,6 +602,8 @@ static const struct VisitorWelcome sWelcomes[] =
      FLAG_UNOVA_VISITED_NUVEMA_TOWN, COMPOUND_STRING("PROF. JUNIPER"), COMPOUND_STRING("NUVEMA TOWN")},
     {REGION_JOHTO, FLAG_PW_VISITOR_WELCOME_JOHTO, OBJ_EVENT_GFX_HNS_PROF_ELM, MAP_NEW_BARK_TOWN_LAB_HNS, 6, 11,
      FLAG_VISITED_NEWBARK_TOWN, COMPOUND_STRING("PROF. ELM"), COMPOUND_STRING("NEW BARK TOWN")},
+    {REGION_HOENN, FLAG_PW_VISITOR_WELCOME_HOENN, OBJ_EVENT_GFX_PROF_BIRCH, MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 6, 11,
+     FLAG_VISITED_LITTLEROOT_TOWN, COMPOUND_STRING("PROF. BIRCH"), COMPOUND_STRING("LITTLEROOT TOWN")},
 };
 
 static EWRAM_DATA s16 sProfFromX = 0;
@@ -616,12 +781,56 @@ bool8 PW_VisitorWasWelcomed(void)
 
 // On a step (src/field_control_avatar.c): Elm calls a visitor as each chapter of Johto's story opens, so they know
 // where to go next. Two of them are the game's own calls (the Radio Tower, Elm's Master Ball), wherever they are.
-static u32 JohtoHint(void)
+static u32 GetHint(u16 firstFlag)
 {
     u32 i, h = 0;
     for (i = 0; i < 4; i++)
-        h |= FlagGet(FLAG_PW_JOHTO_HINT_START + i) << i;
+        h |= FlagGet(firstFlag + i) << i;
     return h;
+}
+
+static void SetHint(u16 firstFlag, u32 chapter)
+{
+    u32 i;
+    for (i = 0; i < 4; i++)
+    {
+        if (chapter & (1 << i))
+            FlagSet(firstFlag + i);
+        else
+            FlagClear(firstFlag + i);
+    }
+}
+
+// Birch, likewise, for Hoenn
+static bool32 TryHoennCall(void)
+{
+    static const u8 *const sCalls[] =
+    {
+        PW_EventScript_HoennCall2,
+        PW_EventScript_HoennCall3,
+        PW_EventScript_HoennCall4,
+        PW_EventScript_HoennCall5,
+        PW_EventScript_HoennCall6,
+        PW_EventScript_HoennCall7,
+        PW_EventScript_HoennCall8,
+        PW_EventScript_HoennCall9,
+        PW_EventScript_HoennCall10,
+        PW_EventScript_HoennCall11,
+        PW_EventScript_HoennCall12,
+        PW_EventScript_HoennCall13,
+    };
+    u32 chapter;
+
+    if (!PW_IsVisitor(REGION_HOENN) || !FlagGet(FLAG_PW_VISITOR_STARTER_HOENN) || !FlagGet(FLAG_RECEIVED_POKENAV)
+     || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND || gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+        return FALSE;
+    chapter = PW_VisitorHoennChapter();
+    if (chapter < HOENN_GOODS || GetHint(FLAG_PW_HOENN_HINT_START) >= chapter || FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    SetHint(FLAG_PW_HOENN_HINT_START, chapter);
+    PW_CallOnDevice(DEVICE_POKENAV);
+    ScriptContext_SetupScript(sCalls[chapter - HOENN_GOODS]);
+    return TRUE;
 }
 
 bool8 PW_TryVisitorCall(void)
@@ -632,8 +841,10 @@ bool8 PW_TryVisitorCall(void)
         PW_EventScript_JohtoCall6, PW_EventScript_JohtoCall7, PW_EventScript_JohtoCall8,
     };
     const u8 *script = NULL;
-    u32 i, chapter;
+    u32 chapter;
 
+    if (GetCurrentRegion() == REGION_HOENN)
+        return TryHoennCall();
     if (GetCurrentRegion() != REGION_JOHTO || !PW_IsVisitor(REGION_JOHTO) || !FlagGet(FLAG_PW_VISITOR_STARTER_JOHTO)
      || !FlagGet(FLAG_HNS_RECEIVED_POKENAV) || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;
@@ -642,17 +853,11 @@ bool8 PW_TryVisitorCall(void)
         script = Mahoganytown_Hns_EventScript_RocketTrigger;
     else if (chapter == JOHTO_LEGEND && VarGet(VAR_BLACKTHORN_CITY_STATE) == 4)
         script = BlackthornCity_Hns_EventScript_Call;
-    else if (chapter >= JOHTO_WELL && chapter <= JOHTO_LEGEND && JohtoHint() < chapter
+    else if (chapter >= JOHTO_WELL && chapter <= JOHTO_LEGEND && GetHint(FLAG_PW_JOHTO_HINT_START) < chapter
           && !(chapter == JOHTO_LEGEND && VarGet(VAR_BLACKTHORN_CITY_STATE) >= 4))
     {
         script = sCalls[chapter - JOHTO_WELL];
-        for (i = 0; i < 4; i++)
-        {
-            if (chapter & (1 << i))
-                FlagSet(FLAG_PW_JOHTO_HINT_START + i);
-            else
-                FlagClear(FLAG_PW_JOHTO_HINT_START + i);
-        }
+        SetHint(FLAG_PW_JOHTO_HINT_START, chapter);
     }
     if (script == NULL)
         return FALSE;
