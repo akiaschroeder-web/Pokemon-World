@@ -18,6 +18,8 @@ AzaleaTown_KurtsHouse_Hns_OnFrame::
 AzaleaTown_KurtsHouse_Hns_EventScript_KurtBefore::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, PW_VisitorJohtoChapter   @ Pokémon World: the well waits for its turn in a visitor's story
+	goto_if_lt VAR_RESULT, 2, PW_EventScript_JohtoKurtBusy
 	msgbox KurtsHouse_Text_KurtMakingBallsMustWait_Hns, MSGBOX_DEFAULT
 	closemessage
 	goto_if_eq VAR_FACING, DIR_NORTH, AzaleaTown_KurtsHouse_Hns_EventScript_PlayerMove

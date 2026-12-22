@@ -18,6 +18,12 @@ VioletCity_Hns_OnTransition::
 	end
 
 VioletCity_Hns_EventScript_Trigger::
+	setflag FLAG_VISITED_VIOLET_CITY
+	call VioletCity_Hns_EventScript_Setup
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+VioletCity_Hns_EventScript_Setup::
 	@LOCAL FLAGHEAP
 	clearflag FLAG_RECEIVED_TOGEPI_EGG
 	clearflag FLAG_VIOLET_NPC_TRADE_COMPLETED
@@ -43,12 +49,11 @@ VioletCity_Hns_EventScript_Trigger::
 	setflag FLAG_ITEM_OLD_AMBER
 	setflag FLAG_HIDE_TRAINER_SCHOOL_EARL
 	setflag FLAG_HIDE_VIOLET_CITY_AIDE
-	setflag FLAG_VISITED_VIOLET_CITY
 	setflag FLAG_HIDE_VIOLET_CITY_KIMONO_GIRL
 	
 	setvar VAR_SPROUT_TOWER, 0
 	setvar VAR_VIOLET_CITY_STATE, 1
-	end
+	return
 
 VioletCity_Hns_EventScript_Earl::
 	lock

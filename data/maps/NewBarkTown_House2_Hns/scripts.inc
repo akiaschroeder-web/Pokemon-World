@@ -19,7 +19,7 @@ NewBarkTown_House2_Hns_EventScript_ElmsSon::
 	release
 	end
 
-NewBarkTown_House2_Hns_Text_ElmsWife:
+NewBarkTown_House2_Hns_Text_ElmsWife::
 	.string "Hi, {PLAYER}! My husband's always\n"
 	.string "so busy--I hope he's OK.\p"
 	.string "When he's caught up in his\n"

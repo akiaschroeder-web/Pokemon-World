@@ -208,7 +208,7 @@ IlexForest_Hns_EventScript_Trigger::
 	setflag FLAG_HIDE_ILEX_FOREST_APPRENTICE
 	setflag FLAG_HIDE_ILEX_FOREST_FARFETCHD_1
 	setvar VAR_ILEX_FOREST_FARFETCHD, 3
-	setvar VAR_AZALEA_TOWN_STATE, 7
+	call PW_EventScript_JohtoCutStory   @ Pokémon World: a visitor's story keeps its place
 	clearflag FLAG_HIDE_AZALEA_TOWN_FARFETCHD
 	clearflag FLAG_HIDE_AZALEA_TOWN_CUT_MASTER
 	closemessage

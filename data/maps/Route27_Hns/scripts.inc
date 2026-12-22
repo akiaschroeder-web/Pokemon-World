@@ -128,7 +128,7 @@ Route27_Hns_EventScript_TohjoFallsSign::
 Route27_Hns_Text_FisherHey:
     .string "Hey!$"
 
-Route27_Hns_Text_FisherMessage:
+Route27_Hns_Text_FisherMessage::
     .string "Do you know what you just did?\p"
     .string "You've taken your first step into\n"
     .string "KANTO.\p"

@@ -279,7 +279,7 @@ CherryGroveCity_Silver_AfterBattle_Hns::
 	release
 	end
 
-CherrygroveCity_Hns_Text_GuideGentIntro:
+CherrygroveCity_Hns_Text_GuideGentIntro::
 	.string "You're a rookie trainer,\n"
 	.string "aren't you? I can tell!\p"
 	.string "That's OK! Everyone is a\n"
@@ -291,14 +291,14 @@ CherrygroveCity_Hns_Text_GuideGentTourStart:
 	.string "OK, then!\n"
 	.string "Follow me!$"
 
-CherrygroveCity_Hns_Text_GuideGentPokecenter:
+CherrygroveCity_Hns_Text_GuideGentPokecenter::
 	.string "This is a POKéMON CENTER.\p"
 	.string "They heal your POKéMON in no\n"
 	.string "time at all.\p"
 	.string "You'll be relying on them a lot,\n"
 	.string "so you better learn about them.$"
 
-CherrygroveCity_Hns_Text_GuideGentMart:
+CherrygroveCity_Hns_Text_GuideGentMart::
 	.string "This is a POKéMON MART.\p"
 	.string "They sell BALLS for catching wild\n"
 	.string "POKéMON and other useful items.$"
@@ -320,7 +320,7 @@ CherrygroveCity_Hns_Text_GuideGentMap:
 	.string "Oh, and take this. If you're ever\n"
 	.string "lost, a map of JOHTO will help!$"
 
-CherrygroveCity_Hns_Text_GuideGentLuck:
+CherrygroveCity_Hns_Text_GuideGentLuck::
 	.string "I wish you luck on your journey!$"
 
 CherrygroveCity_Hns_Text_GuideGentDecline:
@@ -329,7 +329,7 @@ CherrygroveCity_Hns_Text_GuideGentDecline:
 	.string "Fine. Come see me whenever\n"
 	.string "you like.$"
 
-CherrygroveCity_Hns_Text_RivalSeen:
+CherrygroveCity_Hns_Text_RivalSeen::
 	.string "… … … … … … … …\p"
 	.string "You got a POKéMON at the LAB.\p"
 	.string "What a waste.\n"

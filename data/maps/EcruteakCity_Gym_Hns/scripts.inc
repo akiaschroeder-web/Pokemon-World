@@ -52,7 +52,7 @@ EcruteakCity_Gym_Hns_EventScript_Morty::
 	call Common_EventScript_SetGymTrainers
 	giveitem ITEM_TM_SHADOW_BALL
 	msgbox MortyText_ShadowBallSpeech_Hns, MSGBOX_DEFAULT
-	setvar VAR_ECRUTEAK_CITY_STATE, 4
+	call PW_EventScript_JohtoMortyStory   @ Pokémon World: a visitor's story keeps its place
 	closemessage
 	release
 	end

@@ -10,7 +10,7 @@ Route38_Hns_EventScript_Officer::
 	release
 	end
 
-Route38_Hns_Text_EcruteakGateOfficer:
+Route38_Hns_Text_EcruteakGateOfficer::
 	.string "Where did you say you're from?\p"
 	.string "NEW BARK TOWN?\p"
 	.string "PROF.ELM lives over there,\n"

@@ -202,7 +202,7 @@ Route30_Hns_Text_YoungsterJoeyGiveHPUp:
 	.string "OK?\p"
 	.string "I'm going to get tougher too.$"
 
-Route30_Hns_Text_Elm_Disaster:
+Route30_Hns_Text_Elm_Disaster::
 	.string "PROF.ELM: H-hello? {PLAYER}? It's\n"
 	.string "a disaster!\p"
 	.string "Uh, um, it's just terrible!\p"

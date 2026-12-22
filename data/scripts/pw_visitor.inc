@@ -67,42 +67,6 @@ PW_Text_VisitorStarterSentToPC:
 	.string "There's no room in your party, so the\n"
 	.string "{STR_VAR_1} was sent to the PC.$"
 
-@ A parcel from the visitor's mom: what the region's own mom hands over in its opening (src/pw_visitor.c)
-PW_EventScript_HomeDeliveryJohto::
-	lockall
-	playse SE_PIN
-	msgbox PW_Text_ParcelFromHome, MSGBOX_DEFAULT
-	msgbox PW_Text_MomsLetterPokegear, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message PW_Text_ObtainedPokegear
-	waitmessage
-	waitfanfare
-	setflag FLAG_SYS_POKENAV_GET
-	setflag FLAG_HNS_RECEIVED_POKENAV
-	setflag FLAG_HNS_ADDED_MATCH_CALL_TO_POKENAV
-	msgbox PW_Text_PokegearHowTo, MSGBOX_DEFAULT
-	releaseall
-	end
-
-PW_Text_ParcelFromHome:
-	.string "Hm? A DELIVERY PERSON hands {PLAYER}\n"
-	.string "a parcel…\p"
-	.string "It's from MOM!$"
-
-PW_Text_MomsLetterPokegear:
-	.string "There's a letter inside.\p"
-	.string "“{PLAYER}, I hear everyone in JOHTO\n"
-	.string "carries a POKéGEAR, so I got you one!\p"
-	.string "It has a phone, so call home once in a\n"
-	.string "while, okay? Love, MOM.”$"
-
-PW_Text_ObtainedPokegear:
-	.string "{PLAYER} obtained the POKéGEAR!$"
-
-PW_Text_PokegearHowTo:
-	.string "The POKéGEAR can be opened from\n"
-	.string "the menu.$"
-
 @ Galar: Hop meets a visitor as they step off the boat at Hulbury or the train at Wyndon, and takes them
 @ as his rival, so the SwSh scenes that treat the player as his friend fit (the doc's Met flags; the
 @ owner chose this plus touching up the lines that recall Postwick, src/pw_met.c)
@@ -179,11 +143,18 @@ PW_EventScript_VisitorWelcome::
 	sn_playerface LOCALID_PW_VISITOR_PROF
 	waitmovement 0
 PW_EventScript_VisitorWelcomeTalk:
+	specialvar VAR_RESULT, PW_VisitorJohtoKind
+	goto_if_eq VAR_RESULT, 0, PW_EventScript_VisitorWelcomeOther
+	call PW_EventScript_JohtoWelcomeText
+	goto PW_EventScript_VisitorWelcomeAnswer
+PW_EventScript_VisitorWelcomeOther:
 	msgbox PW_Text_VisitorWelcome, MSGBOX_YESNO
+PW_EventScript_VisitorWelcomeAnswer:
 	special PW_VisitorWelcomeDone
 	goto_if_eq VAR_RESULT, YES, PW_EventScript_VisitorWelcomeYes
 	msgbox PW_Text_VisitorWelcomeNo, MSGBOX_DEFAULT
 	call PW_EventScript_VisitorXtransceiver
+	call PW_EventScript_JohtoPokegear
 	closemessage
 	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeEnd
 	special PW_VisitorWelcomeProfSpot
@@ -211,7 +182,7 @@ PW_EventScript_VisitorWelcomeYes:
 PW_Text_VisitorWelcome:
 	.string "{STR_VAR_3}: Excuse me! You must be\n"
 	.string "{PLAYER}!\p"
-	.string "I heard a CHAMPION from {STR_VAR_2} was\n"
+	.string "I heard a {STR_VAR_2} was\n"
 	.string "arriving today, so I came to say\l"
 	.string "hello in person!\p"
 	.string "My lab is in {STR_VAR_1}. Every TRAINER's\n"
@@ -224,8 +195,8 @@ PW_Text_VisitorWelcomeYes:
 PW_Text_VisitorWelcomeNo:
 	.string "{STR_VAR_3}: No problem! Take your time\n"
 	.string "and look around.\p"
-	.string "I'll mark {STR_VAR_1} on your map, so you\n"
-	.string "can fly over whenever you're ready!$"
+	.string "I'll mark {STR_VAR_1} on your map,\n"
+	.string "so you can fly over when you're ready!$"
 
 @ Unova's gate to Route 10 (Opelucid Gate): a visitor's League waits until Black's story is over
 @ (src/pw_visitor.c PW_VisitorLeagueClosed). Gyms stay open in any order.

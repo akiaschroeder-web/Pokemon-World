@@ -24,6 +24,7 @@ NewBarkTown_PlayersHouse_1F_Hns_SetMomStandingAtTable::
 NewBarkTown_PlayersHouse_1F_Hns_EventScript_Mom::
 	lock
 	faceplayer
+	goto_if_set FLAG_PW_VISITOR_JOHTO, PW_EventScript_JohtoHost   @ Pokémon World: not a visitor's mom
 	goto_if_set FLAG_MOM_VISITED, NewBarkTown_PlayersHouse_1F_Hns_EventScript_Mom_Regular
 	goto_if_set FLAG_HNS_ADVENTURE_STARTED, NewBarkTown_PlayersHouse_1F_Hns_MomEventScript_GoodLuck
 	msgbox NewBarkTown_PlayersHouse_1F_Hns_Text_MomHurryUpElmIsWaiting, MSGBOX_DEFAULT

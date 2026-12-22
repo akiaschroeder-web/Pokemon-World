@@ -10,6 +10,7 @@ BlackthornCity_Hns_MapScripts::
 	.byte 0
 
 BlackthornCity_Hns_OnLoad::
+	goto_if_set FLAG_PW_VISITOR_JOHTO, Common_EventScript_NopReturn   @ Pokémon World: a visitor takes the Gyms in any order
 	goto_if_unset FLAG_JOHTO_BADGE05_GET, BlackThornCity_EventScript_MoveGymBoy_Hns
 	goto_if_unset FLAG_JOHTO_BADGE06_GET, BlackThornCity_EventScript_MoveGymBoy_Hns
 	goto_if_unset FLAG_JOHTO_BADGE07_GET, BlackThornCity_EventScript_MoveGymBoy_Hns

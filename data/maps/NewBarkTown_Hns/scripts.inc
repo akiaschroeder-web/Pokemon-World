@@ -232,7 +232,7 @@ NewBarkTown_Hns_Text_FatManState2:
 	.string "Wow, your POKéGEAR is impressive!\n"
 	.string "Did your mom get it for you?$"
 
-NewBarkTown_Hns_Text_FatManState3:
+NewBarkTown_Hns_Text_FatManState3::
 	.string "Yo, {PLAYER}!\p"
 	.string "I hear PROF.ELM discovered\n"
 	.string "some new POKéMON.$"
@@ -253,7 +253,7 @@ NewBarkTown_Hns_Text_LassState4:
 	.string "You should tell your mom if\n"
 	.string "you are leaving.$"
 
-NewBarkTown_Hns_Text_LassState5:
+NewBarkTown_Hns_Text_LassState5::
 	.string "Call your mom on your POKéGEAR\n"
 	.string "to let her know how you're doing.$\p"
 
@@ -278,7 +278,7 @@ NewBarkTown_Hns_EventScript_ElmsHouseMailbox::
 	msgbox NewBarkTown_Hns_Text_ElmsHouse, MSGBOX_SIGN
 	end
 
-NewBarkTown_Hns_Text_PlayersHouse:
+NewBarkTown_Hns_Text_PlayersHouse::
 	.string "{PLAYER}'S HOUSE$"
 
 NewBarkTown_Hns_Text_ElmsHouse:

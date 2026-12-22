@@ -834,6 +834,10 @@ gSpecials::
 	def_special PW_VisitorBiancaSpawn
 	def_special PW_VisitorBufferTitle
 	def_special PW_VisitorNeedsXtransceiver
+	def_special PW_VisitorJohtoChapter
+	def_special PW_VisitorJohtoKind
+	def_special PW_VisitorNeedsPokegear
+	def_special PW_HasAllJohtoBadges
 	def_special PW_VisitorJuniperCallReady
 	def_special PW_VisitorWelcomeProfSpot
 	def_special PW_VisitorWelcomeDone

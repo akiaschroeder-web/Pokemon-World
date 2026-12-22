@@ -27,44 +27,7 @@ NewBarkTown_Lab_Hns_EventScript_VisitorScene::
 	waitmovement 0
 	applymovement LOCALID_HNS_ELM, PW_Movement_ProfWalkDown5
 	waitmovement 0
-	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox NewBarkTown_Lab_Hns_Text_VisitorGreeting, MSGBOX_DEFAULT
-	closemessage
-	call PW_EventScript_VisitorStarter
-	@ the ball the player took, and the one Elm's rival-to-be leaves the lab with
-	call_if_eq VAR_HNS_STARTER_MON, 0, NewBarkTown_Lab_Hns_EventScript_VisitorTookChikorita
-	call_if_eq VAR_HNS_STARTER_MON, 1, NewBarkTown_Lab_Hns_EventScript_VisitorTookCyndaquil
-	call_if_eq VAR_HNS_STARTER_MON, 2, NewBarkTown_Lab_Hns_EventScript_VisitorTookTotodile
-	msgbox NewBarkTown_Lab_Hns_Text_VisitorFarewell, MSGBOX_DEFAULT
-	setvar VAR_NEWBARKTOWN_LABSTATE, 6
-	releaseall
-	end
-
-NewBarkTown_Lab_Hns_EventScript_VisitorTookChikorita::
-	setflag FLAG_HIDE_CHIKORITABALL
-	setflag FLAG_HIDE_CYNDAQUILBALL
-	removeobject 4
-	removeobject 5
-	return
-
-NewBarkTown_Lab_Hns_EventScript_VisitorTookCyndaquil::
-	setflag FLAG_HIDE_CYNDAQUILBALL
-	setflag FLAG_HIDE_TOTODILEBALL
-	removeobject 5
-	removeobject 6
-	return
-
-NewBarkTown_Lab_Hns_EventScript_VisitorTookTotodile::
-	setflag FLAG_HIDE_TOTODILEBALL
-	setflag FLAG_HIDE_CHIKORITABALL
-	removeobject 6
-	removeobject 4
-	return
-
-NewBarkTown_Lab_Hns_EventScript_ElmVisitorChat::
-	msgbox NewBarkTown_Lab_Hns_Text_ElmVisitorChat, MSGBOX_DEFAULT
-	release
-	end
+	goto PW_EventScript_JohtoVisitorLab   @ (data/scripts/pw_visitor_johto.inc)
 
 NewBarkTown_Lab_Hns_OnTransition::
 	call PW_Partner_EventScript_ElmLabBalls   @ Pokémon World: the partner Pikachu and Eevee
@@ -135,7 +98,7 @@ NewBarkTown_Lab_Hns_EventScript_Elm::
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 8, NewBarkTown_Lab_Hns_EventScript_ElmKimono
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 9, NewBarkTown_Lab_Hns_EventScript_ElmLeague
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 10, NewBarkTown_Lab_Hns_EventScript_ElmSSTicket
-	goto_if_set FLAG_PW_VISITOR_STARTER_JOHTO, NewBarkTown_Lab_Hns_EventScript_ElmVisitorChat @ Pokémon World: no egg errand for a visitor
+	goto_if_set FLAG_PW_VISITOR_STARTER_JOHTO, PW_EventScript_JohtoElmTalk   @ Pokémon World: a visitor
 	goto_if_set FLAG_HIDE_NEWBARKTOWN_LAB_AIDE, NewBarkTown_Lab_Hns_EventScript_ElmAideIsWaiting
 
 	goto_if_set FLAG_SHOWN_ELM_TOGEPI, NewBarkTown_Lab_Hns_EventScript_Elm_CallMe
@@ -480,6 +443,7 @@ NewBarkTown_Lab_Hns_EventScript_PoliceYes::
 	closemessage
 	applymovement LOCALID_HNS_ELM, NewBarkTown_Lab_Hns_Movement_ElmStepForward
 	waitmovement 0
+	goto_if_set FLAG_PW_VISITOR_JOHTO, PW_EventScript_JohtoAfterTheft   @ Pokémon World: a visitor
 	call PW_Shadow_EventScript_OakElmDex @ Pokémon World: the Shadow story (Professor Oak is missing)
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 5
@@ -970,7 +934,7 @@ NewBarkTown_Lab_Hns_Text_KimonoWaiting:
 	.string "GIRLS are waiting for you at\l"
 	.string "the ECRUTEAK DANCE THEATER.$"
 
-NewBarkTown_Lab_Hns_Text_League:
+NewBarkTown_Lab_Hns_Text_League::
 	.string "PROF.ELM: Hahaha...\n"
 	.string "Good job!\p"
 	.string "That rare EGG has brought you\n"
@@ -989,7 +953,7 @@ NewBarkTown_Lab_Hns_Text_League:
 	.string "Once there, go straight north!$"
 
 
-NewBarkTown_Lab_Hns_Text_ElmGiveTicket1:
+NewBarkTown_Lab_Hns_Text_ElmGiveTicket1::
 	.string "ELM: {PLAYER}! There you are!\p"
 	.string "I called because I have\n"
 	.string "something for you.\p"
@@ -1077,26 +1041,3 @@ NewBarkTown_Lab_Hns_Text_Elm_CallMe:
 	.string "I'm busy now, but call me sometime\l"
 	.string "and I can check your progress!$"
 
-NewBarkTown_Lab_Hns_Text_VisitorGreeting:
-	.string "ELM: Oh! Hi! You must be the TRAINER\n"
-	.string "who came to JOHTO from {STR_VAR_1}!\p"
-	.string "I'm PROF. ELM. I study POKéMON here in\n"
-	.string "NEW BARK TOWN.\p"
-	.string "Actually, you've come at the perfect\n"
-	.string "time! I've got some POKéMON here that\l"
-	.string "need a TRAINER to raise them.\p"
-	.string "I'd love to know how a JOHTO POKéMON\n"
-	.string "grows with a TRAINER from somewhere\l"
-	.string "else. Would you choose one?$"
-
-NewBarkTown_Lab_Hns_Text_VisitorFarewell:
-	.string "ELM: That's great! I just know you'll\n"
-	.string "take good care of it.\p"
-	.string "If anything interesting happens, come\n"
-	.string "and tell me about it!$"
-
-NewBarkTown_Lab_Hns_Text_ElmVisitorChat:
-	.string "ELM: How's your JOHTO POKéMON doing?\p"
-	.string "Raising it alongside the POKéMON you\n"
-	.string "brought from home must teach it all\l"
-	.string "kinds of things!$"

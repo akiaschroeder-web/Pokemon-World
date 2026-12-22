@@ -21,6 +21,12 @@ EcruteakCity_Hns_Test_League::
 
 
 EcruteakCity_Hns_EventScript_Trigger::
+	setflag FLAG_VISITED_ECRUTEAK_CITY
+	call EcruteakCity_Hns_EventScript_Setup
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+EcruteakCity_Hns_EventScript_Setup::
 	@flagheap
 	clearflag FLAG_RELEASED_BEASTS
 	clearflag FLAG_AMPHAROS_HEALED
@@ -48,7 +54,6 @@ EcruteakCity_Hns_EventScript_Trigger::
 	clearflag FLAG_HNS_HIDE_LUGIA
 	clearflag FLAG_HNS_HIDE_HO_OH
 
-	setflag FLAG_VISITED_ECRUTEAK_CITY
 	setflag FLAG_HIDE_ROUTE42_EUSINE
 
 	setflag FLAG_HIDE_TIN_TOWER_KIMONO_GIRLS
@@ -60,7 +65,7 @@ EcruteakCity_Hns_EventScript_Trigger::
 	setvar VAR_COMPLETED_LUGIA, 0
 	setvar VAR_ECRUTEAK_CITY_THEATER, 0
 	setvar VAR_ECRUTEAK_CITY_STATE, 1
-	end
+	return
 
 EcruteakCity_Hns_Trigger_Silver::
 	lockall

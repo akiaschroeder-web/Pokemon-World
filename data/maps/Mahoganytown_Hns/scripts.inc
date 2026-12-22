@@ -34,6 +34,12 @@ Mahoganytown_Hns_EventScript_RocketTrigger::
 	end
 
 MahoganyTown_EventScript_TownTrigger_Hns::
+	setflag FLAG_VISITED_MAHOGANY_TOWN
+	call MahoganyTown_EventScript_Setup_Hns
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+MahoganyTown_EventScript_Setup_Hns::
 	clearflag FLAG_HIDE_LAKE_OF_RAGE_GYARADOS
 	clearflag FLAG_HIDE_MAHOGANY_TOWN_FATMAN
 	clearflag FLAG_HIDE_MAHOGANY_ROCKETS
@@ -53,7 +59,6 @@ MahoganyTown_EventScript_TownTrigger_Hns::
 	clearflag FLAG_GOT_HIDDEN_POWER
 	clearflag FLAG_HIDE_ICE_PATH_KIMONO
 
-	setflag FLAG_VISITED_MAHOGANY_TOWN
 	setflag FLAG_HIDE_LAKE_OF_RAGE_LANCE
 	setflag FLAG_HIDE_MAHOGANY_TOWN_SHOP_NPCS
 	setflag FLAG_HIDE_MAHOGANY_COP
@@ -88,7 +93,7 @@ MahoganyTown_EventScript_TownTrigger_Hns::
 	clearflag FLAG_GOT_DRATINI
 	setvar VAR_BLACKTHORN_GYM_STATE, 0
 	setvar VAR_DRAGONS_DEN_QUIZ, 0
-	end
+	return
 
 MahoganyTown_EventScript_MerchantTrigger_Hns::
 	lock

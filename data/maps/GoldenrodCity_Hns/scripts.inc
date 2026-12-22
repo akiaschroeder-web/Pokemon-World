@@ -7,6 +7,12 @@ GoldenrodCity_Hns_MapScripts::
 GoldenrodCity_Hns_EventScript_Trigger:: @flagheap
 	call_if_unset FLAG_SHOWN_ELM_TOGEPI, GoldenrodCity_Hns_Elm_Togepi_Call
 	setflag FLAG_VISITED_GOLDENROD_CITY
+	call GoldenrodCity_Hns_EventScript_Setup
+	release
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+GoldenrodCity_Hns_EventScript_Setup::
 	setflag FLAG_HIDE_GOLDENROD_ROCKETS
 	setflag FLAG_HIDE_GOLDENROD_BILL
 	setflag FLAG_HIDE_GOLDENROD_UNDERGROUND_KIMONO
@@ -46,8 +52,7 @@ GoldenrodCity_Hns_EventScript_Trigger:: @flagheap
 	setvar VAR_TRAIN, 0
 	setvar VAR_ELEVATOR, 0
 	setvar VAR_GOLDENROD_CITY_STATE, 1
-	release
-	end
+	return
 
 GoldenrodCity_Hns_Trigger_Music::
 	goto_if_lt VAR_GOLDENROD_CITY_STATE, 6, GoldenrodCity_Hns_Trigger_MusicNotYet

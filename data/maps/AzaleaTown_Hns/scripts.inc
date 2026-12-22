@@ -22,6 +22,12 @@ AzaleaTown_Hns_MapScript_Hide_Silver:
 
 AzaleaTown_Hns_EventScript_Trigger:: @flagheap
 	setflag FLAG_VISITED_AZALEA_TOWN
+	removeitem ITEM_HM_SURF
+	call AzaleaTown_Hns_EventScript_Setup
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+AzaleaTown_Hns_EventScript_Setup::
 	setflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE
 	setflag FLAG_HIDE_AZALEA_TOWN_SILVER
 	setflag FLAG_HIDE_KURT_2
@@ -49,9 +55,8 @@ AzaleaTown_Hns_EventScript_Trigger:: @flagheap
 	clearflag FLAG_HIDE_AZALEA_TOWN_CUT_MASTER
 	clearflag FLAG_MOVE_TUTOR_TAUGHT_HEADBUTT
 
-	removeitem ITEM_HM_SURF
 	setvar VAR_AZALEA_TOWN_STATE, 1
-	end
+	return
 
 AzaleaTown_Hns_EventScript_Rocket1::
 	lock

@@ -893,7 +893,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         return TRUE;
     if (Hns_BugContestCheckTimeLimit() == TRUE) // Pokémon World: Johto's Bug-Catching Contest
         return TRUE;
-    if (PW_TryHomeDelivery())   // Pokémon World: a parcel from a visitor's mom (src/pw_visitor.c)
+    if (PW_TryVisitorCall())   // Pokémon World: Elm calls a visitor about Johto (src/pw_visitor.c)
         return TRUE;
     if (PW_TryVisitorWelcome())   // Pokémon World: a visitor's professor comes to meet them (src/pw_visitor.c)
         return TRUE;

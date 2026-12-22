@@ -134,7 +134,7 @@ VioletGym_Text_BirdKeeperAbe_Seen_Hns:
 VioletGym_Text_BirdKeeperAbe_Beaten_Hns:
 	.string "This can't be true!$"
 
-VioletGym_Text_BirdKeeperAbe_After_Hns:
+VioletGym_Text_BirdKeeperAbe_After_Hns::
 	.string "This is pathetic, losing to some\n"
 	.string "rookie trainer…$"
 

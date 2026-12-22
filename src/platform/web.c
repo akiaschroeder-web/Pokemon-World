@@ -1080,6 +1080,8 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugVisitor(void)
     printf("[visitor] start %d here %d unova-visitor %d chapter %u pokemon-get %d timeskip %d\n", (int)PW_GetStartRegion(),
            (int)GetCurrentRegion(), (int)PW_IsVisitor(REGION_UNOVA), PW_VisitorUnovaChapter(),
            FlagGet(FLAG_SYS_POKEMON_GET), FlagGet(FLAG_PW_UNOVA_TIME_SKIP));
+    printf("[visitor] johto chapter %u kind %u lab %u azalea %u goldenrod %u ecruteak %u mahogany %u\n", PW_VisitorJohtoChapter(), PW_VisitorJohtoKind(),
+           VarGet(VAR_NEWBARKTOWN_LABSTATE), VarGet(VAR_AZALEA_TOWN_STATE), VarGet(VAR_GOLDENROD_CITY_STATE), VarGet(VAR_ECRUTEAK_CITY_STATE), VarGet(VAR_MAHOGANY_TOWN_STATE));
 }
 
 // The harness: Vesper's lab battle (K10) with the player's picks a, b, c (party slots from 1)

@@ -585,7 +585,27 @@ struct VisitorLine
     u8 character;
     u16 unlessFlag;
     bool8 reunion;      // TRUE: only if the character HAS been met (somewhere else): the "met in another region" version
+    u8 who;             // LINE_*: only for a visitor who is...
 };
+
+enum
+{
+    LINE_ANYONE,
+    LINE_INDIGO_CHAMPION,   // Kanto's Champion
+    LINE_CHAMPION,          // their home region's Champion
+    LINE_KNOWS_KANTO,       // started there, or has been
+};
+
+static bool32 LineIsFor(u32 who)
+{
+    switch (who)
+    {
+    case LINE_INDIGO_CHAMPION: return PW_IsRegionClear(REGION_KANTO);
+    case LINE_CHAMPION:        return PW_IsRegionClear(PW_GetStartRegion());
+    case LINE_KNOWS_KANTO:     return PW_GetStartRegion() == REGION_KANTO || PW_IsVisitor(REGION_KANTO);
+    default:                   return TRUE;
+    }
+}
 
 #include "data/pw_visitor_lines.h"
 
@@ -601,6 +621,8 @@ const u8 *PW_FieldTextOverride(const u8 *text)
         if (l->original != text || (l->region != REGION_NONE && !PW_IsVisitor(l->region)))
             continue;
         if (l->unlessFlag != 0 && FlagGet(l->unlessFlag))
+            continue;
+        if (!LineIsFor(l->who))
             continue;
         if (l->reunion)
         {

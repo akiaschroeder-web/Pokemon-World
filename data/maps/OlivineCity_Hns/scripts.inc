@@ -45,9 +45,14 @@ OlivineCity_Hns_Text_Baoba:
 	.string "please come visit!$"
 
 OlivineCity_Hns_EventScript_CityTrigger:: @FLAGHEAP
+	setflag FLAG_VISITED_OLIVINE_CITY
+	call OlivineCity_Hns_EventScript_Setup
+	end
+
+@ Pokémon World: split from the trigger above, so a visitor who arrives from elsewhere gets it too (data/scripts/pw_visitor_johto.inc)
+OlivineCity_Hns_EventScript_Setup::
 	setflag FLAG_HIDE_OLIVINE_CITY_GYM_JASMINE
 	setflag FLAG_HIDE_OLIVINE_SILVER
-	setflag FLAG_VISITED_OLIVINE_CITY
 	clearflag FLAG_SAFARI_ZONE_WEST_EXPANSION
 	clearflag FLAG_SAFARI_ZONE_EAST_EXPANSION
 	clearflag FLAG_HIDE_BATTLEFRONTIER_ENGINEER
@@ -62,7 +67,7 @@ OlivineCity_Hns_EventScript_CityTrigger:: @FLAGHEAP
 	clearflag FLAG_HIDE_CIANWOOD_SUICUNE
 	setflag FLAG_HIDE_CIANWOOD_EUSINE
 	setvar VAR_CIANWOOD_CITY_STATE, 1
-	end
+	return
 
 OlivineCity_Hns_EventScript_SilverTrigger::
 	lock

@@ -550,7 +550,7 @@ AzaleaTown_Gym_Hns_EventScript_Bugsy::
 	call Common_EventScript_SetGymTrainers
 	giveitem ITEM_TM_BULLET_SEED
 	msgbox AzaleaTown_Gym_Hns_Text_FuryCutterSpeech, MSGBOX_DEFAULT
-	setvar VAR_AZALEA_TOWN_STATE, 5
+	call PW_EventScript_JohtoBugsyStory   @ Pokémon World: a visitor's story keeps its place
 	closemessage
 	setflag FLAG_HIDE_AZALEA_TOWN_FARFETCHD
 	setflag FLAG_GET_HEADBUTT

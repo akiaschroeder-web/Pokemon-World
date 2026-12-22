@@ -28,6 +28,7 @@
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "unova_time_skip.h"
+#include "data/pw_visitor_johto.h"
 #include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
@@ -110,6 +111,125 @@ u32 PW_VisitorUnovaChapter(void)
     return c < 0 ? BW_VISITOR_CHAPTERS : (u32)c;
 }
 
+// ---- Johto, likewise (src/data/pw_visitor_johto.h)
+static s32 JohtoChapter(void)
+{
+    u32 c;
+
+    if (!PW_IsVisitor(REGION_JOHTO))
+        return -1;
+    for (c = 0; c < JOHTO_CHAPTERS; c++)
+        if (VarGet(sJohtoChapters[c].var) < sJohtoChapters[c].done)
+            return c;
+    return -1;
+}
+
+// specialvar: the chapter a visitor is playing, or JOHTO_CHAPTERS when nothing is held back
+u16 PW_VisitorJohtoChapter(void)
+{
+    s32 c = JohtoChapter();
+    return c < 0 ? JOHTO_CHAPTERS : c;
+}
+
+static bool32 JohtoScriptWaits(const u8 *script)
+{
+    u32 i;
+
+    if (script == NULL || !PW_IsVisitor(REGION_JOHTO))
+        return FALSE;
+    if (script == MrPokemonHouse_EventScript_GiveEgg_Hns)               // once Elm has asked
+        return VarGet(VAR_NEWBARKTOWN_LABSTATE) != 2 && VarGet(VAR_NEWBARKTOWN_LABSTATE) != 3;
+    if (script == NewBarkTown_Lab_Hns_EventScript_PoliceEpisode)        // once they've battled the thief
+        return VarGet(VAR_CHERRYGROVE_CITY_STATE) < 4;
+    if (script == Route32_Hns_EventScript_BaldingManTriggerLeft || script == Route32_Hns_EventScript_BaldingManTriggerMid
+     || script == Route32_Hns_EventScript_BaldingManTriggerRight)       // no roadblock; his gift comes with the Egg
+        return !FlagGet(FLAG_RECEIVED_TOGEPI_EGG);
+    for (i = 0; i < ARRAY_COUNT(sJohtoScripts); i++)
+        if (sJohtoScripts[i].script == script)
+            return sJohtoScripts[i].chapter > PW_VisitorJohtoChapter();
+    return FALSE;
+}
+
+static bool32 JohtoHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i;
+
+    if (!PW_IsVisitor(REGION_JOHTO))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sJohtoFlags); i++)
+        if (sJohtoFlags[i].flag == template->flagId)
+            return sJohtoFlags[i].chapter > PW_VisitorJohtoChapter();
+    return JohtoScriptWaits(template->script);
+}
+
+static const u16 sJohtoVisited[][2] =
+{
+    {MAP_NEW_BARK_TOWN_HNS,  FLAG_VISITED_NEWBARK_TOWN},
+    {MAP_CHERRYGROVE_CITY_HNS, FLAG_VISITED_CHERRYGROVE_CITY},
+    {MAP_VIOLET_CITY_HNS,    FLAG_VISITED_VIOLET_CITY},
+    {MAP_AZALEA_TOWN_HNS,    FLAG_VISITED_AZALEA_TOWN},
+    {MAP_GOLDENROD_CITY_HNS, FLAG_VISITED_GOLDENROD_CITY},
+    {MAP_ECRUTEAK_CITY_HNS,  FLAG_VISITED_ECRUTEAK_CITY},
+    {MAP_OLIVINE_CITY_HNS,   FLAG_VISITED_OLIVINE_CITY},
+    {MAP_MAHOGANYTOWN_HNS, FLAG_VISITED_MAHOGANY_TOWN},
+};
+
+// On every map load in Johto: the towns' setups (their road triggers may never be walked over), the towns on
+// the map, and the story catching up with Gyms beaten ahead of it
+static void UpdateJohtoVisitor(void)
+{
+    u32 i, map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (!VarGet(VAR_VIOLET_CITY_STATE) || !VarGet(VAR_AZALEA_TOWN_STATE) || !VarGet(VAR_GOLDENROD_CITY_STATE)
+     || !VarGet(VAR_ECRUTEAK_CITY_STATE) || !VarGet(VAR_OLIVINE_CITY_STATE) || !VarGet(VAR_MAHOGANY_TOWN_STATE))
+        RunScriptImmediately(PW_EventScript_JohtoVisitorSetup);
+    for (i = 0; i < ARRAY_COUNT(sJohtoVisited); i++)
+        if (sJohtoVisited[i][0] == map)
+            FlagSet(sJohtoVisited[i][1]);
+
+    // New Bark's opening (the clock, Mom, the Lass at the exit) is a new Trainer's, not theirs
+    RaiseVar(VAR_NEWBARK_TOWN_STATE, VarGet(VAR_NEWBARKTOWN_LABSTATE) >= 5 ? 5 : 3);
+    if (VarGet(VAR_NEWBARKTOWN_LABSTATE) < 4)
+    {
+        FlagSet(FLAG_HIDE_LAB_POLICEMAN);
+        FlagSet(FLAG_HIDE_SILVER_NEWBARKTOWN);
+        FlagSet(FLAG_HIDE_MOMS_FRIEND);
+    }
+    // Mr. Pokémon expects them even if they came without passing Cherrygrove's Guide Gent
+    if ((VarGet(VAR_NEWBARKTOWN_LABSTATE) == 2 || VarGet(VAR_NEWBARKTOWN_LABSTATE) == 3) && map == MAP_ROUTE30_MR_POKEMONS_HOUSE_HNS)
+        RaiseVar(VAR_CHERRYGROVE_CITY_STATE, 1);
+
+    if (VarGet(VAR_AZALEA_TOWN_STATE) == 4 && FlagGet(FLAG_JOHTO_BADGE02_GET))
+        VarSet(VAR_AZALEA_TOWN_STATE, 5);
+    if (VarGet(VAR_AZALEA_TOWN_STATE) == 6 && FlagGet(FLAG_HNS_RECEIVED_HM_CUT))
+        VarSet(VAR_AZALEA_TOWN_STATE, 7);
+    if (VarGet(VAR_MAHOGANY_TOWN_STATE) == 14 && FlagGet(FLAG_JOHTO_BADGE07_GET) && PW_VisitorJohtoChapter() == JOHTO_RADIO)
+        VarSet(VAR_MAHOGANY_TOWN_STATE, 15);
+}
+
+// specialvar: who a visitor to Johto is: 0 not one, 1 the Indigo League's Champion, 2 has been to
+// Kanto, 3 has never been there
+u16 PW_VisitorJohtoKind(void)
+{
+    // no check of where they are: the Reception Gate stands in Kanto
+    if (!PW_IsVisitor(REGION_JOHTO))
+        return 0;
+    if (PW_IsRegionClear(REGION_KANTO))
+        return 1;
+    return PW_GetStartRegion() == REGION_KANTO || PW_IsVisitor(REGION_KANTO) ? 2 : 3;
+}
+
+bool8 PW_HasAllJohtoBadges(void)
+{
+    return PW_CountBadges(REGION_JOHTO) >= 8;
+}
+
+// specialvar: Elm's gift, the Pokégear
+bool8 PW_VisitorNeedsPokegear(void)
+{
+    return GetCurrentRegion() == REGION_JOHTO && PW_IsVisitor(REGION_JOHTO) && !FlagGet(FLAG_HNS_RECEIVED_POKENAV);
+}
+
 // Spawning an object: a dormant chapter's person stays away (src/event_object_movement.c)
 bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
 {
@@ -117,6 +237,8 @@ bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
     s32 cur;
     u16 flag = template->flagId;
 
+    if (JohtoHidesObject(template))
+        return TRUE;
     if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
         return FALSE;
     for (i = 0; i < ARRAY_COUNT(sBwVisitorChapterFlags); i++)
@@ -137,6 +259,8 @@ bool32 PW_VisitorScriptDormant(const u8 *script)
     u32 i, key;
     s32 cur;
 
+    if (JohtoScriptWaits(script))
+        return TRUE;
     if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
         return FALSE;
     cur = BwVisitorChapter();
@@ -197,8 +321,10 @@ static void CountEarlyGatesAsDone(enum Region region)
         // scenes after them are past (9, as after Wedgehurst's lab)
         RaiseVar(VAR_SWSH_4055, 9);
         break;
+    case REGION_JOHTO:
+        // (UpdateJohtoVisitor, on every map load)
+        break;
     default:
-        // Johto has no early gates a visitor walks into
         break;
     }
 }
@@ -211,6 +337,8 @@ void PW_UpdateVisitor(void)
 
     if (region == REGION_UNOVA && FlagGet(FLAG_PW_VISITOR_UNOVA) && !UnovaTimeSkip_IsActive())
         BwScript_VisitorOpeningDone();   // (saves from before these were skipped, too)
+    if (region == REGION_JOHTO && FlagGet(FLAG_PW_VISITOR_JOHTO))
+        UpdateJohtoVisitor();
     if (flag == 0 || FlagGet(flag) || region == PW_GetStartRegion())
         return;
     // Not during a new game's intro, before the first Pokémon. (Or a Pokémon in the party: a save that
@@ -219,6 +347,8 @@ void PW_UpdateVisitor(void)
         return;
     FlagSet(flag);
     CountEarlyGatesAsDone(region);
+    if (region == REGION_JOHTO)
+        UpdateJohtoVisitor();
 }
 
 // The starter bag (ChooseStarter, CB2_GiveStarter) offers grass, fire, water: 0, 1, 2. Each region keeps
@@ -286,8 +416,6 @@ void PW_AfterVisitorStarter(void)
     StringCopy(gStringVar1, GetSpeciesName(GetStarterPokemon(sLastStarterChoice)));
 }
 
-// On a step (field_control_avatar.c): things a visitor's own mom sends from home, which the region's
-// mom hands over in its opening (the doc's Q4). Johto: the Pokégear.
 // ---- The welcome: the first step a visitor takes in a region whose professor they haven't met, the
 // professor comes to meet them ("heard a Champion was coming"), and offers to take them to the lab, or
 // marks the lab's town on their map (data/scripts/pw_visitor.inc PW_EventScript_VisitorWelcome).
@@ -309,6 +437,8 @@ static const struct VisitorWelcome sWelcomes[] =
 {
     {REGION_UNOVA, FLAG_PW_VISITOR_WELCOME_UNOVA, OBJ_EVENT_GFX_UNOVA_OBJ105, MAP_UNOVA_NUVEMA_TOWN_JUNIPERS_LAB, 4, 10,
      FLAG_UNOVA_VISITED_NUVEMA_TOWN, COMPOUND_STRING("PROF. JUNIPER"), COMPOUND_STRING("NUVEMA TOWN")},
+    {REGION_JOHTO, FLAG_PW_VISITOR_WELCOME_JOHTO, OBJ_EVENT_GFX_HNS_PROF_ELM, MAP_NEW_BARK_TOWN_LAB_HNS, 6, 11,
+     FLAG_VISITED_NEWBARK_TOWN, COMPOUND_STRING("PROF. ELM"), COMPOUND_STRING("NEW BARK TOWN")},
 };
 
 static EWRAM_DATA s16 sProfFromX = 0;
@@ -349,7 +479,11 @@ bool8 PW_TryVisitorWelcome(void)
     if (gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return FALSE;       // outdoors only: they come walking up
     StringCopy(gStringVar1, w->town);
-    StringCopy(gStringVar2, sRegionNames[PW_GetStartRegion() < ARRAY_COUNT(sRegionNames) && sRegionNames[PW_GetStartRegion()] ? PW_GetStartRegion() : REGION_KANTO]);
+    PW_VisitorBufferTitle();        // {STR_VAR_2} becomes "CHAMPION from KANTO"
+    StringCopy(gStringVar4, gStringVar2);
+    StringCopy(gStringVar2, gStringVar3);
+    StringAppend(gStringVar2, COMPOUND_STRING(" from "));
+    StringAppend(gStringVar2, gStringVar4);
     StringCopy(gStringVar3, w->prof);
     ScriptContext_SetupScript(PW_EventScript_VisitorWelcome);
     return TRUE;
@@ -480,12 +614,49 @@ bool8 PW_VisitorWasWelcomed(void)
     return w != NULL && FlagGet(w->welcomeFlag);
 }
 
-bool8 PW_TryHomeDelivery(void)
+// On a step (src/field_control_avatar.c): Elm calls a visitor as each chapter of Johto's story opens, so they know
+// where to go next. Two of them are the game's own calls (the Radio Tower, Elm's Master Ball), wherever they are.
+static u32 JohtoHint(void)
 {
-    if (GetCurrentRegion() == REGION_JOHTO && PW_IsVisitor(REGION_JOHTO) && !FlagGet(FLAG_HNS_RECEIVED_POKENAV))
+    u32 i, h = 0;
+    for (i = 0; i < 4; i++)
+        h |= FlagGet(FLAG_PW_JOHTO_HINT_START + i) << i;
+    return h;
+}
+
+bool8 PW_TryVisitorCall(void)
+{
+    static const u8 *const sCalls[] =
     {
-        ScriptContext_SetupScript(PW_EventScript_HomeDeliveryJohto);
-        return TRUE;
+        PW_EventScript_JohtoCall2, PW_EventScript_JohtoCall3, PW_EventScript_JohtoCall4, PW_EventScript_JohtoCall5,
+        PW_EventScript_JohtoCall6, PW_EventScript_JohtoCall7, PW_EventScript_JohtoCall8,
+    };
+    const u8 *script = NULL;
+    u32 i, chapter;
+
+    if (GetCurrentRegion() != REGION_JOHTO || !PW_IsVisitor(REGION_JOHTO) || !FlagGet(FLAG_PW_VISITOR_STARTER_JOHTO)
+     || !FlagGet(FLAG_HNS_RECEIVED_POKENAV) || gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return FALSE;
+    chapter = PW_VisitorJohtoChapter();
+    if (chapter == JOHTO_RADIO && VarGet(VAR_MAHOGANY_TOWN_STATE) == 15)
+        script = Mahoganytown_Hns_EventScript_RocketTrigger;
+    else if (chapter == JOHTO_LEGEND && VarGet(VAR_BLACKTHORN_CITY_STATE) == 4)
+        script = BlackthornCity_Hns_EventScript_Call;
+    else if (chapter >= JOHTO_WELL && chapter <= JOHTO_LEGEND && JohtoHint() < chapter
+          && !(chapter == JOHTO_LEGEND && VarGet(VAR_BLACKTHORN_CITY_STATE) >= 4))
+    {
+        script = sCalls[chapter - JOHTO_WELL];
+        for (i = 0; i < 4; i++)
+        {
+            if (chapter & (1 << i))
+                FlagSet(FLAG_PW_JOHTO_HINT_START + i);
+            else
+                FlagClear(FLAG_PW_JOHTO_HINT_START + i);
+        }
     }
-    return FALSE;
+    if (script == NULL)
+        return FALSE;
+    PW_CallOnDevice(DEVICE_POKEGEAR);
+    ScriptContext_SetupScript(script);
+    return TRUE;
 }

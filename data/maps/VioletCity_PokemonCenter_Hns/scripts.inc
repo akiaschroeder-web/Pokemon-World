@@ -93,13 +93,13 @@ VioletCity_PokemonCenter_Hns_Text_BookshelfWoman::
 	end
 
 
-VioletCity_Hns_PokeCenter_Text_ElmsAideFavor:
+VioletCity_Hns_PokeCenter_Text_ElmsAideFavor::
 	.string "{PLAYER}, long time, no see.\p"
 	.string "PROF.ELM asked me to find you.\p"
 	.string "He has another favor to ask.\p"
 	.string "Would you take the POKéMON EGG?$"
 
-VioletCity_Hns_PokeCenter_Text_ElmsAideNoRoom:
+VioletCity_Hns_PokeCenter_Text_ElmsAideNoRoom::
 	.string "{PLAYER}, long time, no see.\p"
 	.string "PROF.ELM asked me to find you.\p"
 	.string "He has another favor to ask.\p"

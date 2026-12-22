@@ -145,7 +145,7 @@ RadioTower1F_EventScript_ReceptionGiveRadio_Hns::
 	removeobject LOCALID_HNS_GOLDENROD_RADIOTOWER_WHITNEY
 	setflag FLAG_ENABLE_RADIO
 	setflag FLAG_HIDE_GOLDENROD_BEAUTY
-	setvar VAR_GOLDENROD_CITY_STATE, 2
+	call PW_EventScript_JohtoRadioStory   @ Pokémon World: a visitor may have beaten Whitney already
 	release
 	end
 

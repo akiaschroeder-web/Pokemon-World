@@ -86,7 +86,7 @@ MahoganyTown_Gym_Hns_EventScript_PryceVictory::
 	call Common_EventScript_SetGymTrainers
 	giveitem ITEM_TM_HAIL
 	msgbox MahoganyTown_Gym_Hns_Text_HailSpeech, MSGBOX_DEFAULT
-	setvar VAR_MAHOGANY_TOWN_STATE, 15
+	call PW_EventScript_JohtoPryceStory   @ Pokémon World: a visitor's story keeps its place
     setrespawn HEAL_LOCATION_MAHOGANYTOWN_HNS
 	closemessage
 	release

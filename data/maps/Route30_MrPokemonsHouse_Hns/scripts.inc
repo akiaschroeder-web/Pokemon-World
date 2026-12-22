@@ -35,6 +35,7 @@ MrPokemonHouse_EventScript_GiveEgg_Hns::
 	applymovement LOCALID_HNS_ROUTE30_OAK, MrPokemonHouse_Movement_OakToPlayer_Hns
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	goto_if_set FLAG_PW_VISITOR_JOHTO, PW_EventScript_JohtoOakMeets   @ Pokémon World: a visitor
 	msgbox MrPokemonHouse_Text_OakIntro_Hns, MSGBOX_DEFAULT
 	setmet CHAR_OAK   @ Pokémon World (hand-edited after import_hns.py)
 	
@@ -44,6 +45,7 @@ MrPokemonHouse_EventScript_GiveEgg_Hns::
 	waitfanfare
 
 	
+MrPokemonHouse_EventScript_PwOakParting_Hns:: @ Pokémon World: (a visitor rejoins here)
 	msgbox MrPokemonHouse_Text_OakParting_Hns, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_HNS_ROUTE30_OAK, MrPokemonHouse_Movement_OakLeave_Hns

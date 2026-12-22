@@ -1924,6 +1924,7 @@
 #define FLAG_PWFR_COUNT                         0x80
 #define FLAG_PWFR_STARTED                       (FLAG_PWFR_START + 0x00)   // Emma's call came
 #define FLAG_PWFR_FINISHED                      (FLAG_PWFR_START + 0x01)   // Giovanni beaten: the island is itself again
+#define FLAG_PW_JOHTO_HINT_START                (FLAG_PWFR_START + 0x70)   // + 0-3: the last chapter Elm called a visitor about, as bits (src/pw_visitor.c)
 #define FLAG_PW_MIROR_B_NUMBER                  (FLAG_PWFR_START + 0x7F)   // Miror B.'s number is in the PokéNav (src/pw_miror_b.c)
 #define FLAG_PWFR_KEY_START                     (FLAG_PWFR_START + 0x02)   // + 0-5: the Tower door's keys
 #define FLAG_PWFR_VIS_START                     0x4200

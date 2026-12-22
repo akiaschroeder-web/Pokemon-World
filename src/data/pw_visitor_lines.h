@@ -56,6 +56,26 @@ static const u8 sText_HopWealdVisitor[] = _(
     "a meal? Go on, what do you want\l"
     "to eat? Let's get our orders in!");
 
+// --- Johto ---------------------------------------------------------------------------------------
+extern const u8 CherrygroveCity_Hns_Text_GuideGentIntro[],
+    CherrygroveCity_Hns_Text_GuideGentPokecenter[],
+    CherrygroveCity_Hns_Text_GuideGentMart[],
+    CherrygroveCity_Hns_Text_GuideGentLuck[],
+    CherrygroveCity_Hns_Text_RivalSeen[],
+    Route30_Hns_Text_Elm_Disaster[],
+    NewBarkTown_Hns_Text_PlayersHouse[],
+    NewBarkTown_Hns_Text_FatManState3[],
+    NewBarkTown_Hns_Text_LassState5[],
+    NewBarkTown_House2_Hns_Text_ElmsWife[],
+    NewBarkTown_Lab_Hns_Text_League[],
+    NewBarkTown_Lab_Hns_Text_ElmGiveTicket1[],
+    OlivineCity_PortInside_Hns_Text_Nationaldex4[],
+    VioletCity_Hns_PokeCenter_Text_ElmsAideFavor[],
+    VioletCity_Hns_PokeCenter_Text_ElmsAideNoRoom[],
+    Route38_Hns_Text_EcruteakGateOfficer[],
+    VioletGym_Text_BirdKeeperAbe_After_Hns[],
+    Route27_Hns_Text_FisherMessage[];
+
 static const struct VisitorLine sVisitorLines[] =
 {
     // Petalburg Gym: Norman
@@ -358,4 +378,142 @@ static const struct VisitorLine sVisitorLines[] =
         "started… Got it?\l"
         "The one who'll become Champion is\l"
         "me!"), REGION_GALAR, CHAR_NONE, 0},
+    // Johto (whole scenes are in data/scripts/pw_visitor_johto.inc)
+    {CherrygroveCity_Hns_Text_GuideGentIntro, COMPOUND_STRING(
+        "You're not from around here, are\n"
+        "you? I can tell!\p"
+        "They call me the GUIDE GENT. Showing\n"
+        "visitors around CHERRYGROVE CITY is\l"
+        "my pride and joy!\p"
+        "Would you like a tour?"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {CherrygroveCity_Hns_Text_GuideGentPokecenter, COMPOUND_STRING(
+        "This is our POKéMON CENTER.\p"
+        "I'm sure you know all about those,\n"
+        "so let's keep moving!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {CherrygroveCity_Hns_Text_GuideGentMart, COMPOUND_STRING(
+        "This is our POKéMON MART.\p"
+        "You'll want to stock up here before\n"
+        "you head north."), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {CherrygroveCity_Hns_Text_GuideGentLuck, COMPOUND_STRING(
+        "Enjoy your stay in JOHTO!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {CherrygroveCity_Hns_Text_RivalSeen, COMPOUND_STRING(
+        "… … … … … … … …\p"
+        "You got a POKéMON at the LAB.\p"
+        "I know who you are. {PLAYER}, the\n"
+        "INDIGO CHAMPION. The kid who broke\l"
+        "up TEAM ROCKET…\p"
+        "Humph! They only lost because they\n"
+        "were weak.\p"
+        "I'm not like them. I have a good\n"
+        "POKéMON, too. I'll show you what I\l"
+        "mean!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_INDIGO_CHAMPION},
+    {CherrygroveCity_Hns_Text_RivalSeen, COMPOUND_STRING(
+        "… … … … … … … …\p"
+        "You got a POKéMON at the LAB.\p"
+        "They say you're the CHAMPION of some\n"
+        "far-off region.\p"
+        "Humph! That means nothing here.\p"
+        "I have a good POKéMON, too. I'll\n"
+        "show you what I mean!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_CHAMPION},
+    {CherrygroveCity_Hns_Text_RivalSeen, COMPOUND_STRING(
+        "… … … … … … … …\p"
+        "You got a POKéMON at the LAB. And\n"
+        "you're not even from here.\p"
+        "What a waste, giving it to some\n"
+        "tourist.\p"
+        "Well, I have a good POKéMON, too.\n"
+        "I'll show you what I mean!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {Route30_Hns_Text_Elm_Disaster, COMPOUND_STRING(
+        "PROF.ELM: H-hello? {PLAYER}? It's a\n"
+        "disaster!\p"
+        "Someone broke into the lab and stole\n"
+        "a POKéMON!\p"
+        "It was a boy with red hair. He ran\n"
+        "off toward CHERRYGROVE CITY!\p"
+        "I hate to ask when you've only just\n"
+        "arrived, but… please come back here!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {NewBarkTown_Hns_Text_PlayersHouse, COMPOUND_STRING(
+        "A cozy house. There's a note by the\n"
+        "door.\p"
+        "“Travelers are always welcome to\n"
+        "rest here!”"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {NewBarkTown_Hns_Text_FatManState3, COMPOUND_STRING(
+        "Yo! You're the TRAINER from another\n"
+        "region, right?\p"
+        "I hear PROF.ELM discovered some new\n"
+        "POKéMON."), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {NewBarkTown_Hns_Text_LassState5, COMPOUND_STRING(
+        "You came here from another region,\n"
+        "didn't you?\p"
+        "I'd love to go on a journey like\n"
+        "that someday!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {NewBarkTown_House2_Hns_Text_ElmsWife, COMPOUND_STRING(
+        "Hello! You must be {PLAYER}. My\n"
+        "husband hasn't stopped talking about\l"
+        "you!\p"
+        "He's always so busy--I hope he's OK.\p"
+        "When he's caught up in his POKéMON\n"
+        "research, he even forgets to eat."), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {NewBarkTown_Lab_Hns_Text_League, COMPOUND_STRING(
+        "PROF.ELM: Hahaha... Good job!\p"
+        "That rare EGG has brought you a lot\n"
+        "of trouble, huh?\p"
+        "You came to JOHTO as a visitor, and\n"
+        "look at everything you've done for\l"
+        "us!\p"
+        "You're ready for the LEAGUE. You\n"
+        "know INDIGO PLATEAU better than\l"
+        "anyone, {PLAYER}!\p"
+        "But this time, you'll face it as\n"
+        "JOHTO's challenger. Follow ROUTE 27\l"
+        "to ROUTE 26, then go straight north!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_INDIGO_CHAMPION},
+    {NewBarkTown_Lab_Hns_Text_ElmGiveTicket1, COMPOUND_STRING(
+        "ELM: {PLAYER}! There you are!\p"
+        "I called because I have something\n"
+        "for you.\p"
+        "See? It's an S.S.TICKET.\p"
+        "Now you can sail between here and\n"
+        "KANTO whenever you like!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_KNOWS_KANTO},
+    {NewBarkTown_Lab_Hns_Text_ElmGiveTicket1, COMPOUND_STRING(
+        "ELM: {PLAYER}! There you are!\p"
+        "I called because I have something\n"
+        "for you.\p"
+        "See? It's an S.S.TICKET.\p"
+        "You've never been to KANTO, have\n"
+        "you? This will take you there!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {OlivineCity_PortInside_Hns_Text_Nationaldex4, COMPOUND_STRING(
+        "Oh, time flies!\p"
+        "I have a radio show to record at\n"
+        "GOLDENROD RADIO TOWER.\p"
+        "If you're heading back to KANTO, do\n"
+        "drop by my lab in PALLET TOWN! It's\l"
+        "always good to see you."), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_KNOWS_KANTO},
+    {VioletCity_Hns_PokeCenter_Text_ElmsAideFavor, COMPOUND_STRING(
+        "{PLAYER}! We met at PROF.ELM's lab,\n"
+        "remember?\p"
+        "He asked me to find you. He has\n"
+        "another favor to ask.\p"
+        "Would you take the POKéMON EGG?"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {VioletCity_Hns_PokeCenter_Text_ElmsAideNoRoom, COMPOUND_STRING(
+        "{PLAYER}! We met at PROF.ELM's lab,\n"
+        "remember?\p"
+        "He asked me to find you. He has\n"
+        "another favor to ask.\p"
+        "Would you take the POKéMON EGG?\p"
+        "Oh, wait... You need to make room in\n"
+        "your party first."), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {Route38_Hns_Text_EcruteakGateOfficer, COMPOUND_STRING(
+        "Where did you say you're from?\p"
+        "Another region?!\p"
+        "You've come a really long way to get\n"
+        "here!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {VioletGym_Text_BirdKeeperAbe_After_Hns, COMPOUND_STRING(
+        "So this is how strong you have to be\n"
+        "to travel from region to region…"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_ANYONE},
+    {Route27_Hns_Text_FisherMessage, COMPOUND_STRING(
+        "Do you know what you just did?\p"
+        "You've walked out of JOHTO and into\n"
+        "KANTO!\p"
+        "…Huh? You've been to KANTO before?\n"
+        "Then welcome back!"), REGION_JOHTO, CHAR_NONE, 0, FALSE, LINE_KNOWS_KANTO},
 };

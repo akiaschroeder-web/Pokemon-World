@@ -37,6 +37,8 @@ ReceptionGate_Hns_Trigger::
     playse SE_PIN
     applymovement LOCALID_HNS_INDIGOJUNCTION_POLICEMAN, Common_Movement_ExclamationMark
     delay 20
+    goto_if_set FLAG_PW_VISITOR_JOHTO, PW_EventScript_JohtoLeagueGate   @ Pokémon World: a visitor
+ReceptionGate_Hns_EventScript_PwKimonoCheck::
     goto_if_lt VAR_ECRUTEAK_CITY_THEATER, 8, ReceptionGate_Hns_EventScript_Kimono
     msgbox VictoryRoadGate_Text_Officer_Hns, MSGBOX_DEFAULT
     goto_if_unset FLAG_JOHTO_BADGE08_GET, ReceptionGate_Hns_EventScript_NotEnough

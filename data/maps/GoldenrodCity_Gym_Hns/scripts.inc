@@ -50,6 +50,7 @@ GoldenrodCity_Gym_Hns_EventScript_Whitney::
 	msgbox GoldenrodCity_Gym_Hns_Text_WhitneyBefore, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WHITNEY_1, GoldenrodCity_Gym_Hns_Text_WhitneyShouldntBeSoSerious
 	msgbox GoldenrodCity_Gym_Hns_Text_WhitneyYouMeanie, MSGBOX_DEFAULT
+	goto_if_ge VAR_GOLDENROD_CITY_STATE, 6, GoldenrodCity_Gym_Hns_EventScript_WhitneyBadge   @ Pokémon World: a visitor who beats her after the Radio Tower began
 	setvar VAR_GOLDENROD_CITY_STATE, 3
 	closemessage
 	release
@@ -79,7 +80,7 @@ GoldenrodCity_Gym_Hns_EventScript_WhitneyBadge::
 	call Common_EventScript_SetGymTrainers
 	giveitem ITEM_TM_ATTRACT
 	msgbox GoldenrodCity_Gym_Hns_Text_WhitneyAttract, MSGBOX_DEFAULT
-	setvar VAR_GOLDENROD_CITY_STATE, 5
+	call PW_EventScript_JohtoWhitneyStory   @ Pokémon World: a visitor's story keeps its place
 	closemessage
 	release
 	end
