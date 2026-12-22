@@ -32,12 +32,23 @@ Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene::
 	applymovement 1, Unova_NuvemaTown_JunipersLab_Movement_JuniperWalkDown
 	waitmovement 0
 	specialvar VAR_RESULT, PW_VisitorStarterSceneReady
-	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	specialvar VAR_0x8008, PW_VisitorWasWelcomed
+	call_if_eq VAR_0x8008, FALSE, Unova_NuvemaTown_JunipersLab_EventScript_VisitorGreetingNew
+	call_if_eq VAR_0x8008, TRUE, Unova_NuvemaTown_JunipersLab_EventScript_VisitorGreetingMet
 	closemessage
 	call PW_EventScript_VisitorStarter
 	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell, MSGBOX_DEFAULT
 	releaseall
 	end
+
+Unova_NuvemaTown_JunipersLab_EventScript_VisitorGreetingNew::
+	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting, MSGBOX_DEFAULT
+	return
+
+@ she met the player when they arrived (data/scripts/pw_visitor.inc PW_EventScript_VisitorWelcome)
+Unova_NuvemaTown_JunipersLab_EventScript_VisitorGreetingMet::
+	msgbox Unova_NuvemaTown_JunipersLab_Text_VisitorGreetingMet, MSGBOX_DEFAULT
+	return
 
 Unova_NuvemaTown_JunipersLab_Movement_JuniperWalkDown:
 	walk_down
@@ -59,12 +70,26 @@ Unova_NuvemaTown_JunipersLab_Text_VisitorGreeting:
 	.string "UNOVA POKéMON, don't you think?\p"
 	.string "Go ahead, choose one!$"
 
+Unova_NuvemaTown_JunipersLab_Text_VisitorGreetingMet:
+	.string "JUNIPER: Welcome to my lab, {PLAYER}!\p"
+	.string "Here in UNOVA, new TRAINERS get their\n"
+	.string "first partner from me.\p"
+	.string "You're not exactly new, but a journey\n"
+	.string "through UNOVA should start with an\l"
+	.string "UNOVA POKéMON, don't you think?\p"
+	.string "Go ahead, choose one!$"
+
 Unova_NuvemaTown_JunipersLab_Text_VisitorFarewell:
 	.string "JUNIPER: Wonderful! You two are going\n"
 	.string "to get along great.\p"
-	.string "UNOVA has all sorts of POKéMON you\n"
-	.string "won't find anywhere else. Go meet\l"
-	.string "them!$"
+	.string "Oh, and if you want to see what UNOVA\n"
+	.string "is really like, head north on ROUTE 1\l"
+	.string "to ACCUMULA TOWN.\p"
+	.string "I hear a group calling themselves\n"
+	.string "TEAM PLASMA is giving some kind of\l"
+	.string "speech there. Something about\l"
+	.string "POKéMON and people...\p"
+	.string "I'd love to hear what you make of it!$"
 
 Unova_NuvemaTown_JunipersLab_OnFrameTable:
 	map_script_2 VAR_TEMP_E, 1, Unova_NuvemaTown_JunipersLab_EventScript_VisitorScene

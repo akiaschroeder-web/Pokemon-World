@@ -433,7 +433,7 @@ const u8 *MapHeaderCheckScriptTable(u8 tag)
         if (VarGet(varIndex1) == VarGet(varIndex2))
         {
             const u8 *mapScript = T2_READ_PTR(ptr);
-            if (!Script_HasNoEffect(mapScript))
+            if (!Script_HasNoEffect(mapScript) && !PW_VisitorScriptDormant(mapScript))   // Pokémon World: a visitor's later scenes wait
                 return mapScript;
         }
 

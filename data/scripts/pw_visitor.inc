@@ -162,3 +162,93 @@ PW_Text_ArrivalHopIntro:
 	.string "Challenge, too, talk to Lee. I bet\l"
 	.string "he'll endorse you!\p"
 	.string "See you around, mate!$"
+
+@ The welcome (src/pw_visitor.c PW_TryVisitorWelcome): a visitor's first steps in a region whose professor
+@ they haven't met. {STR_VAR_1} the lab's town, {STR_VAR_2} the player's home region, {STR_VAR_3} the
+@ professor. The professor walks up (PW_VisitorWelcomeSpawn), says hello, and takes the player to the lab
+@ (YES) or marks the town on the map for Fly (NO); in the lab they point the way to the story's start.
+.set LOCALID_PW_VISITOR_PROF, 0x72
+
+PW_EventScript_VisitorWelcome::
+	lockall
+	specialvar VAR_RESULT, PW_VisitorWelcomeSpawn
+	copyvar VAR_0x800B, VAR_RESULT
+	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeTalk
+	sn_walktoplayer LOCALID_PW_VISITOR_PROF, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_PW_VISITOR_PROF
+	waitmovement 0
+PW_EventScript_VisitorWelcomeTalk:
+	msgbox PW_Text_VisitorWelcome, MSGBOX_YESNO
+	special PW_VisitorWelcomeDone
+	goto_if_eq VAR_RESULT, YES, PW_EventScript_VisitorWelcomeYes
+	msgbox PW_Text_VisitorWelcomeNo, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_0x800B, FALSE, PW_EventScript_VisitorWelcomeEnd
+	special PW_VisitorWelcomeProfSpot
+	setvar VAR_0x8004, LOCALID_PW_VISITOR_PROF
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, SN_SPEED_FAST
+	setvar VAR_0x8007, 0
+	setvar VAR_0x800A, 0
+	special SinnohPathTo
+	applymovement LOCALID_PW_VISITOR_PROF, gSinnohMoveBuf0
+	waitmovement 0
+	removeobject LOCALID_PW_VISITOR_PROF
+PW_EventScript_VisitorWelcomeEnd:
+	releaseall
+	end
+
+PW_EventScript_VisitorWelcomeYes:
+	msgbox PW_Text_VisitorWelcomeYes, MSGBOX_DEFAULT
+	closemessage
+	special DoWarp
+	waitstate
+	releaseall
+	end
+
+PW_Text_VisitorWelcome:
+	.string "{STR_VAR_3}: Excuse me! You must be\n"
+	.string "{PLAYER}!\p"
+	.string "I heard a CHAMPION from {STR_VAR_2} was\n"
+	.string "arriving today, so I came to say\l"
+	.string "hello in person!\p"
+	.string "My lab is in {STR_VAR_1}. Every TRAINER's\n"
+	.string "journey here begins there.\p"
+	.string "Shall I take you there now?$"
+
+PW_Text_VisitorWelcomeYes:
+	.string "{STR_VAR_3}: Wonderful! Come along!$"
+
+PW_Text_VisitorWelcomeNo:
+	.string "{STR_VAR_3}: No problem! Take your time\n"
+	.string "and look around.\p"
+	.string "I'll mark {STR_VAR_1} on your map, so you\n"
+	.string "can fly over whenever you're ready!$"
+
+@ Unova's gate to Route 10 (Opelucid Gate): a visitor's League waits until Black's story is over
+@ (src/pw_visitor.c PW_VisitorLeagueClosed). Gyms stay open in any order.
+PW_EventScript_VisitorLeagueGate::
+	specialvar VAR_RESULT, PW_VisitorLeagueClosed
+	goto_if_eq VAR_RESULT, FALSE, PW_EventScript_VisitorLeagueGateOpen
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox PW_Text_VisitorLeagueClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+PW_EventScript_VisitorLeagueGateOpen:
+	end
+
+PW_Text_VisitorLeagueClosed:
+	.string "Hold on, please!\p"
+	.string "The POKéMON LEAGUE isn't taking\n"
+	.string "challengers from other regions right\l"
+	.string "now.\p"
+	.string "There's been trouble all over UNOVA\n"
+	.string "with a group called TEAM PLASMA, and\l"
+	.string "the LEAGUE has its hands full.\p"
+	.string "Once things settle down, the road\n"
+	.string "will be open to you. Sorry!$"

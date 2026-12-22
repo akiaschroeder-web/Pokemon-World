@@ -1074,6 +1074,14 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugMultiPick(int a, int b, int c)
     ScriptContext_SetupScript(PW_Debug_EventScript_MultiTest);
 }
 
+// The harness: the visitor state ("[visitor] start S unova-visitor V chapter C")
+EMSCRIPTEN_KEEPALIVE void Web_DebugVisitor(void)
+{
+    printf("[visitor] start %d here %d unova-visitor %d chapter %u pokemon-get %d timeskip %d\n", (int)PW_GetStartRegion(),
+           (int)GetCurrentRegion(), (int)PW_IsVisitor(REGION_UNOVA), PW_VisitorUnovaChapter(),
+           FlagGet(FLAG_SYS_POKEMON_GET), FlagGet(FLAG_PW_UNOVA_TIME_SKIP));
+}
+
 // The harness: Vesper's lab battle (K10) with the player's picks a, b, c (party slots from 1)
 EMSCRIPTEN_KEEPALIVE void Web_DebugVesperPick(int a, int b, int c)
 {

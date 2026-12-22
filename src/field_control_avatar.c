@@ -755,7 +755,7 @@ static bool8 TryStartCoordEventScript(struct MapPosition *position)
 {
     const u8 *script = GetCoordEventScriptAtPosition(&gMapHeader, position->x - MAP_OFFSET, position->y - MAP_OFFSET, position->elevation);
 
-    if (script == NULL)
+    if (script == NULL || PW_VisitorScriptDormant(script))   // Pokémon World: a visitor's later scenes wait
         return FALSE;
 
     struct ScriptContext ctx;
@@ -893,6 +893,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     if (Hns_BugContestCheckTimeLimit() == TRUE) // Pokémon World: Johto's Bug-Catching Contest
         return TRUE;
     if (PW_TryHomeDelivery())   // Pokémon World: a parcel from a visitor's mom (src/pw_visitor.c)
+        return TRUE;
+    if (PW_TryVisitorWelcome())   // Pokémon World: a visitor's professor comes to meet them (src/pw_visitor.c)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)
     {

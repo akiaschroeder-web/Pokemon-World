@@ -6,6 +6,14 @@
 // Decisions: the "Region Entry Story Map" doc (Q1 visitors, Q3 early gates).
 
 #include "global.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "metatile_behavior.h"
+#include "overworld.h"
+#include "constants/event_objects.h"
+#include "constants/maps.h"
+#include "constants/map_types.h"
 #include "bw_script.h"
 #include "event_data.h"
 #include "event_scripts.h"
@@ -18,6 +26,8 @@
 #include "strings.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
+#include "unova_time_skip.h"
+#include "data/bw_visitor_chapters.h"   // tools/pokemon_world/bw/visitor_chapters.py
 
 static const u16 sVisitorFlags[] =
 {
@@ -71,6 +81,71 @@ bool32 PW_IsVisitor(enum Region region)
 {
     u16 flag = PW_GetVisitorFlag(region);
     return flag != 0 && FlagGet(flag);
+}
+
+// ---- Unova (Black): the story in order for a visitor (src/data/bw_visitor_chapters.h). The first chapter not
+// done is the one being played; the ones after it are dormant: their people aren't on the map and their
+// scene scripts don't start. -1: no chapter is held back (not a visitor, later Unova, or all done).
+static s32 BwVisitorChapter(void)
+{
+    u32 c;
+
+    if (!PW_IsVisitor(REGION_UNOVA) || UnovaTimeSkip_IsActive())
+        return -1;
+    for (c = 0; c < BW_VISITOR_CHAPTERS; c++)
+    {
+        u16 id = sBwVisitorChapterDone[c].id;
+        if (sBwVisitorChapterDone[c].value == 0 ? !FlagGet(FLAG_UNOVA_START + id)
+                                                : BwScript_VarGet(id) < sBwVisitorChapterDone[c].value)
+            return c;
+    }
+    return -1;
+}
+
+// specialvar-style: the chapter being played, or BW_VISITOR_CHAPTERS when nothing is held back
+u32 PW_VisitorUnovaChapter(void)
+{
+    s32 c = BwVisitorChapter();
+    return c < 0 ? BW_VISITOR_CHAPTERS : (u32)c;
+}
+
+// Spawning an object: a dormant chapter's person stays away (src/event_object_movement.c)
+bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template)
+{
+    u32 i;
+    s32 cur;
+    u16 flag = template->flagId;
+
+    if (flag < FLAG_UNOVA_START + 0x1F0 || flag > FLAG_UNOVA_START + 0x400)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sBwVisitorChapterFlags); i++)
+    {
+        if (FLAG_UNOVA_START + sBwVisitorChapterFlags[i][0] != flag)
+            continue;
+        cur = BwVisitorChapter();
+        return cur >= 0 && sBwVisitorChapterFlags[i][1] > cur;
+    }
+    return FALSE;
+}
+
+// A map's on-frame scene or a walk-on trigger: does it start a dormant chapter's scene?
+// (src/script.c MapHeaderCheckScriptTable, src/field_control_avatar.c TryStartCoordEventScript)
+bool32 PW_VisitorScriptDormant(const u8 *script)
+{
+    extern void Script_BwScript(struct ScriptContext *ctx);
+    u32 i, key;
+    s32 cur;
+
+    if (script == NULL || !Script_MatchesCallNative(script, Script_BwScript, FALSE))
+        return FALSE;
+    cur = BwVisitorChapter();
+    if (cur < 0)
+        return FALSE;
+    key = ((u32)(script[5] | (script[6] << 8)) << 16) | (script[7] | (script[8] << 8));
+    for (i = 0; i < ARRAY_COUNT(sBwVisitorChapterScripts); i++)
+        if (sBwVisitorChapterScripts[i][0] == key)
+            return (s32)sBwVisitorChapterScripts[i][1] > cur;
+    return FALSE;
 }
 
 // specialvar: is the player a visitor to the region they're in?
@@ -134,8 +209,9 @@ void PW_UpdateVisitor(void)
 
     if (flag == 0 || FlagGet(flag) || region == PW_GetStartRegion())
         return;
-    // Not during a new game's intro, before the first Pokémon
-    if (!FlagGet(FLAG_SYS_POKEMON_GET))
+    // Not during a new game's intro, before the first Pokémon. (Or a Pokémon in the party: a save that
+    // reached a region without FLAG_SYS_POKEMON_GET, such as a Kanto debug save, still counts.)
+    if (!FlagGet(FLAG_SYS_POKEMON_GET) && GetMonData(&gPlayerParty[0], MON_DATA_SPECIES) == SPECIES_NONE)
         return;
     FlagSet(flag);
     CountEarlyGatesAsDone(region);
@@ -208,6 +284,158 @@ void PW_AfterVisitorStarter(void)
 
 // On a step (field_control_avatar.c): things a visitor's own mom sends from home, which the region's
 // mom hands over in its opening (the doc's Q4). Johto: the Pokégear.
+// ---- The welcome: the first step a visitor takes in a region whose professor they haven't met, the
+// professor comes to meet them ("heard a Champion was coming"), and offers to take them to the lab, or
+// marks the lab's town on their map (data/scripts/pw_visitor.inc PW_EventScript_VisitorWelcome).
+#define LOCALID_PW_VISITOR_PROF 0x72
+
+struct VisitorWelcome
+{
+    u8 region;
+    u16 welcomeFlag;
+    u16 gfx;
+    u16 labMap;
+    s8 labX, labY;
+    u16 townFlag;         // the town on the map (Fly)
+    const u8 *prof;
+    const u8 *town;
+};
+
+static const struct VisitorWelcome sWelcomes[] =
+{
+    {REGION_UNOVA, FLAG_PW_VISITOR_WELCOME_UNOVA, OBJ_EVENT_GFX_UNOVA_OBJ105, MAP_UNOVA_NUVEMA_TOWN_JUNIPERS_LAB, 4, 10,
+     FLAG_UNOVA_VISITED_NUVEMA_TOWN, COMPOUND_STRING("PROF. JUNIPER"), COMPOUND_STRING("NUVEMA TOWN")},
+};
+
+static EWRAM_DATA s16 sProfFromX = 0;
+static EWRAM_DATA s16 sProfFromY = 0;
+
+static const struct VisitorWelcome *WelcomeHere(void)
+{
+    u32 i;
+    enum Region region = GetCurrentRegion();
+
+    for (i = 0; i < ARRAY_COUNT(sWelcomes); i++)
+        if (sWelcomes[i].region == region)
+            return &sWelcomes[i];
+    return NULL;
+}
+
+static bool32 WelcomePending(const struct VisitorWelcome *w)
+{
+    if (w == NULL || !PW_IsVisitor(w->region) || FlagGet(w->welcomeFlag) || FlagGet(sVisitorStarterFlags[w->region]))
+        return FALSE;
+    if (w->region == REGION_UNOVA && UnovaTimeSkip_IsActive())
+        return FALSE;       // later Unova has its own arrival (Black 2's)
+    return TRUE;
+}
+
+// on a step (src/field_control_avatar.c)
+bool8 PW_TryVisitorWelcome(void)
+{
+    const struct VisitorWelcome *w = WelcomeHere();
+
+    if (!WelcomePending(w))
+        return FALSE;
+    if (gMapHeader.regionMapSectionId == Overworld_GetMapHeaderByGroupAndId(w->labMap >> 8, w->labMap & 0xFF)->regionMapSectionId)
+    {
+        FlagSet(w->welcomeFlag);   // already in the professor's town: the lab is right here
+        return FALSE;
+    }
+    if (gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        return FALSE;       // outdoors only: they come walking up
+    StringCopy(gStringVar1, w->town);
+    StringCopy(gStringVar2, sRegionNames[PW_GetStartRegion() < ARRAY_COUNT(sRegionNames) && sRegionNames[PW_GetStartRegion()] ? PW_GetStartRegion() : REGION_KANTO]);
+    StringCopy(gStringVar3, w->prof);
+    ScriptContext_SetupScript(PW_EventScript_VisitorWelcome);
+    return TRUE;
+}
+
+static bool32 ProfCanStand(s16 x, s16 y, u8 elevation)
+{
+    u8 e = MapGridGetElevationAt(x, y);
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (MapGridGetCollisionAt(x, y))
+        return FALSE;
+    if (e != elevation && e != 0 && e != 15)
+        return FALSE;
+    if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior) || MetatileBehavior_IsJumpSouth(behavior)
+     || MetatileBehavior_IsJumpNorth(behavior) || MetatileBehavior_IsJumpEast(behavior)
+     || MetatileBehavior_IsJumpWest(behavior))
+        return FALSE;
+    return GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
+}
+
+// specialvar: the professor appears at the farthest clear tile (up to 8) in a straight line from the player,
+// to walk up to them; FALSE if there's none (they only talk)
+bool8 PW_VisitorWelcomeSpawn(void)
+{
+    static const s8 dirs[4][2] = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
+    const struct VisitorWelcome *w = WelcomeHere();
+    s16 px, py, bestX = 0, bestY = 0;
+    u32 d, i, best = 0;
+    u8 elevation = gObjectEvents[gPlayerAvatar.objectEventId].currentElevation;
+
+    if (w == NULL)
+        return FALSE;
+    PlayerGetDestCoords(&px, &py);
+    for (i = 0; i < 4; i++)
+    {
+        for (d = 1; d <= 8; d++)
+            if (!ProfCanStand(px + dirs[i][0] * d, py + dirs[i][1] * d, elevation))
+                break;
+        d--;
+        if (d >= 2 && d > best)
+        {
+            best = d;
+            bestX = px + dirs[i][0] * d;
+            bestY = py + dirs[i][1] * d;
+        }
+    }
+    if (best == 0)
+        return FALSE;
+    sProfFromX = bestX - MAP_OFFSET;
+    sProfFromY = bestY - MAP_OFFSET;
+    SpawnSpecialObjectEventParameterized(w->gfx, MOVEMENT_TYPE_FACE_DOWN, LOCALID_PW_VISITOR_PROF, bestX, bestY, elevation);
+    return TRUE;
+}
+
+// special: VAR_0x8008/0x8009 = where the professor came from, to walk back
+void PW_VisitorWelcomeProfSpot(void)
+{
+    gSpecialVar_0x8008 = sProfFromX;
+    gSpecialVar_0x8009 = sProfFromY;
+}
+
+// special: the welcome is over; YES (VAR_RESULT) sets the warp to the lab, NO marks the town on the map
+void PW_VisitorWelcomeDone(void)
+{
+    const struct VisitorWelcome *w = WelcomeHere();
+
+    if (w == NULL)
+        return;
+    FlagSet(w->welcomeFlag);
+    FlagSet(w->townFlag);
+    if (gSpecialVar_Result == 1)   // YES
+        SetWarpDestination(w->labMap >> 8, w->labMap & 0xFF, WARP_ID_NONE, w->labX, w->labY);
+}
+
+// specialvar (the gate to Route 10, data/scripts/pw_visitor.inc): a visitor's League waits until they've
+// seen Unova's story through (the owner: gyms in any order, but an excuse to keep them out of the League)
+bool8 PW_VisitorLeagueClosed(void)
+{
+    s32 chapter = BwVisitorChapter();
+    return chapter >= 0 && chapter < BW_VISITOR_CHAPTERS;
+}
+
+// specialvar (the lab): did the professor already meet the player on arrival?
+bool8 PW_VisitorWasWelcomed(void)
+{
+    const struct VisitorWelcome *w = WelcomeHere();
+    return w != NULL && FlagGet(w->welcomeFlag);
+}
+
 bool8 PW_TryHomeDelivery(void)
 {
     if (GetCurrentRegion() == REGION_JOHTO && PW_IsVisitor(REGION_JOHTO) && !FlagGet(FLAG_HNS_RECEIVED_POKENAV))

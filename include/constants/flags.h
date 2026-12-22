@@ -1778,6 +1778,13 @@
 #define FLAG_UNOVA_VISITED_VIRBANK_CITY                   (PW_FLAGS_START + 0xF4)
 #define FLAG_UNOVA_VISITED_LENTIMAS_TOWN                  (PW_FLAGS_START + 0xF5)
 #define FLAG_UNOVA_VISITED_HUMILAU_CITY                   (PW_FLAGS_START + 0xF6)
+// A visitor's welcome: the region's professor met them as they arrived (src/pw_visitor.c PW_TryVisitorWelcome)
+#define FLAG_PW_VISITOR_WELCOME_KANTO                     (PW_FLAGS_START + 0xF7)
+#define FLAG_PW_VISITOR_WELCOME_JOHTO                     (PW_FLAGS_START + 0xF8)
+#define FLAG_PW_VISITOR_WELCOME_HOENN                     (PW_FLAGS_START + 0xF9)
+#define FLAG_PW_VISITOR_WELCOME_SINNOH                    (PW_FLAGS_START + 0xFA)
+#define FLAG_PW_VISITOR_WELCOME_UNOVA                     (PW_FLAGS_START + 0xFB)
+#define FLAG_PW_VISITOR_WELCOME_GALAR                     (PW_FLAGS_START + 0xFC)
 #define PW_FLAGS_END                                (PW_FLAGS_START + 0xFF)
 
 #define FLAGS_COUNT (PW_FLAGS_END + 1)

@@ -3562,7 +3562,8 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 
             if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId)
              && !PW_KalosHyperHides(template)   // Pokémon World: Hyperspace Johto's empty streets (src/pw_kalos.c)
-             && !UnovaTimeSkip_HidesObject(template))   // Pokémon World: later Unova's road before its opening
+             && !UnovaTimeSkip_HidesObject(template)   // Pokémon World: later Unova's road before its opening
+             && !PW_VisitorHidesObject(template))      // Pokémon World: a visitor's story scenes not reached yet
             {
                 if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
                     SpawnLightSprite(npcX, npcY, cameraX, cameraY, template->trainerRange_berryTreeId); // light sprite instead

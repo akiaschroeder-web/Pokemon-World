@@ -5910,6 +5910,19 @@ void BwScript_SkipUnovaOpening(void)
     for (i = 0; i < ARRAY_COUNT(sVars); i++)
         if (BwVarGet(sVars[i][0]) < sVars[i][1])
             BwVarSet(sVars[i][0], sVars[i][1]);
+    // and Juniper's tour of Accumula's Pokémon Center (scripts 397:8, 398:1, 398:7): she's back in her lab,
+    // and Team Plasma gathers for its speech as the visitor next steps into Accumula (397:13, 397:14)
+    if (BwVarGet(0x407A) == 0)
+    {
+        static const u16 sTourSet[] = {0x1FF, 0x208, 0x209, 0x27E};
+        static const u16 sTourClear[] = {0x1F9, 0x20A, 0x20B, 0x20C, 0x20D, 0x210, 0x27D, 0x2A3};
+        for (i = 0; i < ARRAY_COUNT(sTourSet); i++)
+            FlagSet(FLAG_UNOVA_START + sTourSet[i]);
+        for (i = 0; i < ARRAY_COUNT(sTourClear); i++)
+            FlagClear(FLAG_UNOVA_START + sTourClear[i]);
+        BwVarSet(0x407A, 1);
+        BwVarSet(0x407B, 3);
+    }
 }
 
 // ---- piece "Black's rail system": what src/bw_rail.c needs from the interpreter ----------------

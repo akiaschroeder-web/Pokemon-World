@@ -830,6 +830,12 @@ gSpecials::
 	@ Pokémon World: the Alola story (src/pw_alola.c)
 	def_special PW_AlolaBufferStrings
 	def_special PW_AlolaHasCallDevice
+	def_special PW_VisitorWelcomeSpawn
+	def_special PW_VisitorWelcomeProfSpot
+	def_special PW_VisitorWelcomeDone
+	def_special PW_VisitorWasWelcomed
+	def_special PW_VisitorLeagueClosed
+	def_special DoWarp, waitstate=1
 	def_special PW_AlolaSpawnCallLillie
 	def_special PW_AlolaCallLillieSpot
 	def_special PW_AlolaPartnerOnlyParty

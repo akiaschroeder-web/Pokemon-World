@@ -74,6 +74,11 @@ bool8 PW_IsAnyGameClear(void);   // specialvar too: any region's Hall of Fame (t
 u16 PW_GetVisitorFlag(enum Region region);   // FLAG_PW_VISITOR_*, 0 for regions without a story
 bool32 PW_IsVisitor(enum Region region);
 bool8 PW_IsVisitorHere(void);                // specialvar: a visitor to the region the player is in
+struct ObjectEventTemplate;
+bool32 PW_VisitorHidesObject(const struct ObjectEventTemplate *template);   // a visitor's Unova scenes not reached yet
+bool32 PW_VisitorScriptDormant(const u8 *script);
+u32 PW_VisitorUnovaChapter(void);
+bool8 PW_TryVisitorWelcome(void);           // a visitor's first steps: the professor comes to meet them
 struct Pokemon;
 struct Trainer;
 void PW_DeltaUpdateObjects(void);
