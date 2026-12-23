@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var PW3D = window.PW3D = {};
-  var gl, canvas, prog, spriteProg, spriteTex, quadBuf;
+  var gl, canvas, prog, spriteProg, quadBuf;
   var zones = null;      // unova/zones.json: per zone {matrix, camera, name}
   var scene = { zone: 0, matrix: -1, season: 0, cells: null, width: 0, height: 0 };
   var chunks = {};       // file name -> {state: 'loading' | 'ready', groups, vbuf, ibuf, info}
@@ -41,16 +41,17 @@
   var FSL = FS.replace('uniform float uAlphaTest;', 'uniform float uAlphaTest; uniform vec3 uLight;')
     .replace('vec4(t.rgb * vCol.rgb,', 'vec4(min(t.rgb * vCol.rgb * uLight, 1.0),');
   var SVS = [
-    'attribute vec2 aCorner; uniform mat4 uMVP; uniform vec3 uPos; uniform vec3 uRight; uniform vec3 uUp;',
-    'uniform vec2 uSize; uniform vec3 uEye; uniform vec3 uStand; varying vec2 vUV;',
-    'void main() { vec3 p = uPos + uRight * (aCorner.x - 0.5) * uSize.x + uUp * (1.0 - aCorner.y) * uSize.y;',
+    'attribute vec4 aAt; attribute vec4 aBox; uniform mat4 uMVP; uniform vec3 uRight; uniform vec3 uUp;',
+    'uniform vec3 uEye; uniform vec3 uStand; varying vec2 vUV;',
+    // aAt: the feet, and unused; aBox: how far right and up of them this corner is, and its place in the picture
+    'void main() { vec3 uPos = aAt.xyz; vec3 p = uPos + uRight * aBox.x + uUp * aBox.y;',
     // depth-tested as if all of it stood at its feet: leaning back, its top reaches into the square
     // north of it, where a building's front hid the head (BW's sprites face the camera instead)
     '  vec4 c = uMVP * vec4(p, 1.0); vec4 f = uMVP * vec4(uPos, 1.0);',
     // Sinnoh's Battle Frontier: as if it stood upright at its feet (uStand: which way is north), so a wall right
     // behind somebody, higher than the ground they're on, doesn't cut through them
     '  if (uStand != vec3(0.0)) { vec3 d = p - uEye; f = uMVP * vec4(uEye + d * (dot(uPos - uEye, uStand) / dot(d, uStand)), 1.0); }',
-    '  gl_Position = vec4(c.xy, (f.z / f.w - 0.0004) * c.w, c.w); vUV = aCorner; }'].join('\n');
+    '  gl_Position = vec4(c.xy, (f.z / f.w - 0.0004) * c.w, c.w); vUV = aBox.zw; }'].join('\n');
   var FADE_VS = 'attribute vec2 aCorner; void main() { gl_Position = vec4(aCorner * 2.0 - 1.0, 0.0, 1.0); }';
   var FADE_FS = 'precision mediump float; uniform vec4 uColor; void main() { gl_FragColor = uColor; }';
   var fadeProg;
@@ -85,7 +86,6 @@
     quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-    spriteTex = gl.createTexture();
     uintIndices = gl.getExtension('OES_element_index_uint');
     fetch(PW3D.base + 'zones.json').then(function (r) { return r.json(); }).then(function (z) { zones = z; });
     return true;
@@ -322,7 +322,7 @@
 
   // The 3D picture's size: the screen's own pixels, up to MAX_PIXELS of them (a phone's or a 4K screen's full size
   // costs a lot for pictures this coarse), and fewer while the computer can't keep up with the game's 60 frames.
-  var MAX_PIXELS = 1280 * 854, detail = 1, lastDraw = 0, slow = 0, timed = 0;
+  var MAX_PIXELS = 1280 * 854, detail = 1, lastDraw = 0, slow = 0, timed = 0, good = 0, holdOff = 5, raised = false;
   function fitCanvas() {
     var now = performance.now(), dt = now - lastDraw;
     lastDraw = now;
@@ -330,7 +330,11 @@
       timed++;
       if (dt > 21) slow++;
       if (timed >= 120) {
-        if (slow > 40 && detail > 0.5) detail = Math.max(0.5, detail * 0.8);
+        if (slow > 40) {
+          if (raised) holdOff = Math.min(60, holdOff * 2);      // sharper was too much: longer until the next try
+          detail = Math.max(0.5, detail * 0.8); good = 0; raised = false;
+        } else if (slow > 4) good = 0;
+        else if (detail < 1 && ++good >= holdOff) { detail = Math.min(1, detail / 0.8); good = 0; raised = true; }   // keeping up again
         timed = slow = 0;
       }
     }
@@ -448,28 +452,80 @@
     gl.uniform3fv(uloc(spriteProg, 'uUp'), up);
     gl.uniform3fv(uloc(spriteProg, 'uEye'), eye);
     gl.uniform3fv(uloc(spriteProg, 'uStand'), PW3D.game === 3 && !flat ? away : [0, 0, 0]);
-    var uPos = uloc(spriteProg, 'uPos'), uSize = uloc(spriteProg, 'uSize');
-    var aCorner = aloc(spriteProg, 'aCorner');
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.enableVertexAttribArray(aCorner); gl.vertexAttribPointer(aCorner, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, spriteTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    // the 3D map hides them where it's in front; among themselves they keep the GBA's order
-    // (OAM slot: lower is in front), so draw the highest slot first and don't write depth
+    // Everyone's picture goes into one texture, sent only when a picture or its place changed, and all are drawn
+    // at once: a texture upload and a draw each, every frame, is what made crowds slow on weak graphics chips.
+    // The 3D map hides them where it's in front; among themselves they keep the GBA's order (OAM slot: lower is
+    // in front), so the highest slot comes first and none writes depth.
+    var list = sprites.slice().sort(function (a, b) { return b.order - a.order; });
+    var n = packSprites(list), v = spriteVerts, o = 0;
+    if (!n) return;
+    for (var i = 0; i < n; i++) {
+      var s = list[i], x = s.x, y = s.y, z = s.z, lift = PW3D.game === 3 && !flat ? slopeLift(s.x, s.z) : 0;
+      if (lift) { var d = norm(sub(eye, [x, y, z])); x += d[0] * lift; y += d[1] * lift; z += d[2] * lift; }
+      var hw = s.w * (s.scale || 1) / 2, h = s.h * (s.scale || 1);
+      var u0 = atlasAt[2 * i] / ATLAS_W, v0 = atlasAt[2 * i + 1] / ATLAS_H, u1 = u0 + s.w / ATLAS_W, v1 = v0 + s.h / ATLAS_H;
+      for (var k = 0; k < 6; k++) {
+        var right1 = k === 1 || k === 3 || k === 4, low = k === 2 || k === 4 || k === 5;   // two triangles
+        v[o++] = x; v[o++] = y; v[o++] = z; v[o++] = 1;
+        v[o++] = right1 ? hw : -hw; v[o++] = low ? 0 : h; v[o++] = right1 ? u1 : u0; v[o++] = low ? v1 : v0;
+      }
+    }
+    var aAt = aloc(spriteProg, 'aAt'), aBox = aloc(spriteProg, 'aBox');
+    if (!spriteBuf) spriteBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, spriteBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, v.subarray(0, o), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aAt); gl.vertexAttribPointer(aAt, 4, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(aBox); gl.vertexAttribPointer(aBox, 4, gl.FLOAT, false, 32, 16);
     gl.depthMask(false);
-    sprites.slice().sort(function (a, b) { return b.order - a.order; }).forEach(function (s) {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, s.w, s.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, s.image);
-      var p = [s.x, s.y, s.z], lift = PW3D.game === 3 && !flat ? slopeLift(s.x, s.z) : 0;
-      if (lift) { var d = norm(sub(eye, p)); p = [p[0] + d[0] * lift, p[1] + d[1] * lift, p[2] + d[2] * lift]; }
-      gl.uniform3fv(uPos, p);
-      gl.uniform2fv(uSize, [s.w * (s.scale || 1), s.h * (s.scale || 1)]);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    });
-    gl.disableVertexAttribArray(aCorner);
+    gl.drawArrays(gl.TRIANGLES, 0, 6 * n);
+    gl.disableVertexAttribArray(aAt); gl.disableVertexAttribArray(aBox);
     gl.depthMask(true);
+  }
+
+  // The people's pictures side by side in one texture, a clear pixel between them (64 of up to 64x64 fit).
+  // Two textures take turns, so the graphics card never waits for the one it's still drawing from.
+  var ATLAS_W = 512, ATLAS_H = 1024, MAX_ATLAS = 128;
+  var spriteVerts = new Float32Array(MAX_ATLAS * 48), spriteBuf = null;
+  var atlasAt = new Uint16Array(MAX_ATLAS * 2), atlasTex = null, atlasTurn = 0, atlasKey = '';
+  var atlas = new Uint8Array(ATLAS_W * ATLAS_H * 4), atlas32 = new Uint32Array(atlas.buffer), atlasTall = 0;
+  function packSprites(list) {
+    var x = 0, y = 0, row = 0, n = 0, key = '', i, r, c;
+    for (i = 0; i < list.length && n < MAX_ATLAS; i++) {
+      var s = list[i];
+      if (x + s.w > ATLAS_W) { x = 0; y += row + 1; row = 0; }
+      if (y + s.h > ATLAS_H) break;
+      atlasAt[2 * n] = x; atlasAt[2 * n + 1] = y;
+      key += s.w + 'x' + s.h + ',';
+      x += s.w + 1; row = Math.max(row, s.h); n++;
+    }
+    var tall = y + row, changed = key !== atlasKey;
+    if (changed) { atlas32.fill(0, 0, ATLAS_W * Math.max(tall, atlasTall)); atlasKey = key; atlasTall = tall; }
+    for (i = 0; i < n; i++) {
+      var im = list[i].image, w = list[i].w, h = list[i].h, from = new Uint32Array(im.buffer, im.byteOffset, w * h), at = atlasAt[2 * i + 1] * ATLAS_W + atlasAt[2 * i];
+      for (r = 0; r < h; r++) for (c = 0; c < w; c++) {
+        var q = from[r * w + c], to = at + r * ATLAS_W + c;
+        if (atlas32[to] !== q) { atlas32[to] = q; changed = true; }
+      }
+    }
+    if (!atlasTex) {
+      atlasTex = [0, 1].map(function () {
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, ATLAS_W, ATLAS_H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return t;
+      });
+      changed = true;
+    }
+    if (changed && tall) {
+      atlasTurn ^= 1;
+      gl.bindTexture(gl.TEXTURE_2D, atlasTex[atlasTurn]);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS_W, tall, gl.RGBA, gl.UNSIGNED_BYTE, atlas.subarray(0, ATLAS_W * tall * 4));
+    } else gl.bindTexture(gl.TEXTURE_2D, atlasTex[atlasTurn]);
+    return n;
   }
 
   // Height of the ground at world (x, z): the converter samples the map model at each tile's centre.

@@ -191,6 +191,7 @@ sprite chosen at setup.
   the game waits on it (scene block words 20-22). Ids by where BW calls them: cruise ship, Ferris wheel
   (by season), harbour boats, N's castle rising, Reshiram awakening and meeting N, Zekrom at
   Dragonspiral, Driftveil Drawbridge. Not converted: material colour animations (BMA), lighting.
+- 3D maps: `drawSprites` (unova3d.js) packs everyone's pictures into one texture (`packSprites`), uploads it only when something changed, and draws them in one call. Never go back to an upload per sprite: it is what weak graphics chips choke on. `fitCanvas` lowers the 3D picture's size when frames are late and raises it again after `holdOff` good spells (2 s each).
 - **Trainer eye music:** a Unova trainer's `encounterMusic` is the index of BW's eye theme (from BW's class
   table), played by `GetUnovaTrainerEyeMusic`.
 - **Not yet:** building/door and map texture animations, the
