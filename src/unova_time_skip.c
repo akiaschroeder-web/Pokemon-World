@@ -2,6 +2,7 @@
 #include <emscripten.h>   // before global.h (as src/bw_rail.c)
 #endif
 #include "global.h"
+#include "bw_script.h"
 #include "event_data.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
@@ -247,6 +248,12 @@ EMSCRIPTEN_KEEPALIVE void Web_DebugBwStart(int packed)
     sScript[n++] = SCR_OP_END;
     LockPlayerFieldControls();
     ScriptContext_SetupScript(sScript);
+}
+
+// logs every line and walk of one of a scene's people: there, invisible or missing
+EMSCRIPTEN_KEEPALIVE void Web_DebugBwCheckActors(int on)
+{
+    BwScript_DebugCheckActors(on);
 }
 
 EMSCRIPTEN_KEEPALIVE void Web_DebugUnovaSkip(int on)

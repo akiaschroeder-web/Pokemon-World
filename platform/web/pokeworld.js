@@ -155,6 +155,18 @@ var Module = typeof Module !== 'undefined' ? Module : {};
                      image: HEAPU8.subarray(px + 4 * off, px + 4 * (off + w * h)) });
     }
     var tx = camX + 120, tz = camY + 80 + 16;      // the player: centre of the screen
+    // a battle's entrance (src/pw_unova_entrance.c): word 36 which one (0 none), 37 its frame, 38 the portraits;
+    // word 39 back: 1 loaded and the picture taken, 2 over, 3 it can't be shown
+    var en = null;
+    if (u[p + 36]) {
+      var ew = u[p + 36];
+      en = { kind: ew & 0xFF, id: ew >> 8 & 0xFF, white: ew >> 16 & 1, face: u[p + 38] & 0xFF, hero: u[p + 38] >> 8 & 0xFF };
+      if (u[p + 39] === 1 || u[p + 39] === 2) {
+        stack3D.classList.add('demo');
+        if (PW3D.drawEntrance(en, u[p + 37])) u[p + 39] = 2;
+        return;
+      }
+    }
     // BW's 3D cutscenes (Call3DDemo): words 20-22; the page draws them instead of the map, without
     // the GBA picture, and tells the game (word 22) once the cutscene's files have loaded
     if (u[p + 20]) {
@@ -189,15 +201,25 @@ var Module = typeof Module !== 'undefined' ? Module : {};
       PW3D.gimmicks = { set: u[gp], objs: objs };
       // the pictures drawn onto them (src/platform/web3d.c's Web3D_GimmickTexture): version, count, then per
       // picture its file's name (32 bytes), width, height, the address of its RGBA
-      var tp = Module._Web_GetGimmickTextures ? Module._Web_GetGimmickTextures() >> 2 : 0, tl = [];
-      for (var t = 0; tp && t < u[tp + 1]; t++) {
-        var tq = tp + 2 + 11 * t, nm = '';
-        for (var b = tq << 2; HEAPU8[b]; b++) nm += String.fromCharCode(HEAPU8[b]);
-        tl.push({ name: nm, w: u[tq + 8], h: u[tq + 9], data: HEAPU8.subarray(u[tq + 10], u[tq + 10] + 4 * u[tq + 8] * u[tq + 9]) });
-      }
-      if (tp) PW3D.setTextures(u[tp], tl);
+      gameTextures();
     }
     PW3D.draw([tx, PW3D.groundHeight(tx, tz), tz], sprites, u[p + 3], u[p + 4], cam3);
+    if (PW3D.warmEntrances && PW3D.game !== 3) PW3D.warmEntrances();
+    if (en && !u[p + 39]) {
+      gameTextures();
+      var st = PW3D.entranceState(en);
+      if (st === 'ready') { PW3D.takeShot(canvas); u[p + 39] = 1; }
+      else if (st === 'failed') u[p + 39] = 3;
+    }
+  }
+  function gameTextures() {
+    var u = HEAPU32, tp = Module._Web_GetGimmickTextures ? Module._Web_GetGimmickTextures() >> 2 : 0, tl = [];
+    for (var t = 0; tp && t < u[tp + 1]; t++) {
+      var tq = tp + 2 + 11 * t, nm = '';
+      for (var b = tq << 2; HEAPU8[b]; b++) nm += String.fromCharCode(HEAPU8[b]);
+      tl.push({ name: nm, w: u[tq + 8], h: u[tq + 9], data: HEAPU8.subarray(u[tq + 10], u[tq + 10] + 4 * u[tq + 8] * u[tq + 9]) });
+    }
+    if (tp) PW3D.setTextures(u[tp], tl);
   }
 
   // Testing aids (tools/web/drive.js): hold keys for an exact number of frames, and

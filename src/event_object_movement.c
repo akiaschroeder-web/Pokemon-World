@@ -3602,7 +3602,7 @@ void RemoveObjectEventsOutsideView(void)
                 continue;
             // Pokémon World: an actor one of Black's scripts added has no template to come back from
             // (Black's field never drops its actors): kept while off screen
-            if (BwScript_IsDynActor(objectEvent->localId) || PW_WorldsKeepsActors())   // (or far off in the stadium)
+            if (BwScript_IsDynActor(objectEvent->localId) || BwScript_InScene() || PW_WorldsKeepsActors())   // (or far off in the stadium)
                 continue;
 
             RemoveObjectEventIfOutsideView(objectEvent);

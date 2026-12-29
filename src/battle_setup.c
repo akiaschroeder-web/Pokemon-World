@@ -10,6 +10,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "pw_unova_entrance.h"
 #include "shadow_pokemon.h"
 #include "pw_miror_b.h"
 #include "pw_worlds.h"
@@ -301,6 +302,8 @@ static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
 
+    if (PwUnovaEntrance_Pick())     // Pokémon World: on Unova's maps, Black's and Black 2's
+        transition = B_TRANSITION_UNOVA;
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
 }
@@ -336,6 +339,8 @@ static void CreateBattleStartTask_Debug(u8 transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart_Debug, 1);
 
+    if (PwUnovaEntrance_Pick())     // Pokémon World: on Unova's maps, Black's and Black 2's
+        transition = B_TRANSITION_UNOVA;
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
 }

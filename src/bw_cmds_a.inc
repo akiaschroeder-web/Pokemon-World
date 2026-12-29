@@ -651,7 +651,7 @@ static bool32 BwStartFieldScript(struct ScriptContext *ctx, u16 scrid)
     const struct BwZoneMap *m = CurrentZoneMap();
     if (!m || m->zone >= BW_COUNT(Zones))
         return FALSE;
-    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    BwVmClear();
     sVm.zone = m->zone;
     BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
     SpawnCompanionsHere();

@@ -102,6 +102,9 @@ static struct
     u32 battleFlags;   // + 2: outdoor (lit by the field's time-of-day light)
     u32 battleFrame;
     u32 battleZone;    // the zone (the light the page picks: zone, season, hour, weather)
+    // a battle's entrance (src/pw_unova_entrance.c): which (0 none), its frame, the portraits; and, set by the
+    // page: 1 loaded and running, 2 over, 3 it can't be shown
+    u32 entrance, entranceFrame, entrancePics, entranceState;
 } sScene;
 
 static struct Web3DSprite sSceneSprites[MAX_3D_SPRITES];
@@ -1383,13 +1386,20 @@ bool32 Web3D_InBattle(void)
     return sScene.zone == 0 && sScene.battleBg != 0;
 }
 
+// a battle's entrance was picked: the map stays on screen while it plays (the field's own transitions
+// run without it: CB2_OverworldBasic)
+static bool8 sEntranceHold;
+
 void Web3D_EndFrame(void)
 {
     u32 i, n = 0, used = 0;
     const struct OamData *oams = (const struct OamData *)OAM;
 
     bool32 loading = sLoadWait && gMain.callback2 != CB2_Overworld;
-    const UnovaZoneEntry *zp = (gMain.callback2 == CB2_Overworld || loading) ? CurrentZone() : NULL;
+    const UnovaZoneEntry *zp;
+    if (sEntranceHold && gMain.callback2 != CB2_Overworld && gMain.callback2 != CB2_OverworldBasic)
+        sEntranceHold = FALSE, sScene.entrance = 0;
+    zp = (gMain.callback2 == CB2_Overworld || loading || sEntranceHold) ? CurrentZone() : NULL;
     sScene.zone = zp ? ZONE_ID(zp) : 0;
     if (zp)
     {
@@ -1563,6 +1573,35 @@ void Web3D_PlayDemo(u32 id)
     sScene.demoReady = 0;
 }
 
+bool32 Web3D_CanPlayEntrance(void)
+{
+    if (sScene.zone == 0 || CurrentZone() == NULL || sZoneGame == 3)
+        return FALSE;
+    sEntranceHold = TRUE;
+    return TRUE;
+}
+
+void Web3D_PlayEntrance(u32 which, u32 pics)
+{
+    sScene.entrance = which;
+    sScene.entrancePics = pics;
+    sScene.entranceFrame = 0;
+    sScene.entranceState = 0;
+}
+
+u32 Web3D_StepEntrance(u32 frame)
+{
+    sScene.entranceFrame = frame;
+    return sScene.entranceState;
+}
+
+// the page keeps its last picture (all white or black) until the map is gone (Web3D_EndFrame)
+void Web3D_EndEntrance(bool32 hold)
+{
+    if (!hold)
+        sScene.entrance = 0, sEntranceHold = FALSE;
+}
+
 // one game frame of the cutscene (60 per second; BW's demos run at 30): FALSE once it's over
 bool32 Web3D_StepDemo(u32 frames, u32 *waited)
 {
@@ -1607,13 +1646,13 @@ EMSCRIPTEN_KEEPALIVE const void *Web_GetGimmicks(void)
 
 // Pictures the game draws onto a gimmick's model in place of one of its textures (the World Tournament
 // stadium's screen shows the entrants' faces and names, src/pw_worlds.c): 4bpp tiles in, RGBA out
-#define GIMMICK_TEXTURES 8
+#define GIMMICK_TEXTURES 12
 static struct
 {
     u32 version, count;
     struct { char name[32]; u32 w, h; const u32 *rgba; } t[GIMMICK_TEXTURES];
 } sGimmickTex;
-static u32 sGimmickPixels[GIMMICK_TEXTURES][128 * 32];
+static u32 sGimmickPixels[GIMMICK_TEXTURES][128 * 128];
 
 // name: the texture file's without .png; clear: colour 0 is see-through
 void Web3D_GimmickTexture(const char *name, u32 w, u32 h, const u8 *tiles, const u16 *palette, bool32 clear)

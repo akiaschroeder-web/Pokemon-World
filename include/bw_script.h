@@ -52,6 +52,8 @@ s32 BwScript_TrainerEye(void);                     // Black's trainer sight; -1:
 bool32 BwScript_IsB2(void);                        // is the map we're on one of Black 2's?
 void BwScript_B2Step(void);                         // a step in Unova: later Unova's Hidden Grottoes refill
 const u8 *BwScript_ActorTalkScript(u8 localId);    // event_object_movement.c: an actor Black 2 made talkable
+bool32 BwScript_InScene(void);                     // event_object_movement.c: nobody is dropped off screen
+void BwScript_DebugCheckActors(bool32 on);
 bool32 BwScript_IsDynActor(u8 localId);            // event_object_movement.c: kept off screen
 bool32 BwScript_RuinsStep(void);                   // a step in Unova: the Abyssal Ruins' step scripts; TRUE: one started
 bool32 BwScript_PlayerLiftY(s32 *dy);              // PlayerMoveToYAsync / the dive: the player's height offset now (fx32; not drawn yet)
@@ -108,5 +110,7 @@ void B2Star_DebutDue(struct ScriptContext *ctx);
 
 u16 B2Pwt_Song(void);               // the World Tournament's battle theme against this opponent (0: not in one)
 bool32 BwWild_WasPhenomenon(void);  // the wild battle came from shaking grass, a dust cloud...
+
+void BwPlayEngineSE(u16 id);    // one of Black's sound effects, by its number
 
 #endif // GUARD_BW_SCRIPT_H

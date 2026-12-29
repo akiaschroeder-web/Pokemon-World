@@ -696,7 +696,8 @@
           });
           // the files keep 1/128ths of a texture; Black moves the coordinates by -u, v (arm9 0x0206aea4 in Black 2)
           gl.uniform2f(uUVOff, -uo / 128, vo / 128); gl.uniform2f(uUVRot, Math.cos(turn), Math.sin(turn));
-          var tex = ti !== 0xFFFF && m.tex[ti] ? gameTexture(m.tex[ti]) || texture(m.tex[ti], grp.ws, grp.wt) : null;
+          var over = it.over && ti !== 0xFFFF && m.tex[ti] ? overTexture(it.over, m.tex[ti]) : null;   // a battle entrance's pictures
+          var tex = over ? over : ti !== 0xFFFF && m.tex[ti] ? gameTexture(m.tex[ti]) || texture(m.tex[ti], grp.ws, grp.wt) : null;
           if (tex && !(tex instanceof WebGLTexture)) return;     // still loading
           gl.uniform1f(uTextured, tex ? 1 : 0);
           if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); }
@@ -704,7 +705,7 @@
           // Black's lit battle models (bw/battlebg.py): colours baked at half scale, times twice the light
           var lc = it.light || [1, 1, 1];
           gl.uniform3fv(uLight, info.lit && info.lit[gi] ? [2 * lc[0], 2 * lc[1], 2 * lc[2]] : [1, 1, 1]);
-          gl.uniform1f(uAlphaTest, (grp.flags & 1) ? 0.5 * alpha / 31 : 0.0);
+          gl.uniform1f(uAlphaTest, over || (grp.flags & 1) ? 0.5 * alpha / 31 : 0.0);
           if (grp.cull === 0) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(grp.cull === 1 ? gl.BACK : grp.cull === 2 ? gl.FRONT : gl.FRONT_AND_BACK); }
           if (translucent) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
           else { gl.disable(gl.BLEND); gl.depthMask(true); }
@@ -921,6 +922,253 @@
     });
     drawModels(list);
   }
+
+  // --- Black's battle entrances ("enceff": tools/pokemon_world/bw/enceff.py; the game picks one and counts its
+  // frames, src/pw_unova_entrance.c). As one starts, the shown picture - the 3D map and the game's own over
+  // it - is taken; the screen flashes white twice, then that picture folds, tears, ripples or breaks up, or a
+  // cut-in runs over it, and it all fades to white or black. Black's field runs at 30 frames a second, its fades at 60
+  // e: {kind (1 sheet, 2 tiles, 3 ripple, 4 cut-in), id, white (fades to white), face, hero, up, down (pictures)}
+  var SHEETS = ['yasei1', 'yasei2', 'trnor', 'trmizu', 'symbol', 'zoroark'];
+  var FLASH = 64, FADE = 48;
+  var entr = {}, shot = null, shotCanvas = null, flatProg = null, flatBuf = null, run = null;
+  function overTexture(over, url) {
+    for (var k in over) if (url.slice(-k.length - 5) === '_' + k + '.png' || url.indexOf('_' + k + '_') > 0) return over[k];
+    return null;
+  }
+  function loadEntrances() {
+    var base = PW3D.base + 'enceff/', l = entr[base];
+    if (l) return l;
+    l = entr[base] = { state: 'loading', base: base, models: {} };
+    fetch(base + 'enceff.json').then(function (r) { return r.json(); }).then(function (j) { l.info = j; l.state = 'ready'; })
+      .catch(function (e) { l.state = 'failed'; console.log('[entrance] ' + e); });
+    return l;
+  }
+  function entranceModel(l, info) {
+    var m = l.models[info.anims.length ? info.mesh + info.anims[0].frames : info.mesh];
+    if (m) return m;
+    m = l.models[info.anims.length ? info.mesh + info.anims[0].frames : info.mesh] = { state: 'loading' };
+    Promise.all([loadModel(l.base, info)].concat(info.anims.map(function (a) {
+      return a.file ? fetch(l.base + a.file).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return new Float32Array(b); }) : null;
+    }))).then(function (x) {
+      m.model = x[0]; m.data = x.slice(1); m.info = info; m.state = 'ready';
+      m.frames = Math.max.apply(null, info.anims.map(function (a) { return a.frames; }));
+      m.model.tex.forEach(function (t, i) { m.model.groups.forEach(function (g) { if (g.tex === i) texture(t, g.ws, g.wt); }); });
+    }).catch(function (e) { m.state = 'failed'; console.log('[entrance] ' + info.mesh + ' ' + e); });
+    return m;
+  }
+  function entranceParts(e) {
+    var l = loadEntrances();
+    if (l.state !== 'ready') return l.state === 'failed' ? null : 'loading';
+    if (e.kind === 2 || e.kind === 3) return [];
+    var list = e.kind === 1 ? [{ model: l.info.mesh[SHEETS[e.id]], delay: 0 }] : (l.info.cut[e.id] || {}).models;
+    if (!list || !list[0].model) return null;
+    var out = list.map(function (x) { return { m: entranceModel(l, x.model), delay: x.delay }; });
+    if (out.some(function (x) { return x.m.state === 'failed'; })) return null;
+    return out.some(function (x) { return x.m.state !== 'ready'; }) ? 'loading' : out;
+  }
+  // the sheets, ahead of the first battle
+  PW3D.warmEntrances = function () {
+    var l = loadEntrances();
+    if (l.warm || l.state !== 'ready') return;
+    l.warm = true;
+    SHEETS.forEach(function (n) { entranceModel(l, l.info.mesh[n]); });
+  };
+  // 'loading', 'ready' or 'failed'
+  PW3D.entranceState = function (e) {
+    if (!gl) return 'failed';
+    var p = entranceParts(e);
+    if (p === null) return 'failed';
+    if (p === 'loading') return p;
+    var f = facesOf(e), wait = false;
+    for (var k in f) if (f[k] instanceof Promise) wait = true;
+    return wait ? 'loading' : 'ready';
+  };
+  // the texture names of the VS scenes -> their pictures
+  var HEROES = ['', 'unova/enceff/face/f0', 'unova/enceff/face/f1', 'unova2/enceff/face/f47', 'unova2/enceff/face/f50'];
+  function facesOf(e) {
+    var o = {}, l = loadEntrances(), f = e.kind === 4 && l.info && (l.info.cut[e.id] || {}).faces;
+    if (e.kind !== 4) return o;
+    if (e.face) o.trwb_face001 = texture(l.base + 'face/f' + (e.face - 1) + '.png', 0, 0);
+    for (var k in f) o[k] = texture(l.base + 'face/' + f[k] + '.png', 0, 0);
+    var h = e.hero ? texture(HEROES[e.hero] + '.png', 0, 0) : gameTex.ee_hero;
+    if (h) { o.trwb_hero_ine = h; o.trsw_hero01 = h; }
+    if (!e.hero && gameTex.ee_hero2) o.trsw_hero02 = gameTex.ee_hero2;
+    if (e.hero > 2 && o.trsw_lead01) {        // Iris's scene shows all of them
+      o.trsw_hero01 = texture('unova2/enceff/face/f' + (e.hero === 3 ? 48 : 51) + '.png', 0, 0);
+      o.trsw_hero02 = texture('unova2/enceff/face/f' + (e.hero === 3 ? 49 : 52) + '.png', 0, 0);
+    }
+    if (gameTex.ee_name_up) o.name_up = gameTex.ee_name_up;
+    if (gameTex.ee_name_down) o.name_down = gameTex.ee_name_down;
+    return o;
+  }
+  // takes the shown picture: call right after it was drawn
+  PW3D.takeShot = function (over) {
+    if (!shotCanvas) { shotCanvas = document.createElement('canvas'); shotCanvas.width = shotCanvas.height = 1024; }
+    var c = shotCanvas.getContext('2d');
+    c.imageSmoothingEnabled = false;
+    c.drawImage(canvas, 0, 0, 1024, 768);        // the models' texture is 256 x 256, the screen its top 192 rows
+    c.drawImage(over, 0, 0, 1024, 768);
+    if (!shot) shot = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shot);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shotCanvas);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    run = null;
+  };
+  // triangles of [x, y, z, u, v] with the taken picture, or one colour
+  function flat(data, vp, color) {
+    if (!flatProg) {
+      flatProg = compile('attribute vec3 aP; attribute vec2 aT; uniform mat4 uM; varying vec2 v; void main() { gl_Position = uM * vec4(aP, 1.0); v = aT; }',
+        'precision mediump float; varying vec2 v; uniform sampler2D uS; uniform vec4 uC; void main() { gl_FragColor = uC.a > 1.5 ? vec4(texture2D(uS, v).rgb, 1.0) : uC; }');
+      flatBuf = gl.createBuffer();
+    }
+    var aP = aloc(flatProg, 'aP'), aT = aloc(flatProg, 'aT');
+    gl.useProgram(flatProg);
+    gl.uniformMatrix4fv(uloc(flatProg, 'uM'), false, vp);
+    gl.uniform4fv(uloc(flatProg, 'uC'), color || [0, 0, 0, 2]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shot);
+    gl.bindBuffer(gl.ARRAY_BUFFER, flatBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, data instanceof Float32Array ? data : new Float32Array(data), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aT);
+    gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(aT, 2, gl.FLOAT, false, 20, 12);
+    if (color) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); } else gl.disable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLES, 0, data.length / 5);
+    gl.disableVertexAttribArray(aP); gl.disableVertexAttribArray(aT); gl.disable(gl.BLEND);
+  }
+  var IDENT = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  var SCREEN = [-1, 1, 0, 0, 0, -1, -1, 0, 0, 0.75, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, -1, -1, 0, 0, 0.75, 1, -1, 0, 1, 0.75];
+  function whole(color) { gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); flat(SCREEN, IDENT, color); }
+  function view(dist) {          // Black's 40 degree camera, straight on, `dist` away; its 4:3 picture fills ours
+    var P = perspective(2 * Math.asin(1398 / 4096), 4 / 3, 1, 4096);
+    return mul(P, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -dist, 1]));
+  }
+  // the tiles (overlays 77, 79, 81): 7: 32-pixel ones turn over one after another; 8: 16-pixel ones fly off, from
+  // three places outwards. true once all are gone
+  function stepTiles(r) {
+    var n = r.cols * r.rows, i, t;
+    if (r.id === 7) { if (r.tick < n) r.tiles[r.tick].on = true; }
+    else if (r.tick % 2 === 0) {
+      var next = r.tick ? [] : [0x33, 0x95, 0x5B];
+      if (r.tick) r.edge.forEach(function (k) {
+        var x = k % r.cols;
+        if (x) next.push(k - 1);
+        if (x < r.cols - 1) next.push(k + 1);
+        if (k >= r.cols) next.push(k - r.cols);
+        if (k < n - r.cols) next.push(k + r.cols);
+      });
+      r.edge = next.filter(function (k) { if (r.tiles[k].on) return false; return (r.tiles[k].on = true); });
+    }
+    r.tick++;
+    var left = 0;
+    for (i = 0; i < n; i++) {
+      t = r.tiles[i];
+      if (t.on && !t.done) {
+        if (r.id === 7) {        // once round, then half a turn more: its back can't be seen
+          t.turn += 0x1000;
+          if (t.turn >= 0x18000) t.done = true;
+        } else {
+          t.z += t.speed; t.speed += 1; t.turn = Math.min(0x8000, t.turn + 0x200);
+          if (t.z >= 256) t.done = true;
+        }
+      }
+      if (!t.done) left++;
+    }
+    return !left;
+  }
+  function drawTiles(r) {
+    var d = [], w = 256 / r.cols, h = 192 / r.rows;
+    r.tiles.forEach(function (t, k) {
+      if (t.done) return;
+      var a = t.turn / 0x10000 * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), x = k % r.cols, y = Math.floor(k / r.cols);
+      if (r.id === 7 && c <= 0) return;
+      var cx = (x + 0.5) * w - 128, cy = 96 - (y + 0.5) * h;
+      function v(i, j) { d.push(cx + (i - 0.5) * w * c, cy + (0.5 - j) * h, t.z - (i - 0.5) * w * s, (x + i) / r.cols, (y + j) / r.rows * 0.75); }
+      v(0, 0); v(0, 1); v(1, 0); v(1, 0); v(0, 1); v(1, 1);
+    });
+    if (d.length) flat(d, view(264.4));
+  }
+  // the ripple (overlay 78): a sheet of 33 x 25 points, its middle pushed up seven times
+  function stepRipple(r) {
+    var h = r.h, v = r.v, x, y, k, o = h.slice();
+    if (r.pushes < 7 && r.tick % r.every === 0) { o[412] = h[412] = r.push; r.pushes++; }
+    for (y = 1; y < 24; y++) for (x = 1; x < 32; x++) {
+      k = y * 33 + x;
+      v[k] += (o[k - 1] + o[k + 1] + o[k - 33] + o[k + 33]) / 4 - o[k];
+      h[k] = Math.max(-1, Math.min(1, o[k] + v[k]));
+    }
+    r.tick++;
+  }
+  function drawRipple(r) {
+    var d = new Float32Array(32 * 24 * 30), n = 0;
+    function v(x, y) { d[n++] = x - 16; d[n++] = 12 - y; d[n++] = Math.min(r.h[y * 33 + x] * 64, 31); d[n++] = x / 32; d[n++] = y / 24 * 0.75; }
+    for (var y = 0; y < 24; y++) for (var x = 0; x < 32; x++) { v(x, y); v(x, y + 1); v(x + 1, y); v(x + 1, y); v(x, y + 1); v(x + 1, y + 1); }
+    flat(d, view(33.05));
+  }
+  function newRun(e) {
+    var r = { e: e, id: e.id, tick: 0, over: false }, i;
+    if (e.kind === 2) {
+      r.cols = e.id === 7 ? 8 : 16; r.rows = e.id === 7 ? 6 : 12; r.tiles = []; r.edge = [];
+      for (i = 0; i < r.cols * r.rows; i++) r.tiles.push({ on: false, done: false, turn: 0, z: 0, speed: 1 });
+    } else if (e.kind === 3) {
+      r.h = new Array(825).fill(0); r.v = new Array(825).fill(0); r.pushes = 0;
+      r.every = e.id === 2 ? 8 : 2; r.push = e.id === 2 ? 0.25 : 0x555 / 4096;
+    }
+    return r;
+  }
+  // draws frame t (the game's, 60 a second); true once it is over (the screen is then all white or black)
+  PW3D.drawEntrance = function (e, t) {
+    fitCanvas();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    var end = e.white ? 1 : 0, parts = entranceParts(e), fade = -1;     // fade: frames since the last fade began
+    gl.depthMask(true);
+    gl.clearColor(e.kind === 2 || e.kind === 3 ? end : 0, e.kind === 2 || e.kind === 3 ? end : 0, e.kind === 2 || e.kind === 3 ? end : 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (t < FLASH) {
+      var q = t % 32;
+      whole(); whole([1, 1, 1, (q < 16 ? q : 32 - q) / 16]);
+      return false;
+    }
+    if (!run) run = newRun(e);
+    var f = (t - FLASH) / 2, want = Math.floor(f);
+    if (e.kind === 2) {
+      while (run.tick < want && !run.over) { run.over = stepTiles(run); if (run.over) run.endAt = run.tick * 2; }
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      drawTiles(run);
+      if (run.over) fade = 3 * (t - FLASH - run.endAt);
+    } else if (e.kind === 3) {
+      while (run.tick < want) stepRipple(run);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      drawRipple(run);
+      fade = t - FLASH - 2 * (e.id === 2 ? 50 : 55);
+    } else if (e.kind === 1) {
+      var m = parts[0].m, turn = new Float32Array([1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1]);
+      drawModels([{ model: m.model, frame: 0, vp: mul(view(528), turn), anim: m.data[0], animStep: m.info.anims[0].step || 1,
+                    animFrame: Math.min(f, m.frames - 1), over: { direct: shot } }]);
+      fade = t - FLASH - 2 * (m.frames - 20);
+    } else {
+      whole();
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      // the cut-ins' camera is flat, 96 units high (and 128 wide; ours is as wide as the picture)
+      var hw = 48 * canvas.width / canvas.height, over = facesOf(e), last = 0;
+      var vp = new Float32Array([1 / hw, 0, 0, 0, 0, 1 / 48, 0, 0, 0, 0, -1 / 512, 0, 0, 0, 0, 1]);
+      drawModels(parts.map(function (p) {
+        var it = { model: p.m.model, frame: 0, vp: vp, over: over, alphas: [], pats: [], scrolls: [] };
+        last = Math.max(last, p.m.frames + p.delay);
+        p.m.info.anims.forEach(function (a, i) {
+          var af = Math.max(0, Math.min(f - p.delay, a.frames - 1));
+          if (a.kind === 'jnt') { it.anim = p.m.data[i]; it.animStep = a.step || 1; it.animFrame = af; }
+          else if (a.kind === 'vis') { it.vis = p.m.data[i]; it.visStep = a.step || 1; it.visFrame = af; }
+          else if (a.kind === 'mat') it.alphas.push([a.alpha, af]);
+          else if (a.kind === 'pat') it.pats.push([a.patterns, af]);
+          else if (a.kind === 'srt') it.scrolls.push([a.scroll, af]);
+        });
+        return it;
+      }));
+      fade = t - FLASH - 2 * last;
+    }
+    if (fade >= 0) whole([end, end, end, Math.min(16, Math.floor(fade / 3)) / 16]);
+    return fade >= FADE;
+  };
 
   PW3D.demoFov = 40;          // degrees
   PW3D.demoCamMode = 0;       // camera convention (see demoCamera)

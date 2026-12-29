@@ -45,6 +45,11 @@ void Web3D_PropCommand(u32 op, u32 type, s32 x, s32 z, u32 anim);
 bool32 Web3D_PropBusy(void);
 void Web3D_OpenDoorAt(s16 mapX, s16 mapY);
 bool32 Web3D_StepDemo(u32 frames, u32 *waited);
+// a battle's entrance (src/pw_unova_entrance.c)
+bool32 Web3D_CanPlayEntrance(void);
+void Web3D_PlayEntrance(u32 which, u32 pics);
+u32 Web3D_StepEntrance(u32 frame);      // 0 loading, 1 running, 2 over, 3 can't be shown
+void Web3D_EndEntrance(bool32 hold);
 // Black's rails (src/bw_rail.c): the field camera's modes and setters its rail camera uses
 void Web3D_RailCamMode(u8 mode);
 void Web3D_RailCamSetEye(const s32 *eye);

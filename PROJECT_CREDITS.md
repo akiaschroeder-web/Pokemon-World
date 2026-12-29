@@ -71,6 +71,9 @@ Unova's Town Map screens are Pokémon Black's and (after the time skip) Pokémon
 instrument samples (`platform/web/music/nds/`, `tools/pokemon_world/bw/nds_music.py`), all read from the
 owner's copies (Game Freak / Nintendo / The Pokémon Company).
 Also used: Unova badge artwork (Badge Case), from Black's Trainer Card, shrunk to 16x16.
+Unova's battle entrances (`graphics/unova/enceff/`, `graphics/unova2/enceff/`: the map's folding and spinning,
+the VS scenes with their portraits) and their sounds are the two games' own models, animations and pictures
+(`tools/pokemon_world/bw/enceff.py`), read from the owner's copies as well.
 
 ### Web/PC version — from pokeemerald-multiplatform
 MIT License — https://github.com/gradenGnostic/pokeemerald-multiplatform

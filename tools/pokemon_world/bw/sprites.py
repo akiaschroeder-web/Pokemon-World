@@ -95,10 +95,9 @@ def frames_of(rom, obj):
     pal_off = list(pl.values())[0]
     pal = [struct.unpack_from('<H', buf, pal_off + 2 * k)[0] for k in range(16)]
 
-    def order(n):
-        m = re.search(r'\.(\d+)$', n)
-        return int(m.group(1)) if m else 0
-    names = sorted(tx, key=order)
+    # the animations number the textures as they're stored; their names' numbers can be in another order
+    # (N's, 103: .1, .10, .11 ... .2)
+    names = sorted(tx, key=lambda n: tx[n].data_off)
     texs = [tx[n] for n in names]
     if any(t.format != 3 for t in texs):
         return None                  # only 16-colour sprites for now

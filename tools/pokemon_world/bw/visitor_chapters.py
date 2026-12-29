@@ -9,13 +9,19 @@ done is dormant: its people aren't there and its scene scripts (walk-on triggers
 don't start. When a chapter is done is in its 'done' entry.
 
 The scene scripts of a chapter are found from Black's scripts: every script that sets one of its flags
-(the scene ending itself); a script setting flags of several chapters belongs to the latest one.
+(the scene ending itself); a script setting flags of several chapters belongs to the latest one. One
+that sets none but brings on, moves or lets a chapter's people talk is that chapter's too: left out, it played without them (Cheren in Driftveil, Bianca in the Dreamyard).
+People a scene brings on by clearing their flag are away until then in Black as well (its new game sets
+the flag), so the lock doesn't hide them: it would take them off the map again whenever the map is loaded
+inside the scene (after its battle).
 
 Gym Leaders' own scenes are left out on purpose: a visitor takes the Gyms in any order.
 
 Run: PW_BLACK_ROM=path/to/Black.nds PYTHONPATH=~/pylib python3 tools/pokemon_world/bw/visitor_chapters.py
 """
 import os
+import re
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,7 +71,11 @@ def main():
         for f in flags:
             assert f not in chapter_of, hex(f)
             chapter_of[f] = c
-    scripts = {}
+    scripts, brought_on = {}, set()
+    start = {int(x, 0) for x in re.findall(r'(?<![\w])(0x[0-9A-Fa-f]+|\d+)(?=[,\s])', open(os.path.join(ROOT, 'src', 'data', 'bw_start_flags.h')).read().split('{', 1)[1])}
+    entities = rom.narc('a/1/2/5')
+    # the commands' parameter that names a person: moved, added, placed, talking
+    actor_param = {0x64: 0, 0x6B: 0, 0x6D: 0, 0x3C: 2, 0x48: 3, 0x49: 3}
     for z in range(nz):
         zone = I.Zone(rom, z)
         if zone.scripts >= len(narc):
@@ -76,7 +86,17 @@ def main():
         except Exception:
             continue
         for n, e in enumerate(es, 1):
-            cs = [chapter_of[a[0]] for op, a in S.every_instruction(d, [e]) if op == 0x23 and a[0] in chapter_of]
+            ins = list(S.every_instruction(d, [e]))
+            cs = [chapter_of[a[0]] for op, a in ins if op == 0x23 and a[0] in chapter_of]
+            brought_on |= {a[0] for op, a in ins if op == 0x24 and a[0] in chapter_of}
+            if not cs and zone.chunks:
+                flag_of = {}
+                ent = entities[zone.entities]
+                for i in range(ent[5]):
+                    uid, _, _, _, flag = struct.unpack_from('<5H', ent, 8 + 0x14 * ent[4] + 0x24 * i)
+                    flag_of[uid] = flag
+                used = {flag_of.get(a[actor_param[op]]) for op, a in ins if op in actor_param and len(a) > actor_param[op]}
+                cs = [chapter_of[f] for f in used if f in chapter_of]
             if cs:
                 scripts[(z, n)] = max(cs)
     with open(OUT, 'w') as f:
@@ -85,7 +105,7 @@ def main():
         f.write('// and the scene scripts (zone << 16 | script id) that belong to it.\n\n')
         f.write('#define BW_VISITOR_CHAPTERS %d\n\n' % len(CHAPTERS))
         f.write('static const u16 sBwVisitorChapterFlags[][2] =   // Black flag, chapter\n{\n')
-        for fl in sorted(chapter_of):
+        for fl in sorted(set(chapter_of) - (brought_on & start)):
             f.write('    {0x%03X, %d},\n' % (fl, chapter_of[fl]))
         f.write('};\n\n// done: a Black flag set (value 0), or Black story value at least value\n')
         f.write('static const struct { u16 id, value; } sBwVisitorChapterDone[BW_VISITOR_CHAPTERS] =\n{\n')

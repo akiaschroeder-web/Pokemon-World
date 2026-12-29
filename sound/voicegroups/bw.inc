@@ -21823,6 +21823,86 @@ voice_group bw_se_open_03
 	voice_directsound 60, 0, DirectSoundWaveData_bw_1533_0_60, 255, 0, 255, 209
 
 
+@ SEQ_SE_ROTATION_B (bank 1400)
+voice_group bw_se_rotation_b
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1400_0_60, 255, 0, 255, 194
+
+
+@ SEQ_SE_SHDEMO_04 (bank 1907)
+voice_group bw_se_shdemo_04
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1907_0_60, 255, 0, 255, 209
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 0, 255, 177
+
+
+@ SEQ_SE_TDEMO_003 (bank 1798)
+voice_group bw_se_tdemo_003
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1798_0_60, 55, 236, 155, 209
+
+
+@ SEQ_SE_W009_01 (bank 1517)
+voice_group bw_se_w009_01
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1517_0_60, 255, 0, 191, 194
+
+
+@ SEQ_SE_FLD_164 (bank 1719)
+voice_group bw_se_fld_164
+	voice_directsound 60, 0, DirectSoundWaveData_bw_square_3, 62, 249, 0, 28
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1719_0_60, 255, 0, 255, 28
+
+
+@ SEQ_SE_FLD_127 (bank 1877)
+voice_group bw_se_fld_127
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 0, 255, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1877_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_TDEMO_006 (bank 1907)
+voice_group bw_se_tdemo_006
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1907_0_60, 255, 0, 255, 209
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 0, 255, 177
+
+
+@ SEQ_SE_FLD_166 (bank 1517)
+voice_group bw_se_fld_166
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1517_0_60, 255, 0, 191, 194
+
+
+@ SEQ_SE_SYS_89 (bank 1916)
+voice_group bw_se_sys_89
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1916_0_60, 255, 0, 255, 177
+
+
+@ SEQ_SE_NDEMO_01 (bank 1917)
+voice_group bw_se_ndemo_01
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1917_0_60, 255, 0, 255, 235
+
+
+@ SEQ_SE_SDEMO_03 (bank 1877)
+voice_group bw_se_sdemo_03
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 0, 255, 177
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1877_0_60, 255, 0, 255, 209
+
+
+@ SEQ_SE_W010_01 (bank 1418)
+voice_group bw_se_w010_01
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 255, 0, 255, 122
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1418_0_60, 255, 0, 191, 194
+
+
+@ SEQ_SE_W043_01 (bank 1444)
+voice_group bw_se_w043_01
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1444_0_60, 255, 0, 255, 0
+
+
+@ SEQ_SE_ZORO_01 (bank 1970)
+voice_group bw_se_zoro_01
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1970_0_60, 255, 0, 255, 194
+	voice_directsound 60, 0, DirectSoundWaveData_bw_1970_1_60, 255, 0, 255, 28
+	voice_directsound 60, 0, DirectSoundWaveData_bw_noise, 78, 0, 255, 177
+
+
 @ SEQ_BGM_VS_N_2 (bank 1138)
 voice_group bw_vs_n_2
 	voice_keysplit voicegroup_bw_vs_n_2_s0, keysplit_bw_vs_n_2_s0

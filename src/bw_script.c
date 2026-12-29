@@ -319,6 +319,13 @@ static void ActorTalkSet(u16 actor, u16 scrid)
 }
 
 // event_object_movement.c: an actor a script added (ActorNew, NewActorGfx), kept when off screen
+// one of the scripts is running (the player stands still for it): its people stay, however far off they
+// walk (Black's field never drops its characters; ours made them vanish for the rest of the scene)
+bool32 BwScript_InScene(void)
+{
+    return sVm.depth != 0 && ArePlayerFieldControlsLocked();
+}
+
 bool32 BwScript_IsDynActor(u8 localId)
 {
     return localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS
@@ -507,6 +514,7 @@ static const struct { u16 file; u16 from, to; } sB2Skips[] =
 enum { N_DRAGON_ASK, N_DRAGON_BATTLE, N_DRAGON_KEEP };
 static u8 sNDragonChoice;
 static void SetActorVisible(u16 actor, bool32 visible);
+static void NoteSentOff(u8 localId, bool32 off);
 
 void PW_NDragonBattle(struct ScriptContext *ctx) { sNDragonChoice = N_DRAGON_BATTLE; }
 void PW_NDragonKeep(struct ScriptContext *ctx)   { sNDragonChoice = N_DRAGON_KEEP; }
@@ -626,10 +634,39 @@ static void FitMessageToBox(u8 *dst, const u8 *src)
     *dst = EOS;
 }
 
+// The script's own words (WordSet*), as Black keeps them: not gStringVar1-3 themselves, which a battle, an
+// item or a window writes over between the WordSet and the line ("480" where the player's name belongs).
+// A new script starts with the player's name in each: our visitors' scenes skip some WordSetPlayerName.
+#define BW_WORDS 3
+#define BW_WORD_SIZE 100
+static u8 sBwWords[BW_WORDS][BW_WORD_SIZE];    // not EWRAM_DATA: they must survive battles
+
+static u8 *Buffer(u8 index)
+{
+    return sBwWords[index < BW_WORDS ? index : BW_WORDS - 1];
+}
+
+static void BwWordsToStringVars(void)
+{
+    StringCopyN(gStringVar1, sBwWords[0], BW_WORD_SIZE);
+    StringCopyN(gStringVar2, sBwWords[1], BW_WORD_SIZE);
+    StringCopyN(gStringVar3, sBwWords[2], BW_WORD_SIZE);
+}
+
+// a script starts on our VM
+static void BwVmClear(void)
+{
+    u32 i;
+    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    for (i = 0; i < BW_WORDS; i++)
+        StringCopy(sBwWords[i], gSaveBlock2Ptr->playerName);
+}
+
 static void ShowMessage(const u8 *str)
 {
     if (!str || sVm.immediate)
         return;
+    BwWordsToStringVars();
     StringExpandPlaceholders(sBwExpanded, str);
     FitMessageToBox(gStringVar4, sBwExpanded);
     ShowFieldMessage(gStringVar4);
@@ -637,11 +674,6 @@ static void ShowMessage(const u8 *str)
     sVm.wait = BW_WAIT_MESSAGE;
 }
 
-static u8 *Buffer(u8 index)
-{
-    static u8 *const sBuffers[] = {gStringVar1, gStringVar2, gStringVar3};
-    return sBuffers[index < 3 ? index : 2];
-}
 
 // --- actors
 
@@ -953,6 +985,7 @@ static void SetActorVisible(u16 actor, bool32 visible)
     if (!localId || localId == LOCALID_PLAYER)
         return;
     ActorMap(localId, &mapNum, &mapGroup);
+    NoteSentOff(localId, !visible);
     if (visible)
         TrySpawnObjectEvent(localId, mapNum, mapGroup);
     else if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &id))
@@ -984,6 +1017,63 @@ static u8 OurDir(u16 bwDir)
     return sDirs[bwDir & 3];
 }
 
+// Black's characters are all there from the moment their map loads; our field only makes the ones near the
+// screen. A scene's person who is still out of view is made when the scene first turns to them (a walk, a
+// line, a place to stand) - their walk over was skipped otherwise, and the scene went on without them.
+// Not the ones who are away: their flag hides them, a visitor's later chapter does, or the scene took them off.
+static EWRAM_DATA bool8 sBwObjectsPending;
+#define BW_SENT_OFF_MAX 16
+static EWRAM_DATA u8 sBwSentOff[BW_SENT_OFF_MAX] = {0};     // local ids ActorDelete took off in this scene
+static EWRAM_DATA u8 sBwWalked[BW_SENT_OFF_MAX] = {0};      // local ids a scene walked (the map's own people)
+static void KeepWalkedActors(void);
+
+static void NoteWalked(u8 localId)
+{
+    u32 i;
+    if (localId == LOCALID_PLAYER || (localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS))
+        return;
+    for (i = 0; i < BW_SENT_OFF_MAX && sBwWalked[i] != localId; i++)
+        if (sBwWalked[i] == 0)
+        {
+            sBwWalked[i] = localId;
+            return;
+        }
+}
+
+static void NoteSentOff(u8 localId, bool32 off)
+{
+    u32 i, slot = BW_SENT_OFF_MAX;
+    for (i = 0; i < BW_SENT_OFF_MAX; i++)
+    {
+        if (sBwSentOff[i] == localId)
+        {
+            if (!off)
+                sBwSentOff[i] = 0;
+            return;
+        }
+        if (sBwSentOff[i] == 0 && slot == BW_SENT_OFF_MAX)
+            slot = i;
+    }
+    if (off && slot < BW_SENT_OFF_MAX)
+        sBwSentOff[slot] = localId;
+}
+
+static bool32 MakeActorOutOfView(u8 localId, u8 mapNum, u8 mapGroup)
+{
+    const struct ObjectEventTemplate *template;
+    u32 i;
+
+    if (sBwObjectsPending || sVm.depth == 0 || (localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS))
+        return FALSE;
+    for (i = 0; i < BW_SENT_OFF_MAX; i++)
+        if (sBwSentOff[i] == localId)
+            return FALSE;
+    template = GetObjectEventTemplateByLocalIdAndMap(localId, mapNum, mapGroup);
+    if (template == NULL || (template->flagId && FlagGet(template->flagId)) || PW_VisitorHidesObject(template))
+        return FALSE;
+    return TrySpawnObjectEvent(localId, mapNum, mapGroup) < OBJECT_EVENTS_COUNT;
+}
+
 static struct ObjectEvent *ActorObject(u16 actor)
 {
     u8 id, localId = LocalIdOf(actor), mapNum, mapGroup;
@@ -994,9 +1084,41 @@ static struct ObjectEvent *ActorObject(u16 actor)
     if (localId == LOCALID_PLAYER)
         return &gObjectEvents[gPlayerAvatar.objectEventId];
     ActorMap(localId, &mapNum, &mapGroup);
-    if (TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &id))
+    if (TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &id)
+     && (!MakeActorOutOfView(localId, mapNum, mapGroup) || TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &id)))
         return NULL;
     return &gObjectEvents[id];
+}
+
+// Testing (web console, Web_DebugBwCheckActors(1)): a line or a walk of somebody who isn't there to be seen
+static EWRAM_DATA bool8 sCheckActors = FALSE;
+
+void BwScript_DebugCheckActors(bool32 on)
+{
+    sCheckActors = on;
+    if (on)
+        gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_INSTANT;
+}
+
+static void CheckActor(u16 op, u16 actor)
+{
+#ifdef PLATFORM_WEB
+    const struct ObjectEvent *o, *pl = &gObjectEvents[gPlayerAvatar.objectEventId];
+    const struct Sprite *s;
+    if (!sCheckActors || actor == BW_PLAYER_ACTOR)
+        return;
+    o = ActorObject(actor);
+    if (o == NULL)
+    {
+        printf("[actor] op %02X actor %u MISSING at map %u.%u\n", op, actor, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+        return;
+    }
+    s = &gSprites[o->spriteId];
+    printf("[actor] op %02X actor %u gfx %u %s at %d,%d player %d,%d sprite %d,%d\n", op, actor, o->graphicsId,
+           o->spriteId >= MAX_SPRITES || !s->inUse ? "NOSPRITE" : (o->invisible || s->invisible) ? (o->offScreen ? "OFFSCREEN" : "INVISIBLE") : "ok",
+           o->currentCoords.x - MAP_OFFSET, o->currentCoords.y - MAP_OFFSET, pl->currentCoords.x - MAP_OFFSET, pl->currentCoords.y - MAP_OFFSET,
+           s->x + s->x2 + gSpriteCoordOffsetX, s->y + s->y2 + gSpriteCoordOffsetY);
+#endif
 }
 
 // Companions: BW's command 0x241 makes Cheren (actor 250) and Bianca (actor 240) walk with you
@@ -1227,12 +1349,51 @@ static u8 BorrowActor(u16 actor)
     return 0;
 }
 
+// On loading a map Black edits the zone's list of people before it makes them (ObjInit.SetNPCGPos): the map's
+// own entry moves too, so somebody still out of view is made there and not where they usually stand
+static void MoveActorTemplate(u16 actor, s16 lx, s16 ly, u16 dir, bool32 turn)
+{
+    static const u8 sFace[] = {[DIR_SOUTH] = MOVEMENT_TYPE_FACE_DOWN, [DIR_NORTH] = MOVEMENT_TYPE_FACE_UP, [DIR_WEST] = MOVEMENT_TYPE_FACE_LEFT, [DIR_EAST] = MOVEMENT_TYPE_FACE_RIGHT};
+    const struct ObjectEventTemplate *template;
+    u8 localId = LocalIdOf(actor);
+
+    if (!localId || localId == LOCALID_PLAYER || (localId >= BW_DYN_LOCALID_FIRST && localId < BW_DYN_LOCALID_FIRST + BW_DYN_ACTORS))
+        return;
+    template = GetObjectEventTemplateByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    if (template == NULL)
+        return;
+    SetObjEventTemplateCoords(localId, lx, ly);
+    if (turn && (template->movementType == MOVEMENT_TYPE_NONE || (template->movementType >= MOVEMENT_TYPE_FACE_UP && template->movementType <= MOVEMENT_TYPE_FACE_RIGHT)))
+        SetObjEventTemplateMovementType(localId, sFace[OurDir(dir)]);
+}
+
+// a scene's end: whoever it walked somewhere stays there, also after going out of view
+static void KeepWalkedActors(void)
+{
+    u32 i, j;
+    for (i = 0; i < BW_SENT_OFF_MAX; i++)
+    {
+        for (j = 0; sBwWalked[i] != 0 && j < OBJECT_EVENTS_COUNT; j++)
+        {
+            struct ObjectEvent *o = &gObjectEvents[j];
+            if (o->active && !o->isPlayer && o->localId == sBwWalked[i]
+             && o->mapNum == gSaveBlock1Ptr->location.mapNum && o->mapGroup == gSaveBlock1Ptr->location.mapGroup)
+                SetObjEventTemplateCoords(o->localId, o->currentCoords.x - MAP_OFFSET, o->currentCoords.y - MAP_OFFSET);
+        }
+        sBwWalked[i] = 0;
+    }
+}
+
 static void SetActorPos(u16 actor, u16 x, u16 z, u16 dir, bool32 turn)
 {
     struct ObjectEvent *o;
     s16 lx, ly;
     if (BwPend(BW_PENDING_POS, actor, x, z, dir, 0, turn))
+    {
+        ToLocal(x, z, &lx, &ly);
+        MoveActorTemplate(actor, lx, ly, dir, turn);
         return;
+    }
     o = ActorObject(actor);
     if (!o)
         return;
@@ -1269,6 +1430,7 @@ static void MenuAdd(u16 msg, u16 uid)
     if (!str)
         return;
     name = Alloc(100);
+    BwWordsToStringVars();
     StringExpandPlaceholders(name, str);
     sVm.menuItems[sVm.menuCount].name = name;
     sVm.menuItems[sVm.menuCount].id = uid;
@@ -3073,6 +3235,8 @@ static void EndScript(void)
     sVm.messageOpen = FALSE;
     sVm.locked = FALSE;
     sVm.depth = 0;
+    memset(sBwSentOff, 0, sizeof(sBwSentOff));
+    KeepWalkedActors();
     sVm.destList = NULL;
 }
 
@@ -3133,6 +3297,12 @@ static void PlayBwSE(u16 id, u16 fallback)
         song = fallback;
     if (song)
         PlaySE(song);
+}
+
+// for src/pw_unova_entrance.c
+void BwPlayEngineSE(u16 id)
+{
+    PlayBwSE(id, 0);
 }
 
 // MsgActorEx / MsgActor / MsgActorGendered / MsgActorVersioned's last param (Black 0x021b0bac ->
@@ -3284,7 +3454,7 @@ void Script_BwFieldScript(struct ScriptContext *ctx)
     const struct BwZoneMap *m = CurrentZoneMap();
     if (!m || m->zone >= BW_COUNT(Zones))
         return;
-    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    BwVmClear();
     sVm.zone = m->zone;
     BW_TRACE("[bw] start zone %d script %d (field)", sVm.zone, scrid);
     SpawnCompanionsHere();
@@ -3457,6 +3627,7 @@ again:
             u16 file = BwFlex(Read16()), msg = Read16(), actor = BwFlex(Read16()), kind;
             Read16();
             kind = BwFlex(Read16());
+            CheckActor(op, actor);
             if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
             {
                 BalloonOpenSE(kind);
@@ -3481,6 +3652,7 @@ again:
             u16 file = BwFlex(Read16()), a = Read16(), b = Read16(), actor = BwFlex(Read16()), kind;
             Read16();
             kind = BwFlex(Read16());
+            CheckActor(op, actor);
             if (actor == BW_PLAYER_ACTOR || ActorObject(actor))
             {
                 BalloonOpenSE(kind);
@@ -3557,6 +3729,9 @@ again:
             u16 actor = BwFlex(Read16());
             s32 rel = Read32();
             u32 at = f->pc + rel;
+            CheckActor(op, actor);
+            if (at < f->size && ActorObject(actor))
+                NoteWalked(LocalIdOf(actor));
             if (at < f->size)
                 StartMovement(actor, f->code + at, f->size - at);
             break;
@@ -5612,7 +5787,7 @@ static void StartIntroDemo(void)
 
 static bool32 StartScript(u16 zone, u16 scrid, bool32 immediate)
 {
-    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    BwVmClear();
     sVm.gift = 0;
     if (zone >= BW_COUNT(Zones))
         return FALSE;
@@ -5727,6 +5902,7 @@ void Script_BwScript(struct ScriptContext *ctx)
 // scripts run with a VM of their own and the suspended one is put back afterwards (Black runs them
 // in their own script work; its temporary variables 0x8000+ are the suspended script's too).
 static EWRAM_DATA typeof(sVm) sBwSuspendedVm = {0};
+static EWRAM_DATA u8 sBwSuspendedWords[BW_WORDS][BW_WORD_SIZE] = {0};
 
 // bwscript_init: the same, run to its end right away (a map's on-load scripts).
 void Script_BwScriptInit(struct ScriptContext *ctx)
@@ -5735,6 +5911,7 @@ void Script_BwScriptInit(struct ScriptContext *ctx)
     bool32 suspended = sVm.depth != 0;
     if (suspended)
         memcpy(&sBwSuspendedVm, &sVm, sizeof(sVm));
+        memcpy(sBwSuspendedWords, sBwWords, sizeof(sBwWords));
     // Black's on-load scripts always finish in their frame. One that keeps going here (waiting on
     // something that can't change while no frame passes) would hang the game: report and stop it.
     if (Start(ctx, TRUE))
@@ -5755,6 +5932,7 @@ void Script_BwScriptInit(struct ScriptContext *ctx)
     }
     if (suspended)
         memcpy(&sVm, &sBwSuspendedVm, sizeof(sVm));
+        memcpy(sBwWords, sBwSuspendedWords, sizeof(sBwWords));
 }
 
 // Black's zone init scripts of tag 3 run when the field is made again on the zone it is in - back from

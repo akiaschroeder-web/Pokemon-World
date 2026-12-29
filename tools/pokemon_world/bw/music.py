@@ -106,6 +106,8 @@ FIELD_SES = [
     0x568, 0x63C,                        # the healing machine's balls; the wait of ov10's scenes (src/bw_cmds_a.inc)
     0x6C2, 0x6C3, 0x6C4, 0x6C5,          # the gimmicks' last ones without a sound (src/bw_cmds_b.inc)
     0x7F9,                               # ov65 0x021f37dc: Nuvema's birds
+    # the battle entrances' cut-ins (ov74's table; src/pw_unova_entrance.c), and Zoroark's (ov73)
+    1402, 2015, 1927, 1522, 1998, 1895, 1930, 2006, 1941, 1943, 1976, 1423, 1449, 1975, 0x7F3,
 ]
 # Black 2's own: the sounds its Gyms' code plays (overlays 91-101, SEPlay 0x02006254; src/bw_cmds_b.inc)
 B2_FIELD_SES = [

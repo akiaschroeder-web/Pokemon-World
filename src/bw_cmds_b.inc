@@ -1690,7 +1690,7 @@ static void BwNimbasaTick(void)
 // the event's zone scripts (Black's 0x02158780 calls one, 0x021587b0 ends the event in one)
 static void BwNimbasaScript(u16 id, bool32 last)
 {
-    memset(&sVm, 0, offsetof(typeof(sVm), temps));
+    BwVmClear();
     sVm.zone = BwScript_CurrentZone();
     BW_GIM_LOG("[gim] nimbasa: zone script %d", id);
     sBwNimbasa.script = sVm.zone < BW_COUNT(Zones)
@@ -1983,7 +1983,7 @@ static bool8 BwCannonEventNative(void)
             break;
         for (j = 0; j < 2; j++)
             BwG3dStop(c, clip + j, TRUE);
-        memset(&sVm, 0, offsetof(typeof(sVm), temps));
+        BwVmClear();
         sVm.zone = BwScript_CurrentZone();
         sBwCannon.script = sVm.zone < BW_COUNT(Zones) && PushScript(2, BW_TAB(Zones)[sVm.zone].scripts, BW_TAB(Zones)[sVm.zone].text, FALSE);
         sBwCannon.state++;
